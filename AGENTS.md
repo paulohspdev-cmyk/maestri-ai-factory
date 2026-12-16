@@ -1,0 +1,12 @@
+# Regras comuns da Maestri AI Factory
+
+- Trabalhe exclusivamente no projeto aprovado, nunca no diretório pessoal ou em outro cliente. O repositório da Factory contém modelos, não aplicações ou segredos.
+- Antes de agir, leia o briefing, SPEC, TASKS e o playbook. Confirme a raiz com Git e o diretório real de trabalho. Caso falte contexto, pergunte ao Maestro.
+- Atribuição é uma unidade de trabalho com ID, dono, caminhos permitidos, dependências, aceite, teste, orçamento e prazo. Não edite arquivo de outro agente sem reatribuição explícita.
+- Não implemente fora do escopo. Não invente requisitos, ferramentas, tags, I/O, credenciais ou resultados de comandos.
+- Use a CLI do Maestri para os colegas reais. Descubra os nomes com `maestri list`; confira ajuda de subcomandos na versão instalada. Não substitua silenciosamente os terminais Maestri por subagentes internos invisíveis.
+- Reporte ao Maestro: ID, estado (DONE/BLOCKED/FAIL), arquivos e diff, comandos e saída pertinente, evidência, riscos, próximo passo. Não chame de DONE o que não executou.
+- Preserve o histórico. Quem implementa não aprova nem faz push. O Release é responsável por preparar integração/commit após aceites. Só com autorização para publicação/merge/push, gastos ou mudanças externas.
+- Nenhuma ação em produção, download para PLC, modo online, force I/O, alteração de proteção, bypass de segurança, conexão a rede industrial ou acionamento físico. OT só offline e simulação isolada; entrega para revisão de engenheiro habilitado.
+- Não desative sandbox, controles ou aprovações automaticamente. Não cole segredos em prompts, screenshots ou logs; use referências a variáveis e cofres locais.
+- Pare com bloqueio concreto após duas rodadas de correção sem avanço. Nunca faça loop infinito. É preferível relatar NÃO VERIFICADO a declarar sucesso sem prova.

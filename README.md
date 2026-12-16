@@ -8,7 +8,7 @@ Fábrica de projetos originais orquestrada no Maestri: SaaS, aplicações Androi
 2. Clone este repositório: `git clone https://github.com/paulohspdev-cmyk/maestri-ai-factory.git`.
 3. Leia [START-HERE.md](START-HERE.md) e [docs/CONFIGURACAO-MAESTRI.md](docs/CONFIGURACAO-MAESTRI.md).
 4. Crie um workspace apontando para o projeto real (repositório separado), com um terminal líder em Modo Maestro.
-5. Descubra/importa as responsabilidades da pasta `.maestri/roles/` (ou cole o prompt de cada role nas Configurações → Agentes).
+5. Descubra/importe as responsabilidades da pasta `.maestri/roles/` (ou cole o prompt de cada role nas Configurações → Agentes).
 6. Entregue [MAESTRO.md](MAESTRO.md) ao líder, seguido do [briefing](templates/BRIEFING.md) preenchido. Escolha um [playbook](playbooks/README.md).
 7. Comece pelo teste de comunicação e só depois autorize a implementação. O líder deverá recrutar o time necessário, delegar, validar e registrar evidências.
 
@@ -38,3 +38,6 @@ Dados reais, credenciais, arquivos de clientes e projetos industriais não entra
 ## Estado do kit
 
 Versão inicial: documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
+
+
+Validação local: `python scripts/validate_factory.py`. Para comprovar que o Maestri está orquestrando terminais reais, siga [docs/TESTE-DE-ACEITACAO.md](docs/TESTE-DE-ACEITACAO.md).

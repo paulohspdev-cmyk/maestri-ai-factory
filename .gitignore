@@ -1,0 +1,21 @@
+# Credenciais e dados locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+credentials.json
+secrets/
+private/
+.maestri/local/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+dist/
+build/
+.factory/local/

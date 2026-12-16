@@ -1,0 +1,55 @@
+{
+  "description": "Plano lógico da Factory; não é arquivo de configuração nativo do Maestri. Resolver nomes e disponibilidade durante preflight.",
+  "maxActiveAgents": 4,
+  "maxCorrectionRounds": 2,
+  "accounts": [
+    {
+      "alias": "claude-principal",
+      "provider": "Claude Code",
+      "preferredRoles": [
+        "AF-Maestro",
+        "AF-Arquiteto",
+        "AF-Produto"
+      ]
+    },
+    {
+      "alias": "codex-a",
+      "provider": "Codex",
+      "preferredRoles": [
+        "AF-Frontend",
+        "AF-Backend",
+        "AF-Android",
+        "AF-PLC",
+        "AF-IHM",
+        "AF-Integrador"
+      ]
+    },
+    {
+      "alias": "codex-b",
+      "provider": "Codex",
+      "preferredRoles": [
+        "AF-Revisor",
+        "AF-QA",
+        "AF-Seguranca",
+        "AF-Release"
+      ]
+    },
+    {
+      "alias": "antigravity",
+      "provider": "Antigravity",
+      "preferredRoles": [
+        "AF-Designer",
+        "AF-Pesquisador",
+        "AF-QA",
+        "AF-OperadorWindows"
+      ]
+    }
+  ],
+  "rules": [
+    "Validar preset e conta reais antes de recrutar.",
+    "Nenhuma conta adicional sem aprovação.",
+    "Revisor independente do autor.",
+    "Uma sessão GUI por vez.",
+    "Nenhum fallback que burle cotas ou autenticação."
+  ]
+}
