@@ -1,5 +1,6 @@
 """Testes offline do controle de WPs, quotas, memória, skills e rotinas."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -20,7 +21,7 @@ class RuntimeTests(unittest.TestCase):
             (self.root/".factory"/file).write_text("Fixture sintética de teste de controle.\n",encoding="utf-8")
     def cli(self,*args,ok=True):
         result=subprocess.run([sys.executable,str(self.script),*args],cwd=self.root,
-                              text=True,encoding="utf-8",capture_output=True)
+                              text=True,encoding="utf-8",capture_output=True,env={**os.environ,"PYTHONUTF8":"1"})
         self.assertEqual(result.returncode==0,ok,result.stdout+result.stderr)
         return json.loads(result.stdout) if ok else result.stderr
     def quota(self,account="codex-a",used="20",window="session",*extra):

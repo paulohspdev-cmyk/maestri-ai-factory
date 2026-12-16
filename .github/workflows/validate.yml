@@ -1,0 +1,29 @@
+name: Validar Maestri AI Factory
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Suíte local (sem Maestri, sem credenciais)
+        run: python scripts/check_all.py
+      - name: Sintaxe do teste de navegador opcional
+        run: node --check pilots/01-site/qa-browser.cjs
