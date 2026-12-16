@@ -24,3 +24,10 @@ O gerador de projeto instala as skills no projeto, nunca globalmente. Não sobre
 | `af-budget` | Administra cotas das contas Claude, Codex e Antigravity com medidores reais e política conservadora. |
 
 As skills não instalam ferramentas, não carregam segredos, nem dão permissão adicional. O Maestro deve validar presets e ferramentas.
+## Qualidade ampliada (V4)
+| Skill | Uso |
+|---|---|
+| `af-code-audit` | Audita código duplicado, morto, inalcançável, complexo, inseguro ou inconsistente com o contrato. |
+| `af-test-engineer` | Cria testes que detectam erros de lógica, regressões e comportamentos incorretos. |
+| `af-refactor` | Corrige dívida técnica e reduz duplicação sem alterar comportamento não autorizado. |
+| `af-cursor` | Integra Cursor ou Grok Build ao Maestri por terminal e valida comunicação e uso. |

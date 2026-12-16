@@ -879,7 +879,7 @@
         "noteTexts": {
           "39ABDF64-E720-50FA-B99C-237D695EDF10": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
           "C2B8BD02-3A8F-5BAA-B949-EB66FB84F58A": "# MISSÃO\n\nNão implementar. Maestro envia pergunta ao colega real pelo Maestri, recebe resposta e anota PASS/FAIL. Confirme os presets e as contas; nenhum teste individual prova o time inteiro.\n",
-          "A10C48C1-EF21-5C41-80E8-5AD1DEC225DA": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design, pesquisa ou testes após confirmar preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+          "A10C48C1-EF21-5C41-80E8-5AD1DEC225DA": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
           "73C5040C-09BC-5BF2-BDBF-E35D563E4340": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
         },
         "noteToNoteConnections": [],
@@ -1466,7 +1466,7 @@
         "noteTexts": {
           "653D3335-4241-56CC-A417-8A7C16689050": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
           "42761330-E966-5BF5-A3A8-414CB1A442FF": "# MISSÃO\n\nEscolha a trilha e recrute só depois de definir escopo. Use este modelo para instalar o catálogo completo de responsabilidades originais.\n",
-          "72A8CB53-4989-59A4-8324-94A1BD1818A4": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design, pesquisa ou testes após confirmar preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+          "72A8CB53-4989-59A4-8324-94A1BD1818A4": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
           "13CDD018-0814-51A3-AC2A-BDF5DF802275": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
         },
         "noteToNoteConnections": [],
@@ -1491,6 +1491,14 @@
           "prompt": "Derive uma arquitetura mínima, compatível com ambiente confirmado. Defina interfaces/API, modelo de dados, módulos, dependências, contratos e riscos. Divida em WPs com arquivos exclusivos, estratégias de integração e teste. Registre decisões e alternativas; não implemente sem WP.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
           "color": "#2563EB",
           "icon": "network"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000017",
+          "name": "AF-AuditorCodigo",
+          "prompt": "Audite o código de maneira independente: sintaxe, lint, tipos, clones, funções/arquivos/exports não usados, caminhos inalcançáveis, complexidade, exceções ignoradas, dependências, segredos e lógica versus SPEC. Use af-code-audit e quality_gate. Execute ferramentas somente instaladas e autorizadas; não aplique autofix, não exclua código automaticamente, diferencie candidato estático de defeito provado. Liste severidade, arquivo/linha, reprodução, teste regressivo, responsável e evidência. Não escreva no código que audita.\n\nLeia AGENTS.md, SPEC, TASKS e PLAYBOOK. Confirme a raiz, WP e caminhos. Use somente ambiente autorizado; nenhum segredo, publicação, operação física, conexão industrial ou desativação de permissões. Reporte ao Maestro resultados reais e bloqueios.",
+          "color": "#475569",
+          "icon": "search"
         },
         {
           "schemaVersion": 1,
@@ -1603,6 +1611,14 @@
           "prompt": "Revise limites de privilégio, dados, segredos, autorização, dependências, rede, superfícies externas e riscos de operação. Use somente testes autorizados em ambiente local e dados sintéticos. Em OT, verifique isolamento estrito e ausência de caminhos a equipamento físico. Não realize varreduras externas nem ações de intrusão.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
           "color": "#B91C1C",
           "icon": "shield"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000018",
+          "name": "AF-TestEngineer",
+          "prompt": "Converta requisitos em testes independentes: unitário, integração, contrato, E2E, casos limites, erros e regressão. Revise assertions, mocks que ocultam falhas, testes sem assert, cobertura de ramos e mutação quando viável. Use af-test-engineer; reproduza defeito antes da correção, execute teste depois. Não altere produção nem declare PASS se teste não aconteceu. Em OT somente simulação isolada e requisitos permitidos.\n\nLeia AGENTS.md, SPEC, TASKS e PLAYBOOK. Confirme a raiz, WP e caminhos. Use somente ambiente autorizado; nenhum segredo, publicação, operação física, conexão industrial ou desativação de permissões. Reporte ao Maestro resultados reais e bloqueios.",
+          "color": "#0D9488",
+          "icon": "check-circle"
         }
       ],
       "workspaceId": "D154BEAB-1CE2-5846-A85B-25079956934B"
@@ -2485,7 +2501,7 @@
         "noteTexts": {
           "7577047E-EF3A-5336-A81C-184CA3A7BF54": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
           "64BB7455-BE21-51A7-BAAF-0A148F8F610A": "# MISSÃO\n\nConstrua uma jornada vertical com dados locais, UI, API e persistência. Teste autenticação e isolamento quando aplicáveis. Entregue build, testes e execução.\n",
-          "2AF21700-3D56-5AA1-86CC-B266DA30B0DA": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design, pesquisa ou testes após confirmar preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+          "2AF21700-3D56-5AA1-86CC-B266DA30B0DA": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
           "36268556-65E9-5902-9628-3ABD243C890F": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
         },
         "noteToNoteConnections": [],
@@ -3464,7 +3480,7 @@
         "noteTexts": {
           "0120CC2F-8D7B-5169-BEF4-634305CFE756": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
           "4B839903-B9A5-5708-B25A-1BA89D1EC9EE": "# MISSÃO\n\nEntregue site original com navegação, interações reais, responsividade, acessibilidade e screenshots em navegador; teste erros e build.\n",
-          "04DD1E1B-FD4F-5B9E-87C7-50D4F4317587": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design, pesquisa ou testes após confirmar preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+          "04DD1E1B-FD4F-5B9E-87C7-50D4F4317587": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
           "4E532700-BC35-5808-B971-EE87249F9B8F": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
         },
         "noteToNoteConnections": [],
@@ -4411,7 +4427,7 @@
         "noteTexts": {
           "FEC625D5-A426-54D7-9CB3-EE32C9E2B82D": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
           "37B1BF27-4C83-5936-95F7-D984D8AC3152": "# MISSÃO\n\nDescubra SDK/JDK/Gradle; entregue fonte, APK debug se compilado e evidência do emulador. Sem publicação ou assinatura release.\n",
-          "C60B7BB9-1A62-5B02-85A3-3E665367DFF4": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design, pesquisa ou testes após confirmar preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+          "C60B7BB9-1A62-5B02-85A3-3E665367DFF4": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
           "2A44376B-C5E7-5F83-92A6-DB9F21E149B5": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
         },
         "noteToNoteConnections": [],
@@ -5374,7 +5390,7 @@
         "noteTexts": {
           "DC38F583-8A64-5EED-98CB-E30EFF380AE5": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
           "7F9FBBA2-509C-581D-B206-74B69E850B76": "# MISSÃO\n\nDefina mapa de tags sintéticas e telas. Entregue projeto offline ou protótipo claramente rotulado, screenshots e testes no simulador. Somente cópia offline e simulador isolado. Sem conexão a PLC/rede industrial, transferência, alteração online, atuação física ou funções de segurança. Confirme fabricante, versão, licença e isolamento antes de usar editor. Um operador GUI por vez. Consulte .factory/docs/SEGURANCA-OT.md.\n",
-          "8425E648-C765-57EA-9C76-A051E104FFEF": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design, pesquisa ou testes após confirmar preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+          "8425E648-C765-57EA-9C76-A051E104FFEF": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
           "AAF53784-5C47-5489-828E-617973280EF6": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
         },
         "noteToNoteConnections": [],
@@ -6337,7 +6353,7 @@
         "noteTexts": {
           "B757556A-9068-5423-9677-88AF01C4251D": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
           "38A55C8D-B167-5386-8E07-0002C0FA612A": "# MISSÃO\n\nDefina requisitos autorizados não perigosos, interfaces fictícias, projeto offline, compilação e testes simulados. Não inclua funções de proteção nem procedimentos de campo. Somente cópia offline e simulador isolado. Sem conexão a PLC/rede industrial, transferência, alteração online, atuação física ou funções de segurança. Confirme fabricante, versão, licença e isolamento antes de usar editor. Um operador GUI por vez. Consulte .factory/docs/SEGURANCA-OT.md.\n",
-          "A04418E9-8458-56A0-A756-C4C378F65263": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design, pesquisa ou testes após confirmar preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+          "A04418E9-8458-56A0-A756-C4C378F65263": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
           "828B4C38-E2E5-5B39-BF36-F13BC506EB71": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
         },
         "noteToNoteConnections": [],
@@ -6418,6 +6434,953 @@
           "prompt": "Prepare pacote reproduzível, instruções de execução, versão, changelog, relação de artefatos, evidências, limitações e rollback. Confirme aceites de QA/Revisor. Solicite autorização para qualquer publicação, push, PR, merge ou gasto. Em OT entregue offline para revisão humana, nunca comissione.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
           "color": "#334155",
           "icon": "package"
+        }
+      ],
+      "workspaceId": "D154BEAB-1CE2-5846-A85B-25079956934B"
+    },
+    {
+      "appVersion": "0.45.6",
+      "color": "#7C3AED",
+      "createdAt": "2026-12-16T00:00:00Z",
+      "description": "Audite código existente sem alterar como auditor: rode quality_gate, análise de clones/código morto, lint, tipos, revisão lógica e testes reais. Registre severidade e evidência, delegue correções ao builder e revalide. Cursor opcional após teste do preset. Modelo v1 original: revise os comandos antes de adicionar ao canvas, confirme contas e roles.",
+      "formatVersion": 1,
+      "icon": "sparkles",
+      "id": "E8A0B948-A871-5620-B12C-CD71B80904E7",
+      "name": "AF · Auditoria e qualidade",
+      "payload": {
+        "connections": [
+          {
+            "createdAt": "2026-12-16T00:00:00Z",
+            "id": "33BFA556-5C8A-567C-A382-20FF392CFCAD",
+            "ropePoints": [
+              [
+                9425.0,
+                8580.0
+              ],
+              [
+                9425.0,
+                8588.503
+              ],
+              [
+                9425.0,
+                8596.9443
+              ],
+              [
+                9425.0,
+                8605.2638
+              ],
+              [
+                9425.0,
+                8613.4046
+              ],
+              [
+                9425.0,
+                8621.3137
+              ],
+              [
+                9425.0,
+                8628.9443
+              ],
+              [
+                9425.0,
+                8636.2561
+              ],
+              [
+                9425.0,
+                8643.2169
+              ],
+              [
+                9425.0,
+                8649.803
+              ],
+              [
+                9425.0,
+                8656.0
+              ],
+              [
+                9425.0,
+                8661.803
+              ],
+              [
+                9425.0,
+                8667.2169
+              ],
+              [
+                9425.0,
+                8672.2561
+              ],
+              [
+                9425.0,
+                8676.9443
+              ],
+              [
+                9425.0,
+                8681.3137
+              ],
+              [
+                9425.0,
+                8685.4046
+              ],
+              [
+                9425.0,
+                8689.2638
+              ],
+              [
+                9425.0,
+                8692.9443
+              ],
+              [
+                9425.0,
+                8696.503
+              ],
+              [
+                9425.0,
+                8700.0
+              ]
+            ],
+            "terminalIdA": "2C3AF374-3D4F-52F4-97CF-0F87131E7977",
+            "terminalIdB": "3F431A03-9E3F-5E0C-A9A5-848E77348006"
+          }
+        ],
+        "drawings": [],
+        "nodes": [
+          {
+            "content": {
+              "terminal": {
+                "_0": {
+                  "agentType": "claude_code",
+                  "autoScrollLocked": false,
+                  "color": "#7C3AED",
+                  "command": "claude",
+                  "icon": "terminal",
+                  "id": "2C3AF374-3D4F-52F4-97CF-0F87131E7977",
+                  "isManager": true,
+                  "isUnloaded": false,
+                  "lastActiveAt": "1970-01-01T00:00:00Z",
+                  "monitorWithOmbro": true,
+                  "name": "Maestro",
+                  "scrollbackFile": "",
+                  "scrollbackLineCount": 0,
+                  "shellPath": "",
+                  "shortcutMode": {
+                    "kind": "automatic"
+                  },
+                  "status": "restored",
+                  "workingDirectory": "",
+                  "assignedRoleId": "D4050000-2026-4000-8000-000000000001"
+                }
+              }
+            },
+            "createdAt": "2026-12-16T00:00:00Z",
+            "frame": [
+              [
+                9000,
+                8000
+              ],
+              [
+                850,
+                580
+              ]
+            ],
+            "id": "3B3464E5-58F7-5BCF-8463-06F6FC0AEC43",
+            "isLocked": false,
+            "lastModifiedAt": "2026-12-16T00:00:00Z",
+            "zIndex": 50
+          },
+          {
+            "content": {
+              "terminal": {
+                "_0": {
+                  "agentType": "codex",
+                  "autoScrollLocked": false,
+                  "color": "#475569",
+                  "command": "codex",
+                  "icon": "terminal",
+                  "id": "3F431A03-9E3F-5E0C-A9A5-848E77348006",
+                  "isManager": false,
+                  "isUnloaded": false,
+                  "lastActiveAt": "1970-01-01T00:00:00Z",
+                  "monitorWithOmbro": true,
+                  "name": "AF-AuditorCodigo",
+                  "scrollbackFile": "",
+                  "scrollbackLineCount": 0,
+                  "shellPath": "",
+                  "shortcutMode": {
+                    "kind": "automatic"
+                  },
+                  "status": "restored",
+                  "workingDirectory": "",
+                  "assignedRoleId": "D4050000-2026-4000-8000-000000000017"
+                }
+              }
+            },
+            "createdAt": "2026-12-16T00:00:00Z",
+            "frame": [
+              [
+                9000,
+                8700
+              ],
+              [
+                850,
+                580
+              ]
+            ],
+            "id": "16A50854-07A8-5A9D-9AAA-72ADEFCD0EFD",
+            "isLocked": false,
+            "lastModifiedAt": "2026-12-16T00:00:00Z",
+            "zIndex": 51
+          },
+          {
+            "content": {
+              "stickyNote": {
+                "_0": {
+                  "color": "yellow",
+                  "fileName": "COMEÇAR.md",
+                  "fontSize": 16,
+                  "hasCustomName": true,
+                  "isContentLocked": false,
+                  "isPreviewing": true,
+                  "storageMode": {
+                    "managed": {}
+                  }
+                }
+              }
+            },
+            "createdAt": "2026-12-16T00:00:00Z",
+            "frame": [
+              [
+                10030,
+                8000
+              ],
+              [
+                570,
+                305
+              ]
+            ],
+            "id": "901FA819-FC2A-545E-8790-C6C7A5407F00",
+            "isLocked": false,
+            "lastModifiedAt": "2026-12-16T00:00:00Z",
+            "zIndex": 52
+          },
+          {
+            "content": {
+              "stickyNote": {
+                "_0": {
+                  "color": "blue",
+                  "fileName": "MISSÃO.md",
+                  "fontSize": 16,
+                  "hasCustomName": true,
+                  "isContentLocked": false,
+                  "isPreviewing": true,
+                  "storageMode": {
+                    "managed": {}
+                  }
+                }
+              }
+            },
+            "createdAt": "2026-12-16T00:00:00Z",
+            "frame": [
+              [
+                10030,
+                8370
+              ],
+              [
+                570,
+                305
+              ]
+            ],
+            "id": "DEF8AA88-820B-59D7-A43A-59B95538870C",
+            "isLocked": false,
+            "lastModifiedAt": "2026-12-16T00:00:00Z",
+            "zIndex": 53
+          },
+          {
+            "content": {
+              "stickyNote": {
+                "_0": {
+                  "color": "purple",
+                  "fileName": "CONTAS E TIME.md",
+                  "fontSize": 16,
+                  "hasCustomName": true,
+                  "isContentLocked": false,
+                  "isPreviewing": true,
+                  "storageMode": {
+                    "managed": {}
+                  }
+                }
+              }
+            },
+            "createdAt": "2026-12-16T00:00:00Z",
+            "frame": [
+              [
+                10030,
+                8740
+              ],
+              [
+                570,
+                305
+              ]
+            ],
+            "id": "C98E4270-3D55-535F-9506-B83988054FCC",
+            "isLocked": false,
+            "lastModifiedAt": "2026-12-16T00:00:00Z",
+            "zIndex": 54
+          },
+          {
+            "content": {
+              "stickyNote": {
+                "_0": {
+                  "color": "green",
+                  "fileName": "PORTÕES DE QUALIDADE.md",
+                  "fontSize": 16,
+                  "hasCustomName": true,
+                  "isContentLocked": false,
+                  "isPreviewing": true,
+                  "storageMode": {
+                    "managed": {}
+                  }
+                }
+              }
+            },
+            "createdAt": "2026-12-16T00:00:00Z",
+            "frame": [
+              [
+                10030,
+                9110
+              ],
+              [
+                570,
+                305
+              ]
+            ],
+            "id": "FF5E4994-4861-5823-8086-AAECD1CA080A",
+            "isLocked": false,
+            "lastModifiedAt": "2026-12-16T00:00:00Z",
+            "zIndex": 55
+          }
+        ],
+        "noteConnections": [
+          {
+            "createdAt": "2026-12-16T00:00:00Z",
+            "id": "34D72FF8-A633-5BD7-B925-927DCFBD9923",
+            "ropePoints": [
+              [
+                9850.0,
+                8290.0
+              ],
+              [
+                9859.0,
+                8285.628
+              ],
+              [
+                9868.0,
+                8281.1943
+              ],
+              [
+                9877.0,
+                8276.6388
+              ],
+              [
+                9886.0,
+                8271.9046
+              ],
+              [
+                9895.0,
+                8266.9387
+              ],
+              [
+                9904.0,
+                8261.6943
+              ],
+              [
+                9913.0,
+                8256.1311
+              ],
+              [
+                9922.0,
+                8250.2169
+              ],
+              [
+                9931.0,
+                8243.928
+              ],
+              [
+                9940.0,
+                8237.25
+              ],
+              [
+                9949.0,
+                8230.178
+              ],
+              [
+                9958.0,
+                8222.7169
+              ],
+              [
+                9967.0,
+                8214.8811
+              ],
+              [
+                9976.0,
+                8206.6943
+              ],
+              [
+                9985.0,
+                8198.1887
+              ],
+              [
+                9994.0,
+                8189.4046
+              ],
+              [
+                10003.0,
+                8180.3888
+              ],
+              [
+                10012.0,
+                8171.1943
+              ],
+              [
+                10021.0,
+                8161.878
+              ],
+              [
+                10030.0,
+                8152.5
+              ]
+            ],
+            "terminalId": "2C3AF374-3D4F-52F4-97CF-0F87131E7977",
+            "noteNodeId": "901FA819-FC2A-545E-8790-C6C7A5407F00"
+          },
+          {
+            "createdAt": "2026-12-16T00:00:00Z",
+            "id": "F58659A4-2E23-5CB2-8988-617928B00CBD",
+            "ropePoints": [
+              [
+                9850.0,
+                8290.0
+              ],
+              [
+                9859.0,
+                8304.128
+              ],
+              [
+                9868.0,
+                8318.1943
+              ],
+              [
+                9877.0,
+                8332.1388
+              ],
+              [
+                9886.0,
+                8345.9046
+              ],
+              [
+                9895.0,
+                8359.4387
+              ],
+              [
+                9904.0,
+                8372.6943
+              ],
+              [
+                9913.0,
+                8385.6311
+              ],
+              [
+                9922.0,
+                8398.2169
+              ],
+              [
+                9931.0,
+                8410.428
+              ],
+              [
+                9940.0,
+                8422.25
+              ],
+              [
+                9949.0,
+                8433.678
+              ],
+              [
+                9958.0,
+                8444.7169
+              ],
+              [
+                9967.0,
+                8455.3811
+              ],
+              [
+                9976.0,
+                8465.6943
+              ],
+              [
+                9985.0,
+                8475.6887
+              ],
+              [
+                9994.0,
+                8485.4046
+              ],
+              [
+                10003.0,
+                8494.8888
+              ],
+              [
+                10012.0,
+                8504.1943
+              ],
+              [
+                10021.0,
+                8513.378
+              ],
+              [
+                10030.0,
+                8522.5
+              ]
+            ],
+            "terminalId": "2C3AF374-3D4F-52F4-97CF-0F87131E7977",
+            "noteNodeId": "DEF8AA88-820B-59D7-A43A-59B95538870C"
+          },
+          {
+            "createdAt": "2026-12-16T00:00:00Z",
+            "id": "56B46852-22B9-5EFC-A3D1-AA77A2516535",
+            "ropePoints": [
+              [
+                9850.0,
+                8290.0
+              ],
+              [
+                9873.25,
+                8315.003
+              ],
+              [
+                9896.5,
+                8339.9443
+              ],
+              [
+                9919.75,
+                8364.7638
+              ],
+              [
+                9943.0,
+                8389.4046
+              ],
+              [
+                9966.25,
+                8413.8137
+              ],
+              [
+                9989.5,
+                8437.9443
+              ],
+              [
+                10012.75,
+                8461.7561
+              ],
+              [
+                10036.0,
+                8485.2169
+              ],
+              [
+                10059.25,
+                8508.303
+              ],
+              [
+                10082.5,
+                8531.0
+              ],
+              [
+                10105.75,
+                8553.303
+              ],
+              [
+                10129.0,
+                8575.2169
+              ],
+              [
+                10152.25,
+                8596.7561
+              ],
+              [
+                10175.5,
+                8617.9443
+              ],
+              [
+                10198.75,
+                8638.8137
+              ],
+              [
+                10222.0,
+                8659.4046
+              ],
+              [
+                10245.25,
+                8679.7638
+              ],
+              [
+                10268.5,
+                8699.9443
+              ],
+              [
+                10291.75,
+                8720.003
+              ],
+              [
+                10315.0,
+                8740.0
+              ]
+            ],
+            "terminalId": "2C3AF374-3D4F-52F4-97CF-0F87131E7977",
+            "noteNodeId": "C98E4270-3D55-535F-9506-B83988054FCC"
+          },
+          {
+            "createdAt": "2026-12-16T00:00:00Z",
+            "id": "13426AD5-ABE2-5434-B3BA-6F7C7FA63850",
+            "ropePoints": [
+              [
+                9425.0,
+                8580.0
+              ],
+              [
+                9469.5,
+                8609.003
+              ],
+              [
+                9514.0,
+                8637.9443
+              ],
+              [
+                9558.5,
+                8666.7638
+              ],
+              [
+                9603.0,
+                8695.4046
+              ],
+              [
+                9647.5,
+                8723.8137
+              ],
+              [
+                9692.0,
+                8751.9443
+              ],
+              [
+                9736.5,
+                8779.7561
+              ],
+              [
+                9781.0,
+                8807.2169
+              ],
+              [
+                9825.5,
+                8834.303
+              ],
+              [
+                9870.0,
+                8861.0
+              ],
+              [
+                9914.5,
+                8887.303
+              ],
+              [
+                9959.0,
+                8913.2169
+              ],
+              [
+                10003.5,
+                8938.7561
+              ],
+              [
+                10048.0,
+                8963.9443
+              ],
+              [
+                10092.5,
+                8988.8137
+              ],
+              [
+                10137.0,
+                9013.4046
+              ],
+              [
+                10181.5,
+                9037.7638
+              ],
+              [
+                10226.0,
+                9061.9443
+              ],
+              [
+                10270.5,
+                9086.003
+              ],
+              [
+                10315.0,
+                9110.0
+              ]
+            ],
+            "terminalId": "2C3AF374-3D4F-52F4-97CF-0F87131E7977",
+            "noteNodeId": "FF5E4994-4861-5823-8086-AAECD1CA080A"
+          },
+          {
+            "createdAt": "2026-12-16T00:00:00Z",
+            "id": "A6551FAE-51E7-5A1F-9AF8-9DABD6548940",
+            "ropePoints": [
+              [
+                9850.0,
+                8990.0
+              ],
+              [
+                9859.0,
+                8969.128
+              ],
+              [
+                9868.0,
+                8948.1943
+              ],
+              [
+                9877.0,
+                8927.1388
+              ],
+              [
+                9886.0,
+                8905.9046
+              ],
+              [
+                9895.0,
+                8884.4387
+              ],
+              [
+                9904.0,
+                8862.6943
+              ],
+              [
+                9913.0,
+                8840.6311
+              ],
+              [
+                9922.0,
+                8818.2169
+              ],
+              [
+                9931.0,
+                8795.428
+              ],
+              [
+                9940.0,
+                8772.25
+              ],
+              [
+                9949.0,
+                8748.678
+              ],
+              [
+                9958.0,
+                8724.7169
+              ],
+              [
+                9967.0,
+                8700.3811
+              ],
+              [
+                9976.0,
+                8675.6943
+              ],
+              [
+                9985.0,
+                8650.6887
+              ],
+              [
+                9994.0,
+                8625.4046
+              ],
+              [
+                10003.0,
+                8599.8888
+              ],
+              [
+                10012.0,
+                8574.1943
+              ],
+              [
+                10021.0,
+                8548.378
+              ],
+              [
+                10030.0,
+                8522.5
+              ]
+            ],
+            "terminalId": "3F431A03-9E3F-5E0C-A9A5-848E77348006",
+            "noteNodeId": "DEF8AA88-820B-59D7-A43A-59B95538870C"
+          },
+          {
+            "createdAt": "2026-12-16T00:00:00Z",
+            "id": "185E5BCF-84C0-5334-B897-9AC5475709DF",
+            "ropePoints": [
+              [
+                9850.0,
+                8990.0
+              ],
+              [
+                9859.0,
+                9006.128
+              ],
+              [
+                9868.0,
+                9022.1943
+              ],
+              [
+                9877.0,
+                9038.1388
+              ],
+              [
+                9886.0,
+                9053.9046
+              ],
+              [
+                9895.0,
+                9069.4387
+              ],
+              [
+                9904.0,
+                9084.6943
+              ],
+              [
+                9913.0,
+                9099.6311
+              ],
+              [
+                9922.0,
+                9114.2169
+              ],
+              [
+                9931.0,
+                9128.428
+              ],
+              [
+                9940.0,
+                9142.25
+              ],
+              [
+                9949.0,
+                9155.678
+              ],
+              [
+                9958.0,
+                9168.7169
+              ],
+              [
+                9967.0,
+                9181.3811
+              ],
+              [
+                9976.0,
+                9193.6943
+              ],
+              [
+                9985.0,
+                9205.6887
+              ],
+              [
+                9994.0,
+                9217.4046
+              ],
+              [
+                10003.0,
+                9228.8888
+              ],
+              [
+                10012.0,
+                9240.1943
+              ],
+              [
+                10021.0,
+                9251.378
+              ],
+              [
+                10030.0,
+                9262.5
+              ]
+            ],
+            "terminalId": "3F431A03-9E3F-5E0C-A9A5-848E77348006",
+            "noteNodeId": "FF5E4994-4861-5823-8086-AAECD1CA080A"
+          }
+        ],
+        "noteTexts": {
+          "901FA819-FC2A-545E-8790-C6C7A5407F00": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
+          "DEF8AA88-820B-59D7-A43A-59B95538870C": "# MISSÃO\n\nAudite código existente sem alterar como auditor: rode quality_gate, análise de clones/código morto, lint, tipos, revisão lógica e testes reais. Registre severidade e evidência, delegue correções ao builder e revalide. Cursor opcional após teste do preset.\n",
+          "C98E4270-3D55-535F-9506-B83988054FCC": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+          "FF5E4994-4861-5823-8086-AAECD1CA080A": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
+        },
+        "noteToNoteConnections": [],
+        "portalConnections": [],
+        "portalToPortalConnections": [],
+        "sourceWorkingDirectory": "",
+        "sourceWorkspaceId": "D154BEAB-1CE2-5846-A85B-25079956934B"
+      },
+      "roles": [
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000001",
+          "name": "AF-Maestro",
+          "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
+          "color": "#7C3AED",
+          "icon": "crown"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000017",
+          "name": "AF-AuditorCodigo",
+          "prompt": "Audite o código de maneira independente: sintaxe, lint, tipos, clones, funções/arquivos/exports não usados, caminhos inalcançáveis, complexidade, exceções ignoradas, dependências, segredos e lógica versus SPEC. Use af-code-audit e quality_gate. Execute ferramentas somente instaladas e autorizadas; não aplique autofix, não exclua código automaticamente, diferencie candidato estático de defeito provado. Liste severidade, arquivo/linha, reprodução, teste regressivo, responsável e evidência. Não escreva no código que audita.\n\nLeia AGENTS.md, SPEC, TASKS e PLAYBOOK. Confirme a raiz, WP e caminhos. Use somente ambiente autorizado; nenhum segredo, publicação, operação física, conexão industrial ou desativação de permissões. Reporte ao Maestro resultados reais e bloqueios.",
+          "color": "#475569",
+          "icon": "search"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000018",
+          "name": "AF-TestEngineer",
+          "prompt": "Converta requisitos em testes independentes: unitário, integração, contrato, E2E, casos limites, erros e regressão. Revise assertions, mocks que ocultam falhas, testes sem assert, cobertura de ramos e mutação quando viável. Use af-test-engineer; reproduza defeito antes da correção, execute teste depois. Não altere produção nem declare PASS se teste não aconteceu. Em OT somente simulação isolada e requisitos permitidos.\n\nLeia AGENTS.md, SPEC, TASKS e PLAYBOOK. Confirme a raiz, WP e caminhos. Use somente ambiente autorizado; nenhum segredo, publicação, operação física, conexão industrial ou desativação de permissões. Reporte ao Maestro resultados reais e bloqueios.",
+          "color": "#0D9488",
+          "icon": "check-circle"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000011",
+          "name": "AF-QA",
+          "prompt": "Defina casos rastreáveis aos critérios de aceite e execute-os de forma independente, incluindo erros, limites e regressões. Capture comando, resultado, ambiente e artefato. Classifique falhas e não verificado; nunca aprove o que não conseguiu testar. Não corrija silenciosamente o código que testa.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
+          "color": "#0D9488",
+          "icon": "check-circle"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000012",
+          "name": "AF-Revisor",
+          "prompt": "Revise diff em relação à base e ao SPEC, contratos, corretude, manutenção, dependências e riscos. Cite arquivo/linha, severidade, evidência e tratamento. Diferencie bloqueador de sugestão; não edite código nem aprove sua própria autoria. Exija teste reproduzível.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
+          "color": "#475569",
+          "icon": "search"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000013",
+          "name": "AF-Seguranca",
+          "prompt": "Revise limites de privilégio, dados, segredos, autorização, dependências, rede, superfícies externas e riscos de operação. Use somente testes autorizados em ambiente local e dados sintéticos. Em OT, verifique isolamento estrito e ausência de caminhos a equipamento físico. Não realize varreduras externas nem ações de intrusão.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
+          "color": "#B91C1C",
+          "icon": "shield"
+        },
+        {
+          "schemaVersion": 1,
+          "id": "D4050000-2026-4000-8000-000000000014",
+          "name": "AF-Integrador",
+          "prompt": "Integre apenas WPs autorizadas com bases conhecidas, sem sobrescrever trabalho alheio. Resolva conflitos com responsáveis; execute build e testes de integração em ambiente descartável. Entregue diff integrado e resultados; não faça push/merge remoto nem deploy.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
+          "color": "#6366F1",
+          "icon": "git-merge"
         }
       ],
       "workspaceId": "D154BEAB-1CE2-5846-A85B-25079956934B"

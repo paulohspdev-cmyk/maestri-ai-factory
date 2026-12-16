@@ -18,3 +18,5 @@ Não é um benchmark de modelos. Não pressupomos capacidade ilimitada, nem que 
 
 ## Ferramenta implementada
 O controle local `factoryctl.py` guarda medições oficiais inseridas pelo Maestro, identifica cota desconhecida/desatualizada/alta e bloqueia novos claims locais. Limite inicial de três WPs ativas para preservar o terminal líder; não é limite de API. Veja [CONTROLE-OPERACIONAL.md](CONTROLE-OPERACIONAL.md). Esta ferramenta não coleta consumo automaticamente, não impede terminal real de executar e não estima tokens ou saldo monetário. Consulte medidores oficiais e não omita janelas.
+
+Cursor é uma quinta conta **opcional**. Configure preset real, smoke da comunicação e medidores oficiais; só então habilite o alias local em agent-routing.json. Não aumente automaticamente limite de trabalho, nem presuma que a assinatura seja ilimitada. Veja [CURSOR.md](CURSOR.md).

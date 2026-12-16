@@ -31,3 +31,15 @@ Os prompts/arquivos deste projeto são originais; não se trata de redistribuir 
 - Rotinas: https://www.themaestri.app/en/docs/routines
 - Skills do Antigravity: https://antigravity.google/docs/skills/
 - Diretórios de Skills Claude/Codex: https://developers.openai.com/api/reference/cli
+
+- Cursor download: https://cursor.com/download
+- Grok Build CLI: https://docs.grok.com/build/overview
+- Ruff: https://docs.astral.sh/ruff/
+- Knip: https://knip.dev/
+- Vulture: https://github.com/jendrikseipp/vulture
+- jscpd: https://github.com/kucherenko/jscpd
+- SonarQube: https://docs.sonarsource.com/sonarqube-community-build/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates
+- Mutation tests: https://stryker-mutator.io/docs/
+- Android Lint: https://developer.android.com/studio/write/lint
+- Detekt: https://detekt.dev/docs/gettingstarted/gradle/
+- Gitleaks: https://github.com/gitleaks/gitleaks

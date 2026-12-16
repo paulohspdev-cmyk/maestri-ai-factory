@@ -41,3 +41,5 @@ python .factory/scripts/factoryctl.py resume
 O estado e eventos ficam em `.factory/local/state.sqlite3` (ignorados pelo Git). Transações serializam claims. O relatório resume quotas, WPs e os últimos 15 eventos e sinaliza WP RUNNING há mais de 45 minutos desde a última atualização (não prova que o agente travou). Leia também MEMORY.md e RESUME.md; atualize checkpoints e evidências versionáveis no repositório privado do projeto. Não grave segredos, tokens, dados sensíveis nem logs completos. Não envie a base SQLite a terceiros.
 
 SPEC, TASKS e DECISIONS são o contrato versionado; a base registra transições operacionais. O Maestro reconcilia ambos. Se houver divergência, pare e confira o estado real em Git/Maestri. O controle é aplicável a qualquer CLI, mas a conformidade do agente depende do uso correto.
+## Gate de qualidade V4
+O controle de WPs continua independente: antes de solicitar review/pass, o Maestro e o QA devem consultar o quality_gate correspondente à stack e atestar checks reais. Leia [QUALIDADE-DE-CODIGO.md](QUALIDADE-DE-CODIGO.md). Cursor opcional fica desabilitado no catálogo até confirmação local, sem consumo automático.

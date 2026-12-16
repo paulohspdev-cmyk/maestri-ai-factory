@@ -45,3 +45,6 @@ Não confunda biblioteca de roles com um arquivo de Partitura. O layout é criad
 
 ## 6. Controle de execução e skills (V3)
 Na raiz de projeto gerado, rode `python .factory/scripts/factoryctl.py init`. Leia `.factory/docs/CONTROLE-OPERACIONAL.md`; registre uso real por janela antes do claim. Confirme as skills em `.agents/skills/` e `.claude/skills/`. Para primeiro projeto real, use `.factory/pilots/01-site/BRIEFING.md` e critérios do teste de navegador. Rotinas desligadas por padrão até aprovação. A suíte do kit é `python scripts/check_all.py`.
+
+## 7. Qualidade e Cursor (V4)
+Leia `.factory/docs/QUALIDADE-DE-CODIGO.md`: selecione perfis de stack e inicie o quality gate. Para auditoria de projeto existente, use partitura `07-qualidade.maestripartitura`. Consulte `.factory/docs/CURSOR.md` para teste de shell e preset extra, sem habilitação inicial.

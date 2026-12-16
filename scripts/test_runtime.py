@@ -115,7 +115,7 @@ class ContentTests(unittest.TestCase):
     def test_skills(self):
         a=sorted((ROOT/".agents/skills").glob("*/SKILL.md"))
         b=sorted((ROOT/".claude/skills").glob("*/SKILL.md"))
-        self.assertEqual(len(a),12); self.assertEqual(len(b),12)
+        self.assertEqual(len(a),16); self.assertEqual(len(b),16)
         for p,q in zip(a,b):
             x=p.read_text(encoding="utf-8")
             self.assertEqual(x,q.read_text(encoding="utf-8"))

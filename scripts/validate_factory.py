@@ -35,11 +35,12 @@ def main():
                 assert (dest / path).is_file(), path
             assert f"- Trilha: {kind}" in (dest / ".factory/BRIEFING.md").read_text(encoding="utf-8")
             assert len(list((dest / ".maestri/roles").glob("*/role.json"))) == len(roles)
-            assert len(list((dest / ".factory/partituras").glob("*.maestripartitura"))) == 3
+            assert len(list((dest / ".factory/partituras").glob("*.maestripartitura"))) == 4
+            assert (dest / ".factory/scripts/quality_gate.py").is_file()
             assert (dest / ".factory/scripts/factoryctl.py").is_file()
             assert (dest / ".factory/MEMORY.md").is_file()
             assert (dest / ".factory/routines/catalog.json").is_file()
-            assert len(list((dest / ".agents/skills").glob("*/SKILL.md"))) == len(list((dest / ".claude/skills").glob("*/SKILL.md"))) == 12
+            assert len(list((dest / ".agents/skills").glob("*/SKILL.md"))) == len(list((dest / ".claude/skills").glob("*/SKILL.md"))) == 16
             try:
                 create_project(dest, kind)
             except ValueError:

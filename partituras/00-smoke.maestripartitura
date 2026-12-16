@@ -876,7 +876,7 @@
     "noteTexts": {
       "39ABDF64-E720-50FA-B99C-237D695EDF10": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
       "C2B8BD02-3A8F-5BAA-B949-EB66FB84F58A": "# MISSÃO\n\nNão implementar. Maestro envia pergunta ao colega real pelo Maestri, recebe resposta e anota PASS/FAIL. Confirme os presets e as contas; nenhum teste individual prova o time inteiro.\n",
-      "A10C48C1-EF21-5C41-80E8-5AD1DEC225DA": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design, pesquisa ou testes após confirmar preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+      "A10C48C1-EF21-5C41-80E8-5AD1DEC225DA": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
       "73C5040C-09BC-5BF2-BDBF-E35D563E4340": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
     },
     "noteToNoteConnections": [],

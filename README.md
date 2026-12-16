@@ -14,11 +14,17 @@ Fábrica de projetos originais orquestrada no Maestri: SaaS, aplicações Androi
 
 ## Partituras reutilizáveis
 
-Sete modelos próprios em formato nativo v1, com papéis e canvas definidos: [catálogo de partituras](partituras/README.md). Comece pelo smoke, depois a fábrica dinâmica ou uma trilha. Verifique comandos, contas e compatibilidade antes de adicionar ao canvas. [Guia de importação](docs/PARTITURAS.md).
+Oito modelos próprios em formato nativo v1, com papéis e canvas definidos: [catálogo de partituras](partituras/README.md). Comece pelo smoke, depois a fábrica dinâmica ou uma trilha. Verifique comandos, contas e compatibilidade antes de adicionar ao canvas. [Guia de importação](docs/PARTITURAS.md).
+
+## Qualidade V4
+
+- [Auditoria e gate](docs/QUALIDADE-DE-CODIGO.md) com 6 perfis combináveis, ferramentas de lint, código morto, clones, tipos, testes, segurança e revisão lógica; auditor local sem dependências.
+- [Cursor/Grok CLI opcional](docs/CURSOR.md) por preset de terminal, habilitação após smoke e quota. Sem aumentar concorrência inicialmente.
+- Partitura [Auditoria de código](partituras/07-qualidade.maestripartitura), AuditorCodigo e TestEngineer.
 
 ## Operação V3
 
-- [12 skills](docs/SKILLS.md) compatíveis com projetos Claude Code, Codex e Antigravity (verificar descoberta na versão instalada).
+- [16 skills](docs/SKILLS.md) compatíveis com projetos Claude Code, Codex e Antigravity (verificar descoberta na versão instalada).
 - [Controle operacional local](docs/CONTROLE-OPERACIONAL.md): SQLite, cotas observadas, claims, conflitos de caminhos, revisão e retomada.
 - [Rotinas](routines/README.md): quatro prompts para configurar manualmente, desligados por padrão.
 - [Piloto de aceitação](pilots/README.md): missão site, teste de navegador opcional e prova do trabalho de agentes distintos.
@@ -49,7 +55,7 @@ Dados reais, credenciais, arquivos de clientes e projetos industriais não entra
 
 ## Estado do kit
 
-Versão 3: sete partituras, 12 skills, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
+Versão 4: oito partituras, 16 skills, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
 
 
-Validação local: `python scripts/validate_factory.py`. Para comprovar que o Maestri está orquestrando terminais reais, siga [docs/TESTE-DE-ACEITACAO.md](docs/TESTE-DE-ACEITACAO.md).
+Validação local completa: `python scripts/check_all.py`. Para comprovar que o Maestri está orquestrando terminais reais, siga [docs/TESTE-DE-ACEITACAO.md](docs/TESTE-DE-ACEITACAO.md).

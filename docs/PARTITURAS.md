@@ -16,7 +16,7 @@ Não importamos nem executamos partituras externas. Algumas incluem flags de per
 3. Revise a prévia, as responsabilidades e comandos; escolha escopo. Se o importador rejeitar qualquer campo, anote versão/erro; não force. Selecione os papéis/presets localmente quando necessário.
 4. Adicione ao canvas somente após revisar os comandos. O líder executa `claude`; colega `codex`. Confirme conta e modo Maestro, edite os terminais se preciso. Sem comandos de bypass.
 5. No terminal líder, cole a instrução COMEÇAR. Rode `maestri list`, confira os nomes, envie uma pergunta de smoke via `maestri ask`, observe a resposta e `maestri check`.
-6. Se aprovado, importe **01-fabrica-dinamica**; confirme as 16 responsabilidades na lista (se o host importar só roles em uso, descubra os sidecars `.maestri/roles`). Para cada projeto, aplique **apenas uma** partitura de trilha.
+6. Se aprovado, importe **01-fabrica-dinamica**; confirme as 18 responsabilidades na lista (se o host importar só roles em uso, descubra os sidecars `.maestri/roles`). Para cada projeto, aplique **apenas uma** partitura de trilha.
 7. Fixe presets/contas reais para Claude, Codex A, Codex B e Antigravity; valide diálogo e revisão independente. Selecione uma partitura, edite se necessário e exporte uma cópia revisada para comparação. Nunca envie conta, credencial ou histórico ao repo público.
 
 ## Critérios de aceitação no Windows
@@ -27,3 +27,4 @@ Não importamos nem executamos partituras externas. Algumas incluem flags de per
 - Um piloto site usa construtor e revisor distintos para criar, construir, executar, testar e documentar uma jornada.
 
 Estado: estrutura e geração validadas localmente; importação, campos runtime, contas e operações da GUI aguardam o app real. Reporte o erro concreto; nunca declare execução concluída sem evidência.
+A partitura 07-qualidade é um modelo de auditoria; use em ambiente de projeto autorizado, com equipe anterior pausada ou trabalho coordenado. Não introduz Cursor automaticamente: confirme preset na documentação [CURSOR.md](CURSOR.md).

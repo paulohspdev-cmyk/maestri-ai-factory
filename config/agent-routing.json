@@ -31,7 +31,9 @@
         "AF-Revisor",
         "AF-QA",
         "AF-Seguranca",
-        "AF-Release"
+        "AF-Release",
+        "AF-AuditorCodigo",
+        "AF-TestEngineer"
       ]
     },
     {
@@ -43,6 +45,19 @@
         "AF-QA",
         "AF-OperadorWindows"
       ]
+    },
+    {
+      "alias": "cursor",
+      "provider": "Cursor CLI / Grok Build (conforme instalação)",
+      "enabled": false,
+      "optional": true,
+      "preferredRoles": [
+        "AF-AuditorCodigo",
+        "AF-TestEngineer",
+        "AF-Revisor",
+        "AF-Frontend",
+        "AF-Backend"
+      ]
     }
   ],
   "rules": [
@@ -50,6 +65,7 @@
     "Nenhuma conta adicional sem aprovação.",
     "Revisor independente do autor.",
     "Uma sessão GUI por vez.",
-    "Nenhum fallback que burle cotas ou autenticação."
+    "Nenhum fallback que burle cotas ou autenticação.",
+    "Cursor opcional: habilitar somente no config do projeto após confirmar CLI, preset, conta, skill, comunicação e cotas; manter o limite inicial."
   ]
 }

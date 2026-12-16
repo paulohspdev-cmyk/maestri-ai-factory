@@ -12,3 +12,5 @@
 - Pare com bloqueio concreto após duas rodadas de correção sem avanço. Nunca faça loop infinito. É preferível relatar NÃO VERIFICADO a declarar sucesso sem prova.
 
 - Use as skills AF em .agents/skills ou .claude/skills e o controle operacional de .factory/scripts/factoryctl.py em projetos gerados. O Maestro mantém SPEC/TASKS e reconcilia claims com terminais reais. Consulte .factory/docs/CONTROLE-OPERACIONAL.md. Nenhuma quota não observada autoriza início; nenhuma aprovação local substitui evidência e autorização humana.
+
+- Use af-code-audit, af-test-engineer e af-refactor para prevenir duplicação, código morto, lógica incorreta e testes fracos. Em projeto gerado, leia .factory/docs/QUALIDADE-DE-CODIGO.md e execute o gate da stack. Não confunda candidatos de análise estática com prova de defeito; não apague código sem validar uso/contrato. O gate READY_FOR_REVIEW não autoriza publicação.

@@ -1,6 +1,6 @@
 # Inventário somente leitura. Execute no Windows com autorização.
 $ErrorActionPreference = 'Stop'
-$names = @('git','python','py','uvx','claude','codex','agy','maestri','node','npm','java','adb','gradle')
+$names = @('git','python','py','uvx','claude','codex','agy','maestri','node','npm','java','adb','gradle','cursor','cursor-agent','agent','grok','eslint','tsc','knip','jscpd','ruff','vulture','gitleaks','semgrep','detekt')
 foreach ($name in $names) {
     $cmd = Get-Command $name -ErrorAction SilentlyContinue | Select-Object -First 1
     if ($null -ne $cmd) {

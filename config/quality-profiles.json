@@ -1,0 +1,386 @@
+{
+  "schemaVersion": 1,
+  "notes": "Comandos são exemplos a revisar, não executados pelo gate. Nenhum download, instalação, scanner remoto ou correção automática. Perfis combináveis, por exemplo web-js + typescript + python.",
+  "profiles": {
+    "common": [
+      {
+        "id": "logic-review",
+        "title": "Conferir lógica, contrato, casos de borda e erros",
+        "tools": [],
+        "commands": [
+          "Revisão independente contra SPEC, reproduzir bugs e registrar arquivo/linha."
+        ],
+        "required": true
+      },
+      {
+        "id": "independent-review",
+        "title": "Revisor distinto e evidência de aceitação",
+        "tools": [],
+        "commands": [
+          "Revisor não autor; registrar critérios, riscos, comando/saída e decisão."
+        ],
+        "required": true
+      },
+      {
+        "id": "security-review",
+        "title": "Revisar segredos, autorização e dependências",
+        "tools": [
+          "gitleaks",
+          "semgrep"
+        ],
+        "commands": [
+          "gitleaks dir --redact .",
+          "semgrep scan --config <regras-locais-revisadas> --metrics=off <src>",
+          "Confirmar permissões e dados sintéticos; scanners não provam segurança."
+        ],
+        "required": true
+      },
+      {
+        "id": "mutation",
+        "title": "Testes de mutação ou testes negativos de lógica",
+        "tools": [
+          "stryker",
+          "mutmut"
+        ],
+        "commands": [
+          "Executar mutação somente se ferramenta e configuração aprovadas; analisar sobreviventes."
+        ],
+        "required": false
+      }
+    ],
+    "web-js": [
+      {
+        "id": "local-audit",
+        "title": "Auditoria textual e estrutural da Factory",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/quality_gate.py audit"
+        ],
+        "required": true
+      },
+      {
+        "id": "lint-js",
+        "title": "Lint JavaScript/TypeScript",
+        "tools": [
+          "eslint"
+        ],
+        "commands": [
+          "eslint <src> --max-warnings 0"
+        ],
+        "required": true
+      },
+      {
+        "id": "dead-js",
+        "title": "Código morto, exports, arquivos e dependências não usados",
+        "tools": [
+          "knip"
+        ],
+        "commands": [
+          "knip"
+        ],
+        "required": true
+      },
+      {
+        "id": "duplication",
+        "title": "Clones de código e abstrações",
+        "tools": [
+          "jscpd"
+        ],
+        "commands": [
+          "jscpd --min-lines 5 --min-tokens 50 --threshold 5 <src>"
+        ],
+        "required": true
+      },
+      {
+        "id": "tests-js",
+        "title": "Unitários, integração e cobertura de ramos críticos",
+        "tools": [
+          "vitest",
+          "jest"
+        ],
+        "commands": [
+          "Executar script de teste/cobertura revisado e lockfile aprovado; sem instalar por demanda."
+        ],
+        "required": true
+      },
+      {
+        "id": "build",
+        "title": "Build real",
+        "tools": [
+          "npm",
+          "pnpm",
+          "yarn"
+        ],
+        "commands": [
+          "Inspecionar package.json; executar script build revisado."
+        ],
+        "required": true
+      },
+      {
+        "id": "browser",
+        "title": "E2E, acessibilidade e erros de console",
+        "tools": [
+          "playwright",
+          "cypress"
+        ],
+        "commands": [
+          "Executar suite E2E local, teclado, viewport móvel, erro e persistência."
+        ],
+        "required": true
+      }
+    ],
+    "typescript": [
+      {
+        "id": "types-ts",
+        "title": "Tipagem TypeScript",
+        "tools": [
+          "tsc"
+        ],
+        "commands": [
+          "tsc --noEmit"
+        ],
+        "required": true
+      }
+    ],
+    "python": [
+      {
+        "id": "local-audit",
+        "title": "Auditoria textual e AST da Factory",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/quality_gate.py audit"
+        ],
+        "required": true
+      },
+      {
+        "id": "lint-py",
+        "title": "Lint e imports/variáveis não usados",
+        "tools": [
+          "ruff"
+        ],
+        "commands": [
+          "ruff check <src>"
+        ],
+        "required": true
+      },
+      {
+        "id": "dead-py",
+        "title": "Candidatos a funções/classes não usados",
+        "tools": [
+          "vulture"
+        ],
+        "commands": [
+          "vulture <src> <tests> --min-confidence 80"
+        ],
+        "required": true
+      },
+      {
+        "id": "duplication",
+        "title": "Clones de código e abstrações",
+        "tools": [
+          "jscpd"
+        ],
+        "commands": [
+          "jscpd --min-lines 5 --min-tokens 50 --threshold 5 <src>"
+        ],
+        "required": true
+      },
+      {
+        "id": "types-py",
+        "title": "Tipagem Python quando adotada",
+        "tools": [
+          "mypy",
+          "pyright"
+        ],
+        "commands": [
+          "mypy <src>"
+        ],
+        "required": false
+      },
+      {
+        "id": "tests-py",
+        "title": "Unitários, integração e cobertura",
+        "tools": [
+          "pytest",
+          "coverage"
+        ],
+        "commands": [
+          "python -m pytest",
+          "coverage run --branch -m pytest",
+          "coverage report"
+        ],
+        "required": true
+      },
+      {
+        "id": "build-py",
+        "title": "Execução/build reproduzível",
+        "tools": [
+          "python"
+        ],
+        "commands": [
+          "Executar instalação/build/entrada local conforme contrato, em ambiente descartável aprovado."
+        ],
+        "required": true
+      }
+    ],
+    "static-site": [
+      {
+        "id": "local-audit",
+        "title": "Auditoria textual da Factory",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/quality_gate.py audit"
+        ],
+        "required": true
+      },
+      {
+        "id": "duplication",
+        "title": "Clones de código e abstrações",
+        "tools": [
+          "jscpd"
+        ],
+        "commands": [
+          "jscpd --min-lines 5 --min-tokens 50 --threshold 5 <src>"
+        ],
+        "required": true
+      },
+      {
+        "id": "browser",
+        "title": "Teste de navegação, responsividade, teclado e interação",
+        "tools": [
+          "playwright"
+        ],
+        "commands": [
+          "Executar testes no navegador local e medir fluxo; conferir HTML/links/console."
+        ],
+        "required": true
+      }
+    ],
+    "android": [
+      {
+        "id": "local-audit",
+        "title": "Auditoria textual da Factory",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/quality_gate.py audit"
+        ],
+        "required": true
+      },
+      {
+        "id": "lint-android",
+        "title": "Android Lint (variante aprovada)",
+        "tools": [
+          "gradle"
+        ],
+        "commands": [
+          ".\\\\gradlew.bat --offline lintDebug"
+        ],
+        "required": true
+      },
+      {
+        "id": "detekt",
+        "title": "Complexidade/estilo Kotlin",
+        "tools": [
+          "gradle",
+          "detekt"
+        ],
+        "commands": [
+          ".\\\\gradlew.bat --offline detekt"
+        ],
+        "required": false
+      },
+      {
+        "id": "duplication",
+        "title": "Clones de código e abstrações",
+        "tools": [
+          "jscpd"
+        ],
+        "commands": [
+          "jscpd --min-lines 5 --min-tokens 50 --threshold 5 <src>"
+        ],
+        "required": true
+      },
+      {
+        "id": "tests-android",
+        "title": "Unitários e instrumentados quando aplicáveis",
+        "tools": [
+          "gradle"
+        ],
+        "commands": [
+          ".\\\\gradlew.bat --offline testDebugUnitTest",
+          "Testes instrumentados somente em emulador isolado aprovado."
+        ],
+        "required": true
+      },
+      {
+        "id": "build-android",
+        "title": "APK debug compilado",
+        "tools": [
+          "gradle"
+        ],
+        "commands": [
+          ".\\\\gradlew.bat --offline assembleDebug"
+        ],
+        "required": true
+      },
+      {
+        "id": "emulator",
+        "title": "Execução e cenários no emulador",
+        "tools": [
+          "adb"
+        ],
+        "commands": [
+          "Confirme emulador autorizado e rode testes de UI; sem dispositivo industrial/físico."
+        ],
+        "required": true
+      }
+    ],
+    "industrial-offline": [
+      {
+        "id": "ot-isolation",
+        "title": "Revisão de isolamento e limites OT",
+        "tools": [],
+        "commands": [
+          "Confirmar cópia offline e simulador isolado, sem controlador/rede industrial."
+        ],
+        "required": true
+      },
+      {
+        "id": "native-review",
+        "title": "Revisão de requisitos e fontes/exports offline",
+        "tools": [],
+        "commands": [
+          "Revisão de domínio independente; documentar versão e hash da cópia/export, campos realmente analisados."
+        ],
+        "required": true
+      },
+      {
+        "id": "native-compile",
+        "title": "Compilação/validação offline pelo editor do fabricante",
+        "tools": [],
+        "commands": [
+          "Usar exclusivamente editor e modo offline confirmado; registrar relatório, não transferir."
+        ],
+        "required": true
+      },
+      {
+        "id": "simulation",
+        "title": "Teste em simulador isolado, dados fictícios",
+        "tools": [],
+        "commands": [
+          "Executar cenários aprovados sem funções de proteção, conexão ou ação física."
+        ],
+        "required": true
+      },
+      {
+        "id": "local-audit",
+        "title": "Analisar export textual se disponível",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/quality_gate.py audit"
+        ],
+        "required": false
+      }
+    ]
+  }
+}

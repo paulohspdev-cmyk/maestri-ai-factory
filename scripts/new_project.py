@@ -29,14 +29,15 @@ def create_project(destination: Path, kind: str) -> Path:
     shutil.copytree(ROOT / "docs", factory / "docs")
     shutil.copytree(ROOT / "config", factory / "config")
     (factory / "scripts").mkdir()
-    shutil.copyfile(ROOT / "scripts/factoryctl.py", factory / "scripts/factoryctl.py")
+    for script in ("factoryctl.py", "quality_audit.py", "quality_gate.py"):
+        shutil.copyfile(ROOT / "scripts" / script, factory / "scripts" / script)
     shutil.copytree(ROOT / "routines", factory / "routines")
     shutil.copytree(ROOT / "pilots", factory / "pilots")
     for agent_dir in (".agents", ".claude"):
         shutil.copytree(ROOT / agent_dir / "skills", target / agent_dir / "skills")
     scores = factory / "partituras"
     scores.mkdir()
-    for slug in ("00-smoke", "01-fabrica-dinamica", {"saas":"02-saas","site":"03-site","android":"04-android","ihm":"05-ihm","plc":"06-plc"}[kind]):
+    for slug in ("00-smoke", "01-fabrica-dinamica", "07-qualidade", {"saas":"02-saas","site":"03-site","android":"04-android","ihm":"05-ihm","plc":"06-plc"}[kind]):
         name = slug + ".maestripartitura"
         shutil.copyfile(ROOT / "partituras" / name, scores / name)
     shutil.copytree(ROOT / ".maestri" / "roles", target / ".maestri" / "roles")

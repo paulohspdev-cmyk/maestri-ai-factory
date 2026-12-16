@@ -86,7 +86,7 @@ def project(root):
         raise FactoryError("Execute na raiz de um projeto gerado pela Factory.")
     policy = json.loads((base/"config/runtime-policy.json").read_text(encoding="utf-8"))
     routing = json.loads((base/"config/agent-routing.json").read_text(encoding="utf-8"))
-    accounts = {x["alias"] for x in routing["accounts"]}
+    accounts = {x["alias"] for x in routing["accounts"] if x.get("enabled", True)}
     local = base/"local"
     if local.is_symlink() or (local/"state.sqlite3").is_symlink():
         raise FactoryError("Não use links simbólicos para a base operacional.")
