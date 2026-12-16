@@ -35,4 +35,4 @@ Exemplo com placeholders: `maestri recruit "Builder" --preset "<preset real>" --
 Para problemas do Codex, consulte [Solução de problemas](https://www.themaestri.app/pt-br/docs/troubleshooting) (PATH/variáveis MAESTRI_*, versão, daemon, sandbox). Mantenha os controles de segurança e aprove apenas o necessário; não modifique automaticamente regras globais.
 
 ## Partituras
-Selecione os terminais, notas e conexões; botão direito → Partituras → Criar nova. Exporte para reutilizar. Leia os comandos e não inclua chaves, caminhos pessoais, logs ou históricos. Uma partitura pode iniciar comandos ao ser aplicada. Esta Factory disponibiliza papéis e bootstrap, não simula um export nativo não verificado.
+Selecione os terminais, notas e conexões; botão direito → Partituras → Criar nova. Exporte para reutilizar. Leia os comandos e não inclua chaves, caminhos pessoais, logs ou históricos. Uma partitura pode iniciar comandos ao ser aplicada. A Factory inclui sete modelos gerados no formato v1 com validação estrutural, ainda não importados em Maestri real. Veja [PARTITURAS.md](PARTITURAS.md) e faça o teste de comunicação. Confira também [Computer Use](COMPUTER-USE.md).

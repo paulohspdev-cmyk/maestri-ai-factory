@@ -35,6 +35,7 @@ def main():
                 assert (dest / path).is_file(), path
             assert f"- Trilha: {kind}" in (dest / ".factory/BRIEFING.md").read_text(encoding="utf-8")
             assert len(list((dest / ".maestri/roles").glob("*/role.json"))) == len(roles)
+            assert len(list((dest / ".factory/partituras").glob("*.maestripartitura"))) == 3
             try:
                 create_project(dest, kind)
             except ValueError:

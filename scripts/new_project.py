@@ -28,6 +28,11 @@ def create_project(destination: Path, kind: str) -> Path:
     shutil.copyfile(ROOT / "playbooks" / f"{KINDS[kind]}.md", factory / "PLAYBOOK.md")
     shutil.copytree(ROOT / "docs", factory / "docs")
     shutil.copytree(ROOT / "config", factory / "config")
+    scores = factory / "partituras"
+    scores.mkdir()
+    for slug in ("00-smoke", "01-fabrica-dinamica", {"saas":"02-saas","site":"03-site","android":"04-android","ihm":"05-ihm","plc":"06-plc"}[kind]):
+        name = slug + ".maestripartitura"
+        shutil.copyfile(ROOT / "partituras" / name, scores / name)
     shutil.copytree(ROOT / ".maestri" / "roles", target / ".maestri" / "roles")
     (target / "README.md").write_text(
         "# Projeto da Maestri AI Factory\n\n"

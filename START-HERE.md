@@ -16,7 +16,11 @@ python scripts/new_project.py "C:\projetos\meu-produto" --kind saas
 
 O destino deve ser novo/vazio; cria SPEC, TASKS, EVIDENCE, briefing, playbook, instruções e roles, sem instalar stack nem inicializar Git. Edite o briefing. Se desejar Git local, rode `git init` no projeto, revise e crie o primeiro commit. Para projeto existente, não sobrescreva AGENTS.md: faça uma mesclagem revisada. Use um repositório privado para projetos de clientes.
 
-## 3. Um terminal Maestro
+## 3. Importar uma Partitura (recomendado)
+
+Importe individualmente `partituras/00-smoke.maestripartitura` na biblioteca, revise comandos, depois adicione ao canvas de teste. Confira [docs/PARTITURAS.md](docs/PARTITURAS.md). Em projeto gerado, use `.factory/partituras/` e escolha a trilha correta. Se o formato não importar, siga a configuração manual abaixo.
+
+## 3b. Um terminal Maestro manual
 
 No Maestri, crie Workspace → diretório do projeto. Crie um terminal, selecione o seu preset líder, marque **Maestro** em Editar Terminal → Detalhes. Em Editar Terminal → Agente → Descobrir Responsabilidades, importe os arquivos role.json do projeto (nomes AF-*). Alternativa: Configurações → Agentes → Responsabilidades, cole os prompts dos JSON. Atribua AF-Maestro ao líder. Em ambiente Windows gráfico, selecione Local.
 

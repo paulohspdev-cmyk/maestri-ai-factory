@@ -23,3 +23,7 @@ Prioridade: documentação do fornecedor e ajuda na CLI instalada. Projetos comu
 - Relato de revisão independente e loops: https://edersonmelo.substack.com/p/orquestrando-agentes-de-ia-o-que
 
 Os prompts/arquivos deste projeto são originais; não se trata de redistribuir código, artefatos ou modelos desses repositórios. Revisão das fontes: 16/12/2026. A compatibilidade live com Maestri e IDEs dependerá do ambiente.
+
+- Maestri Wire (formato v1/v2): https://www.themaestri.app/en/docs/wire
+- Computer Use: https://www.themaestri.app/en/docs/computer-use
+- Catálogo comunidade: https://github.com/arthurspk/guiadomaestri/blob/main/partituras/tecnologia/CATALOGO.md

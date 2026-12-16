@@ -12,6 +12,10 @@ Fábrica de projetos originais orquestrada no Maestri: SaaS, aplicações Androi
 6. Entregue [MAESTRO.md](MAESTRO.md) ao líder, seguido do [briefing](templates/BRIEFING.md) preenchido. Escolha um [playbook](playbooks/README.md).
 7. Comece pelo teste de comunicação e só depois autorize a implementação. O líder deverá recrutar o time necessário, delegar, validar e registrar evidências.
 
+## Partituras reutilizáveis
+
+Sete modelos próprios em formato nativo v1, com papéis e canvas definidos: [catálogo de partituras](partituras/README.md). Comece pelo smoke, depois a fábrica dinâmica ou uma trilha. Verifique comandos, contas e compatibilidade antes de adicionar ao canvas. [Guia de importação](docs/PARTITURAS.md).
+
 ## Arquitetura
 
 - **Maestro** coordena e não substitui os executores.
@@ -37,7 +41,7 @@ Dados reais, credenciais, arquivos de clientes e projetos industriais não entra
 
 ## Estado do kit
 
-Versão inicial: documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
+Versão 2: sete partituras e pacote, documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
 
 
 Validação local: `python scripts/validate_factory.py`. Para comprovar que o Maestri está orquestrando terminais reais, siga [docs/TESTE-DE-ACEITACAO.md](docs/TESTE-DE-ACEITACAO.md).
