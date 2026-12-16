@@ -42,3 +42,6 @@ No workspace do próprio kit, o líder lê MAESTRO.md em vez de FACTORY-MAESTRO.
 6. Quando o time estiver funcional, selecione os nós/ligação/notas e salve uma Partitura pelo menu de contexto. Verifique comandos antes de reutilizá-la.
 
 Não confunda biblioteca de roles com um arquivo de Partitura. O layout é criado no seu ambiente para incorporar os presets reais, não comandos inventados.
+
+## 6. Controle de execução e skills (V3)
+Na raiz de projeto gerado, rode `python .factory/scripts/factoryctl.py init`. Leia `.factory/docs/CONTROLE-OPERACIONAL.md`; registre uso real por janela antes do claim. Confirme as skills em `.agents/skills/` e `.claude/skills/`. Para primeiro projeto real, use `.factory/pilots/01-site/BRIEFING.md` e critérios do teste de navegador. Rotinas desligadas por padrão até aprovação. A suíte do kit é `python scripts/check_all.py`.

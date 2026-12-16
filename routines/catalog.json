@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "enabledByDefault": false,
+  "description": "Catálogo de configuração manual do Maestri, não um arquivo nativo importável. Ative somente após smoke e autorização.",
+  "routines": [
+    {
+      "id": "heartbeat",
+      "target": "AF-Maestro",
+      "intervalMinutes": 45,
+      "prompt": "Leia AGENTS.md. Se houver trabalho em andamento e o controle local já estiver inicializado, rode python .factory/scripts/factoryctl.py status; compare com maestri list/check se disponível. Reporte WPs paradas, gates pendentes e quota UNKNOWN/STALE/HOLD. Não reclame nem reatribua trabalho, não inicie agente, não altere arquivos. Se não houver missão ativa, finalize imediatamente."
+    },
+    {
+      "id": "quality-check",
+      "target": "AF-QA",
+      "intervalMinutes": 90,
+      "prompt": "Leia SPEC e TASKS. Verifique se há entregas com evidência a revisar e reporte somente IDs e lacunas. Não rode build, navegador, GUI, testes de rede ou editor industrial automaticamente; nenhuma modificação em código. Encerre sem trabalho se não houver WP atribuída."
+    },
+    {
+      "id": "memory-checkpoint",
+      "target": "AF-Maestro",
+      "intervalMinutes": 120,
+      "prompt": "Leia MEMORY.md, DECISIONS.md, EVIDENCE.md e factoryctl resume quando já inicializado. Resuma mudanças confirmadas desde o último checkpoint, bloqueios e próximo passo. Não invente resultados, não altere SPEC, não faça push, não copie segredos. Peça autorização para atualizar documentação se necessário."
+    },
+    {
+      "id": "quota-check",
+      "target": "AF-Maestro",
+      "intervalMinutes": 60,
+      "prompt": "Consulte somente os registros locais de quota (factoryctl quota-report se inicializado). Indique contas com cota UNKNOWN, STALE, WARN ou HOLD e janela; peça leitura atual do medidor oficial quando necessário. Não consulte credenciais nem use conta alternativa automaticamente, não faça compras, não mude limites."
+    }
+  ]
+}

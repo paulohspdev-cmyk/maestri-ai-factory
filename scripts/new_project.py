@@ -28,6 +28,12 @@ def create_project(destination: Path, kind: str) -> Path:
     shutil.copyfile(ROOT / "playbooks" / f"{KINDS[kind]}.md", factory / "PLAYBOOK.md")
     shutil.copytree(ROOT / "docs", factory / "docs")
     shutil.copytree(ROOT / "config", factory / "config")
+    (factory / "scripts").mkdir()
+    shutil.copyfile(ROOT / "scripts/factoryctl.py", factory / "scripts/factoryctl.py")
+    shutil.copytree(ROOT / "routines", factory / "routines")
+    shutil.copytree(ROOT / "pilots", factory / "pilots")
+    for agent_dir in (".agents", ".claude"):
+        shutil.copytree(ROOT / agent_dir / "skills", target / agent_dir / "skills")
     scores = factory / "partituras"
     scores.mkdir()
     for slug in ("00-smoke", "01-fabrica-dinamica", {"saas":"02-saas","site":"03-site","android":"04-android","ihm":"05-ihm","plc":"06-plc"}[kind]):

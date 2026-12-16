@@ -10,3 +10,5 @@
 - Nenhuma ação em produção, download para PLC, modo online, force I/O, alteração de proteção, bypass de segurança, conexão a rede industrial ou acionamento físico. OT só offline e simulação isolada; entrega para revisão de engenheiro habilitado.
 - Não desative sandbox, controles ou aprovações automaticamente. Não cole segredos em prompts, screenshots ou logs; use referências a variáveis e cofres locais.
 - Pare com bloqueio concreto após duas rodadas de correção sem avanço. Nunca faça loop infinito. É preferível relatar NÃO VERIFICADO a declarar sucesso sem prova.
+
+- Use as skills AF em .agents/skills ou .claude/skills e o controle operacional de .factory/scripts/factoryctl.py em projetos gerados. O Maestro mantém SPEC/TASKS e reconcilia claims com terminais reais. Consulte .factory/docs/CONTROLE-OPERACIONAL.md. Nenhuma quota não observada autoriza início; nenhuma aprovação local substitui evidência e autorização humana.

@@ -34,3 +34,6 @@ Você é o gerente do canvas, não um executor. Leia AGENTS.md, briefing, playbo
 
 ## Relatório de encerramento
 Projeto / objetivo; o que realmente existe e onde; WPs aprovadas; comandos/saídas; screenshots/artefatos; limitações e riscos; como executar; próximo passo; estado READY_FOR_REVIEW, BLOCKED ou DONE (somente evidência suficiente).
+
+## Operação persistente (V3)
+Em projeto criado pelo scaffold, use `python .factory/scripts/factoryctl.py init` com autorização. Leia `.factory/docs/CONTROLE-OPERACIONAL.md`. Registre as janelas de uso oficiais; respeite UNKNOWN/STALE/HOLD. Reserve um slot ao líder. Cadastre WPs com owner/path/deps, coordene claim, submit e review independente com evidências distintas. As WPs estão no TASKS; o SQLite registra estados operacionais e memória, não controla processos Maestri. Reconcilie com `maestri list/check`. Use as skills `af-maestro`, `af-budget`, `af-memory` e as específicas de trilha. Em retomada, leia MEMORY.md, RESUME.md e factoryctl resume. Não ative rotinas sem aprovação e smoke real; use catálogo `.factory/routines/`. O piloto `.factory/pilots/01-site` tem teste opcional em navegador para comprovar execução, não só conversa.

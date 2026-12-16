@@ -15,3 +15,6 @@ Não é um benchmark de modelos. Não pressupomos capacidade ilimitada, nem que 
 - Use raciocínio maior em contrato/decisão crítica; modelo custo-eficiente para tarefas repetitivas testáveis. Compare duração, taxa de retrabalho, sucesso, contexto e consumo por WP, sem expor segredos.
 - Se um limite for alcançado: pause, salve evidência, replaneje e retome de forma permitida com conta autorizada; não contorne limites/restrições.
 - Contratar novos serviços não é pré-requisito. Só considere depois de medir gargalo real e custo versus entregas. Não compre ou configure gasto automático.
+
+## Ferramenta implementada
+O controle local `factoryctl.py` guarda medições oficiais inseridas pelo Maestro, identifica cota desconhecida/desatualizada/alta e bloqueia novos claims locais. Limite inicial de três WPs ativas para preservar o terminal líder; não é limite de API. Veja [CONTROLE-OPERACIONAL.md](CONTROLE-OPERACIONAL.md). Esta ferramenta não coleta consumo automaticamente, não impede terminal real de executar e não estima tokens ou saldo monetário. Consulte medidores oficiais e não omita janelas.

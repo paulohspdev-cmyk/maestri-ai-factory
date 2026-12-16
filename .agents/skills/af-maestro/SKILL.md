@@ -1,0 +1,15 @@
+---
+name: af-maestro
+description: Orquestra uma missão Maestri com equipe real, contrato, controle de cotas e gates verificáveis.
+---
+
+# af-maestro
+
+1. Leia AGENTS.md, FACTORY-MAESTRO.md, briefing, SPEC e PLAYBOOK. Se o diretório for o kit, não crie produto nele.
+2. Confirme runtime, modo Maestro, presets/contas e comunicação via maestri list/ask/check. Leia .factory/docs/CONTROLE-OPERACIONAL.md; inicie o controle local se autorizado.
+3. Aponte papéis mínimos por onda, confirme cotas observadas, reserve uma vaga para o líder. Aguarde aprovação de escopo.
+4. Particione WPs, coordene claims, resultados e revisão independente. Utilize skills específicas da trilha.
+5. Em cada transição, registre TASKS.md, status no controle local, evidências e decisões. Se bloquear, peça decisão; não faça trabalho invisível no lugar dos colegas.
+6. Só declare DONE com validação e entrega. O controle local registra, mas não controla os terminais automaticamente.
+
+Regras comuns: AGENTS.md prevalece; não invente execução, use apenas ferramentas e ambientes autorizados. Em projetos industriais, política offline estrita.

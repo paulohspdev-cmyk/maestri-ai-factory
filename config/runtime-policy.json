@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "quotaWarningPercent": 75,
+  "quotaHoldPercent": 90,
+  "quotaMaxAgeMinutes": 120,
+  "maxConcurrentWorkPackages": 3,
+  "oneActiveWorkPackagePerAccount": true,
+  "maxCorrectionRounds": 2,
+  "stalledAfterMinutes": 45,
+  "notes": "Política local conservadora; não lê tokens nem bloqueia a CLI Maestri. Registre os medidores oficiais antes de autorizar trabalho."
+}

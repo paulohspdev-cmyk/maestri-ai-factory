@@ -12,3 +12,5 @@ A validação do kit em Python verifica estrutura e scaffold; não comprova a ex
 | T7 | Opcional: IHM/PLC offline isolado com IDE e simulador confirmado | artefatos e evidências, nenhuma operação física |
 
 Se um gate falhar, abra WP de diagnóstico. Não declare a fábrica pronta para uso amplo até comunicação e piloto passarem. O piloto deve demonstrar que não foi somente o líder produzindo: ao menos um agente diferente construiu e outro revisou. Sem evidência, marque NÃO VERIFICADO.
+## V3
+`python scripts/check_all.py` executa validação dos roles/partituras, scaffold, testes do controle local, skills e rotinas. No piloto site, use `pilots/01-site/BRIEFING.md` e `qa-browser.cjs` (dependência Playwright instalada separadamente). A suíte não substitui teste real no Maestri e não abre o navegador sozinha. Confirme claims, comunicação e evidência de outro agente no piloto.

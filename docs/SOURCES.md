@@ -27,3 +27,7 @@ Os prompts/arquivos deste projeto são originais; não se trata de redistribuir 
 - Maestri Wire (formato v1/v2): https://www.themaestri.app/en/docs/wire
 - Computer Use: https://www.themaestri.app/en/docs/computer-use
 - Catálogo comunidade: https://github.com/arthurspk/guiadomaestri/blob/main/partituras/tecnologia/CATALOGO.md
+
+- Rotinas: https://www.themaestri.app/en/docs/routines
+- Skills do Antigravity: https://antigravity.google/docs/skills/
+- Diretórios de Skills Claude/Codex: https://developers.openai.com/api/reference/cli
