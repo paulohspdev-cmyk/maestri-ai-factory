@@ -11,3 +11,6 @@ description: Verifica e utiliza Windows MCP ou Computer Use em GUI local autoriz
 4. Se GUI não suportada, pare e reporte alternativa offline. Finalize controle e não deixe processos indevidos.
 
 Regras comuns: AGENTS.md prevalece; não invente execução, use apenas ferramentas e ambientes autorizados. Em projetos industriais, política offline estrita.
+
+## V5
+Leia AUTOMACAO-WINDOWS.md e use af-windows-fast. Prefira API/CLI/arquivos e UIA a screenshots. Haiku somente roteiro comprovado; Sonnet/Sol para diagnóstico. Um operador e estado offline comprovado.

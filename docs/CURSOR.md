@@ -16,3 +16,4 @@ Confirme origem/versão e ajuda do executável que realmente existe, por exemplo
 5. Mantenha no máximo 4 terminais ativos inicialmente, usando Cursor para revisão cruzada ou execução quando autorizado. Não inclua a CLI incerta nos comandos automáticos das partituras. Nenhuma instalação, assinatura ou login é feita pelo kit.
 
 O Maestri oferece presets de terminal documentados em [Terminais e Agentes](https://www.themaestri.app/pt-br/docs/terminals). Integração efetiva do Cursor/Grok com comunicação e cotas deve ser validada na sua versão.
+V5: o proprietário confirmou especificamente `agent` como comando OK. Use isso, não proponha atualização/migração automática nem flags de outro cliente. Teste a conta, modelos e comunicação no Maestri antes de habilitar alias opcional.

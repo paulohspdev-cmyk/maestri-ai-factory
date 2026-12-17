@@ -9,3 +9,4 @@ O próprio Maestri tem Computer Use em Windows, conforme a [documentação ofici
 4. Só após smoke e aprovação, use editor nativo em projeto **offline isolado**. Se UI não for acessível, não opere às cegas. Para PLC/IHM mantenha a política [OT](SEGURANCA-OT.md).
 
 Nenhum bypass de permissões; nenhum login, instalação, operação física ou acesso à rede industrial automático. A escolha do recurso GUI depende de teste real com o app instalado.
+V5: compare com os métodos nativos e UIA descritos em [AUTOMACAO-WINDOWS.md](AUTOMACAO-WINDOWS.md). Não trocar modelo mais caro antes de tentar interface mais determinística.

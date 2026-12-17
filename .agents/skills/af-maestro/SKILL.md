@@ -13,3 +13,6 @@ description: Orquestra uma missão Maestri com equipe real, contrato, controle d
 6. Só declare DONE com validação e entrega. O controle local registra, mas não controla os terminais automaticamente.
 
 Regras comuns: AGENTS.md prevalece; não invente execução, use apenas ferramentas e ambientes autorizados. Em projetos industriais, política offline estrita.
+
+## V5
+Use af-bootstrap e af-routing, leia PLANO-DE-EQUIPE e AUTONOMIA-E-DECISOES. Workers perguntam ao Maestro pelo Maestri; só líder consolida dúvidas humanas. Não suba todos os terminais ou modelos premium por padrão.

@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "Comandos informados pelo proprietário em 17/12/2026. Não são presets nativos nem prova de login.",
+  "userReportedCommands": [
+    "claude",
+    "agy",
+    "agent",
+    "codex1",
+    "codex2"
+  ],
+  "maxActiveTerminals": 4,
+  "reservedMaestroSlots": 1,
+  "maxWorkerPerAccount": 1,
+  "premiumRequiresApproval": true,
+  "profiles": [
+    {
+      "id": "claude-haiku",
+      "account": "claude-principal",
+      "command": [
+        "claude",
+        "--model",
+        "haiku",
+        "--permission-mode",
+        "acceptEdits"
+      ],
+      "tier": "economy",
+      "purpose": "triagem, tarefas pequenas, executar roteiro GUI comprovado",
+      "capabilities": [
+        "routine",
+        "gui-script",
+        "setup"
+      ],
+      "confirm": "Alias e modo na versão local; Haiku só usa GUI após benchmark."
+    },
+    {
+      "id": "claude-sonnet",
+      "account": "claude-principal",
+      "command": [
+        "claude",
+        "--model",
+        "sonnet",
+        "--permission-mode",
+        "acceptEdits"
+      ],
+      "tier": "standard",
+      "purpose": "Maestro padrão, implementação, diagnóstico, GUI ambígua",
+      "capabilities": [
+        "maestro",
+        "implementation",
+        "architecture",
+        "gui-unfamiliar",
+        "domain-ot",
+        "setup",
+        "test"
+      ],
+      "confirm": "Verifique /model e /effort; use medium se disponível; auto mode somente se a versão/modelo suportar."
+    },
+    {
+      "id": "claude-opus",
+      "account": "claude-principal",
+      "command": [
+        "claude",
+        "--model",
+        "opus",
+        "--permission-mode",
+        "acceptEdits"
+      ],
+      "tier": "premium",
+      "purpose": "decisão arquitetural difícil, falha de investigação, revisão crítica",
+      "capabilities": [
+        "architecture",
+        "implementation",
+        "gui-unfamiliar",
+        "domain-ot",
+        "review",
+        "setup",
+        "maestro"
+      ],
+      "confirm": "Apenas escalada justificada; com autorização de orçamento, usar esforço adequado."
+    },
+    {
+      "id": "codex1-terra",
+      "account": "codex-a",
+      "command": [
+        "codex1",
+        "--model",
+        "gpt-6.1-terra",
+        "-c",
+        "model_reasoning_effort=low",
+        "--sandbox",
+        "workspace-write",
+        "--ask-for-approval",
+        "on-request"
+      ],
+      "tier": "economy",
+      "purpose": "tarefas pequenas, scripts, testes repetitivos",
+      "capabilities": [
+        "routine",
+        "implementation",
+        "test",
+        "gui-script"
+      ],
+      "confirm": "Wrapper deve repassar flags, confirmar conta e modelo em /model; senão configure pelo preset/TUI."
+    },
+    {
+      "id": "codex1-sol",
+      "account": "codex-a",
+      "command": [
+        "codex1",
+        "--model",
+        "gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=medium",
+        "--sandbox",
+        "workspace-write",
+        "--ask-for-approval",
+        "on-request"
+      ],
+      "tier": "standard",
+      "purpose": "construtor principal, backend, arquitetura e refatoração",
+      "capabilities": [
+        "implementation",
+        "architecture",
+        "domain-ot",
+        "test",
+        "setup",
+        "maestro"
+      ],
+      "confirm": "Modelo e esforço devem aparecer na conta 1; confirmar wrapper."
+    },
+    {
+      "id": "codex2-terra",
+      "account": "codex-b",
+      "command": [
+        "codex2",
+        "--model",
+        "gpt-6.1-terra",
+        "-c",
+        "model_reasoning_effort=low",
+        "--sandbox",
+        "workspace-write",
+        "--ask-for-approval",
+        "on-request"
+      ],
+      "tier": "economy",
+      "purpose": "triagem, lint, execução de testes, diagnóstico simples",
+      "capabilities": [
+        "routine",
+        "test",
+        "gui-script"
+      ],
+      "confirm": "Confirmar assinatura 2 independente; modelo e esforço disponíveis."
+    },
+    {
+      "id": "codex2-sol",
+      "account": "codex-b",
+      "command": [
+        "codex2",
+        "--model",
+        "gpt-6.2-sol",
+        "-c",
+        "model_reasoning_effort=medium",
+        "--sandbox",
+        "workspace-write",
+        "--ask-for-approval",
+        "on-request"
+      ],
+      "tier": "standard",
+      "purpose": "QA independente e revisão lógica, bug complexo",
+      "capabilities": [
+        "review",
+        "test",
+        "implementation",
+        "architecture",
+        "domain-ot",
+        "gui-unfamiliar"
+      ],
+      "confirm": "Confirmar assinatura 2 e prioridade de revisão independente."
+    },
+    {
+      "id": "agy-economy",
+      "account": "antigravity",
+      "command": [
+        "agy",
+        "--model",
+        "{AGY_MODELO_ECONOMICO}",
+        "--effort",
+        "low",
+        "--mode",
+        "auto"
+      ],
+      "tier": "economy",
+      "purpose": "UI, pesquisa, protótipo, testes simples",
+      "capabilities": [
+        "routine",
+        "design",
+        "test",
+        "gui-script"
+      ],
+      "confirm": "Resolva ID via agy models; confirme --mode auto/sandbox; se não disponível use accept-edits e permissões revisadas."
+    },
+    {
+      "id": "agy-standard",
+      "account": "antigravity",
+      "command": [
+        "agy",
+        "--model",
+        "{AGY_MODELO_PADRAO}",
+        "--effort",
+        "medium",
+        "--mode",
+        "auto"
+      ],
+      "tier": "standard",
+      "purpose": "frontend, design complexo, testes de navegador",
+      "capabilities": [
+        "design",
+        "implementation",
+        "test",
+        "review",
+        "gui-unfamiliar"
+      ],
+      "confirm": "Resolver ID e esforço via agy models/--help; preservar sandbox."
+    },
+    {
+      "id": "cursor-standard",
+      "account": "cursor",
+      "command": [
+        "agent"
+      ],
+      "tier": "standard",
+      "purpose": "auditoria cruzada, refatoração e revisão de código",
+      "capabilities": [
+        "review",
+        "implementation",
+        "test",
+        "architecture"
+      ],
+      "confirm": "Usuário confirmou agent; escolha modelo econômico/médio disponível na TUI/ajuda local; não atualizar CLI automaticamente."
+    }
+  ],
+  "routeOrder": {
+    "maestro": [
+      "claude-sonnet",
+      "codex1-sol",
+      "claude-opus"
+    ],
+    "routine": [
+      "claude-haiku",
+      "codex2-terra",
+      "agy-economy",
+      "codex1-terra"
+    ],
+    "gui-script": [
+      "claude-haiku",
+      "codex2-terra",
+      "agy-economy",
+      "codex1-terra"
+    ],
+    "gui-unfamiliar": [
+      "claude-sonnet",
+      "codex2-sol",
+      "agy-standard",
+      "claude-opus"
+    ],
+    "implementation": [
+      "codex1-sol",
+      "claude-sonnet",
+      "agy-standard",
+      "cursor-standard",
+      "codex2-sol",
+      "claude-opus"
+    ],
+    "architecture": [
+      "claude-sonnet",
+      "codex1-sol",
+      "codex2-sol",
+      "cursor-standard",
+      "claude-opus"
+    ],
+    "review": [
+      "codex2-sol",
+      "cursor-standard",
+      "agy-standard",
+      "claude-opus"
+    ],
+    "test": [
+      "codex2-terra",
+      "agy-economy",
+      "codex1-terra",
+      "codex2-sol",
+      "agy-standard",
+      "claude-sonnet",
+      "cursor-standard"
+    ],
+    "design": [
+      "agy-economy",
+      "agy-standard"
+    ],
+    "domain-ot": [
+      "claude-sonnet",
+      "codex1-sol",
+      "codex2-sol",
+      "claude-opus"
+    ],
+    "setup": [
+      "claude-haiku",
+      "claude-sonnet",
+      "codex1-sol",
+      "claude-opus"
+    ]
+  },
+  "windowsMethods": [
+    "native-cli-api",
+    "project-files-export",
+    "uia-win32",
+    "maestri-computer",
+    "windows-mcp",
+    "manual-blocker"
+  ],
+  "notes": [
+    "Escolha candidato somente quando preset, conta, modelo e capacidade tiverem smoke confirmado.",
+    "Haiku no mesmo Claude Max compartilha cota com Sonnet/Opus; não crie outra conta lógica.",
+    "Codex1 e codex2 são wrappers fornecidos pelo usuário; confirmar que não perdem argumentos, role, integração e contas.",
+    "Preferir método determinístico a screenshots; não executar GUI em produção ou rede industrial.",
+    "Um terminal Maestro e até três trabalhadores ativos; GUI exclusiva. Quota UNKNOWN/STALE/HOLD bloqueia."
+  ]
+}

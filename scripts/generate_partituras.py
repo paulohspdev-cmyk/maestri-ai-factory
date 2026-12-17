@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "partituras"
-DATE = "2026-12-16T00:00:00Z"
+DATE = "2026-12-17T00:00:00Z"
 # Formato de referência estudado (não é uma exportação real desta máquina).
 APP_VERSION = "0.45.6"
 NAMESPACE = uuid.UUID("d405f512-4050-4f80-8d20-456a97000001")
@@ -23,7 +23,7 @@ START = (
     "para projetos de cliente."
 )
 ROUTING = (
-    "Claude Max: Maestro. Codex A: executor. Codex B: revisor independente. "
+    "Claude Sonnet: Maestro; Haiku: roteiro comprovado. Codex1: executor; Codex2: revisão. "
     "Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. "
     "Os comandos portáteis não fixam a conta. Selecione a conta real "
     "no terminal/preset antes do trabalho. Limite inicial: 4 ativos."
@@ -48,7 +48,8 @@ CATALOG = {
     "04-android": ("Aplicativo Android", "android", ["produto","arquiteto","designer","backend","qa","revisor","release"], "Descubra SDK/JDK/Gradle; entregue fonte, APK debug se compilado e evidência do emulador. Sem publicação ou assinatura release."),
     "05-ihm": ("IHM offline", "ihm", ["produto","arquiteto","operador-windows","qa","revisor","seguranca","release"], "Defina mapa de tags sintéticas e telas. Entregue projeto offline ou protótipo claramente rotulado, screenshots e testes no simulador."),
     "06-plc": ("PLC/CLP offline", "plc", ["produto","arquiteto","operador-windows","qa","revisor","seguranca","release"], "Defina requisitos autorizados não perigosos, interfaces fictícias, projeto offline, compilação e testes simulados. Não inclua funções de proteção nem procedimentos de campo."),
-    "07-qualidade": ("Auditoria e qualidade", "auditor-codigo", ["test-engineer","qa","revisor","seguranca","integrador"], "Audite código existente sem alterar como auditor: rode quality_gate, análise de clones/código morto, lint, tipos, revisão lógica e testes reais. Registre severidade e evidência, delegue correções ao builder e revalide. Cursor opcional após teste do preset.")
+    "07-qualidade": ("Auditoria e qualidade", "auditor-codigo", ["test-engineer","qa","revisor","seguranca","integrador"], "Audite código existente sem alterar como auditor: rode quality_gate, análise de clones/código morto, lint, tipos, revisão lógica e testes reais. Registre severidade e evidência, delegue correções ao builder e revalide. Cursor opcional após teste do preset."),
+    "08-bootstrap": ("Bootstrap e configuração", None, ["instalador","operador-windows","pesquisador","qa"], "Leia BOOTSTRAP.md no kit (ou .factory/BOOTSTRAP.md no projeto). Faça inventário, confirme contas, presets, comunicação, permissões e métodos Windows. Não marque pronto sem testar. Só Maestro consulta o usuário; instalações e alterações sensíveis exigem autorização.")
 }
 
 def guid(*parts):

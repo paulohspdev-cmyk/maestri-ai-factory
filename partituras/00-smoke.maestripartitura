@@ -1,7 +1,7 @@
 {
   "appVersion": "0.45.6",
   "color": "#7C3AED",
-  "createdAt": "2026-12-16T00:00:00Z",
+  "createdAt": "2026-12-17T00:00:00Z",
   "description": "Não implementar. Maestro envia pergunta ao colega real pelo Maestri, recebe resposta e anota PASS/FAIL. Confirme os presets e as contas; nenhum teste individual prova o time inteiro. Modelo v1 original: revise os comandos antes de adicionar ao canvas, confirme contas e roles.",
   "formatVersion": 1,
   "icon": "sparkles",
@@ -10,7 +10,7 @@
   "payload": {
     "connections": [
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "0A9C3224-2B9E-5EF7-A8AF-C3C440879EDF",
         "ropePoints": [
           [
@@ -131,7 +131,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             9000,
@@ -144,7 +144,7 @@
         ],
         "id": "762BF51A-4F8F-5F6E-BBC8-440F7030DE6C",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 50
       },
       {
@@ -174,7 +174,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             9000,
@@ -187,7 +187,7 @@
         ],
         "id": "EE807566-A75E-5F0E-92FA-677D28EA158C",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 51
       },
       {
@@ -206,7 +206,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             10030,
@@ -219,7 +219,7 @@
         ],
         "id": "39ABDF64-E720-50FA-B99C-237D695EDF10",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 52
       },
       {
@@ -238,7 +238,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             10030,
@@ -251,7 +251,7 @@
         ],
         "id": "C2B8BD02-3A8F-5BAA-B949-EB66FB84F58A",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 53
       },
       {
@@ -270,7 +270,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             10030,
@@ -283,7 +283,7 @@
         ],
         "id": "A10C48C1-EF21-5C41-80E8-5AD1DEC225DA",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 54
       },
       {
@@ -302,7 +302,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             10030,
@@ -315,13 +315,13 @@
         ],
         "id": "73C5040C-09BC-5BF2-BDBF-E35D563E4340",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 55
       }
     ],
     "noteConnections": [
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "CF657408-6C4E-5F40-A329-DDA85B919FB1",
         "ropePoints": [
           [
@@ -413,7 +413,7 @@
         "noteNodeId": "39ABDF64-E720-50FA-B99C-237D695EDF10"
       },
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "B73A38B2-71A1-5869-BC70-6FB9629CFEC3",
         "ropePoints": [
           [
@@ -505,7 +505,7 @@
         "noteNodeId": "C2B8BD02-3A8F-5BAA-B949-EB66FB84F58A"
       },
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "DA2EAFD0-6140-587D-ADFF-7C00F0AE1D37",
         "ropePoints": [
           [
@@ -597,7 +597,7 @@
         "noteNodeId": "A10C48C1-EF21-5C41-80E8-5AD1DEC225DA"
       },
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "B62897B7-C102-5B35-B0D1-0E749AF5F7F1",
         "ropePoints": [
           [
@@ -689,7 +689,7 @@
         "noteNodeId": "73C5040C-09BC-5BF2-BDBF-E35D563E4340"
       },
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "DCE3253A-A900-5794-AABC-63B162439515",
         "ropePoints": [
           [
@@ -781,7 +781,7 @@
         "noteNodeId": "C2B8BD02-3A8F-5BAA-B949-EB66FB84F58A"
       },
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "11705E36-C53D-5314-B567-3166C387FEBE",
         "ropePoints": [
           [
@@ -876,7 +876,7 @@
     "noteTexts": {
       "39ABDF64-E720-50FA-B99C-237D695EDF10": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
       "C2B8BD02-3A8F-5BAA-B949-EB66FB84F58A": "# MISSÃO\n\nNão implementar. Maestro envia pergunta ao colega real pelo Maestri, recebe resposta e anota PASS/FAIL. Confirme os presets e as contas; nenhum teste individual prova o time inteiro.\n",
-      "A10C48C1-EF21-5C41-80E8-5AD1DEC225DA": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+      "A10C48C1-EF21-5C41-80E8-5AD1DEC225DA": "# CONTAS E TIME\n\nClaude Sonnet: Maestro; Haiku: roteiro comprovado. Codex1: executor; Codex2: revisão. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
       "73C5040C-09BC-5BF2-BDBF-E35D563E4340": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
     },
     "noteToNoteConnections": [],
@@ -890,7 +890,7 @@
       "schemaVersion": 1,
       "id": "D4050000-2026-4000-8000-000000000001",
       "name": "AF-Maestro",
-      "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
+      "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV5: única interface de decisão com o proprietário; workers enviam DECISION_REQUEST ao Maestro, não interrompa humano por decisões reversíveis. Use BOOTSTRAP.md, PLANO-DE-EQUIPE.md, AUTONOMIA-E-DECISOES.md, readiness e route_task.py para escolher modelo econômico adequado. Reserve premium a escalada e preserve limites. Não responda permissões sensíveis pelo usuário.",
       "color": "#7C3AED",
       "icon": "crown"
     },

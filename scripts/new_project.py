@@ -16,6 +16,7 @@ def create_project(destination: Path, kind: str) -> Path:
     target.mkdir(parents=True, exist_ok=True)
     factory = target / ".factory"
     factory.mkdir()
+    shutil.copyfile(ROOT / "BOOTSTRAP.md", factory / "BOOTSTRAP.md")
     for name in ("AGENTS.md", "CLAUDE.md", ".gitignore"):
         shutil.copyfile(ROOT / name, target / name)
     shutil.copyfile(ROOT / "MAESTRO.md", target / "FACTORY-MAESTRO.md")
@@ -29,7 +30,7 @@ def create_project(destination: Path, kind: str) -> Path:
     shutil.copytree(ROOT / "docs", factory / "docs")
     shutil.copytree(ROOT / "config", factory / "config")
     (factory / "scripts").mkdir()
-    for script in ("factoryctl.py", "quality_audit.py", "quality_gate.py"):
+    for script in ("factoryctl.py", "quality_audit.py", "quality_gate.py", "route_task.py", "Test-WindowsAutomation.ps1", "Test-FactoryEnvironment.ps1"):
         shutil.copyfile(ROOT / "scripts" / script, factory / "scripts" / script)
     shutil.copytree(ROOT / "routines", factory / "routines")
     shutil.copytree(ROOT / "pilots", factory / "pilots")
@@ -37,7 +38,7 @@ def create_project(destination: Path, kind: str) -> Path:
         shutil.copytree(ROOT / agent_dir / "skills", target / agent_dir / "skills")
     scores = factory / "partituras"
     scores.mkdir()
-    for slug in ("00-smoke", "01-fabrica-dinamica", "07-qualidade", {"saas":"02-saas","site":"03-site","android":"04-android","ihm":"05-ihm","plc":"06-plc"}[kind]):
+    for slug in ("00-smoke", "01-fabrica-dinamica", "07-qualidade", "08-bootstrap", {"saas":"02-saas","site":"03-site","android":"04-android","ihm":"05-ihm","plc":"06-plc"}[kind]):
         name = slug + ".maestripartitura"
         shutil.copyfile(ROOT / "partituras" / name, scores / name)
     shutil.copytree(ROOT / ".maestri" / "roles", target / ".maestri" / "roles")

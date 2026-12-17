@@ -5,14 +5,15 @@ Arquivos JSON no formato 1 de `.maestripartitura`; representam a equipe, respons
 | Partitura | Terminais iniciais | Uso |
 |---|---|---|
 | [00-smoke](00-smoke.maestripartitura) | Claude Maestro + Codex Revisor | Confirmar comunicação, sem construir |
-| [01-fabrica-dinamica](01-fabrica-dinamica.maestripartitura) | Claude Maestro | Registrar 18 responsabilidades e recrutar por demanda |
+| [01-fabrica-dinamica](01-fabrica-dinamica.maestripartitura) | Claude Maestro | Registrar 19 responsabilidades e recrutar por demanda |
 | [02-saas](02-saas.maestripartitura) | Maestro + Codex Backend | Construir SaaS original |
 | [03-site](03-site.maestripartitura) | Maestro + Codex Frontend | Construir site original |
 | [04-android](04-android.maestripartitura) | Maestro + Codex Android | Criar app e testar no emulador |
 | [05-ihm](05-ihm.maestripartitura) | Maestro + Codex IHM | Projeto offline com tags sintéticas |
 | [06-plc](06-plc.maestripartitura) | Maestro + Codex PLC | Projeto offline e testes isolados |
 | [07-qualidade](07-qualidade.maestripartitura) | Maestro + Codex AuditorCodigo | Auditoria estática e testes cruzados |
+| [08-bootstrap](08-bootstrap.maestripartitura) | Maestro | Configurar e comprovar presets e automação |
 
-[Pacote de oito partituras](Maestri-AI-Factory.maestripartituras). Para a primeira importação, importe individualmente o smoke; pacote em lote somente depois de revisar cada comando e testar o formato. Usar a partitura inicia seus terminais. Comandos só `claude` e `codex`, sem instalação, flags de bypass, chave, modelo obrigatório ou conta embutida. O Maestro recruta outros colegas conforme disponibilidade. Não se presume que os dois Codex estejam em contas distintas: resolva os presets locais antes de usar.
+[Pacote de nove partituras](Maestri-AI-Factory.maestripartituras). Para a primeira importação, importe individualmente o smoke; pacote em lote somente depois de revisar cada comando e testar o formato. Usar a partitura inicia seus terminais. Comandos só `claude` e `codex`, sem instalação, flags de bypass, chave, modelo obrigatório ou conta embutida. O Maestro recruta outros colegas conforme disponibilidade. Não se presume que os dois Codex estejam em contas distintas: resolva os presets locais antes de usar.
 
 Regeneração: `python scripts/generate_partituras.py`. Validação: `python scripts/validate_partituras.py`. Não edite os JSON gerados manualmente; atualize os roles, catálogo ou gerador.

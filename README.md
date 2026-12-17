@@ -2,7 +2,10 @@
 
 Fábrica de projetos originais orquestrada no Maestri: SaaS, aplicações Android, sites, interfaces IHM e software PLC/CLP em ambiente offline. Não é uma implementação do próprio Maestri: é um kit para equipes de agentes que entregam arquivos, código, testes e evidências.
 
-## Começar no Windows
+## Começar no Windows — V5
+
+**[BOOTSTRAP.md](BOOTSTRAP.md)**: cole um único prompt no terminal Claude em Modo Maestro. [Plano de equipe/modelos](docs/PLANO-DE-EQUIPE.md), [autonomia e decisões](docs/AUTONOMIA-E-DECISOES.md), [automação Windows rápida](docs/AUTOMACAO-WINDOWS.md). Comandos informados: `claude`, `agy`, `agent`, `codex1`, `codex2`. Presets e integração precisam de smoke local.
+
 
 1. Faça login nas CLIs que você já utiliza e confirme os presets no Maestri (Claude Code, Codex e Antigravity, quando instalado e disponível).
 2. Clone este repositório: `git clone https://github.com/paulohspdev-cmyk/maestri-ai-factory.git`.
@@ -14,7 +17,7 @@ Fábrica de projetos originais orquestrada no Maestri: SaaS, aplicações Androi
 
 ## Partituras reutilizáveis
 
-Oito modelos próprios em formato nativo v1, com papéis e canvas definidos: [catálogo de partituras](partituras/README.md). Comece pelo smoke, depois a fábrica dinâmica ou uma trilha. Verifique comandos, contas e compatibilidade antes de adicionar ao canvas. [Guia de importação](docs/PARTITURAS.md).
+Nove modelos próprios em formato nativo v1, com papéis e canvas definidos: [catálogo de partituras](partituras/README.md). Comece pelo smoke, depois a fábrica dinâmica ou uma trilha. Verifique comandos, contas e compatibilidade antes de adicionar ao canvas. [Guia de importação](docs/PARTITURAS.md).
 
 ## Qualidade V4
 
@@ -24,7 +27,7 @@ Oito modelos próprios em formato nativo v1, com papéis e canvas definidos: [ca
 
 ## Operação V3
 
-- [16 skills](docs/SKILLS.md) compatíveis com projetos Claude Code, Codex e Antigravity (verificar descoberta na versão instalada).
+- [19 skills](docs/SKILLS.md) compatíveis com projetos Claude Code, Codex e Antigravity (verificar descoberta na versão instalada).
 - [Controle operacional local](docs/CONTROLE-OPERACIONAL.md): SQLite, cotas observadas, claims, conflitos de caminhos, revisão e retomada.
 - [Rotinas](routines/README.md): quatro prompts para configurar manualmente, desligados por padrão.
 - [Piloto de aceitação](pilots/README.md): missão site, teste de navegador opcional e prova do trabalho de agentes distintos.
@@ -55,7 +58,7 @@ Dados reais, credenciais, arquivos de clientes e projetos industriais não entra
 
 ## Estado do kit
 
-Versão 4: oito partituras, 16 skills, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
+Versão 5: nove partituras, 19 skills, 19 papéis, catálogo e roteamento por capacidade comprovada, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
 
 
 Validação local completa: `python scripts/check_all.py`. Para comprovar que o Maestri está orquestrando terminais reais, siga [docs/TESTE-DE-ACEITACAO.md](docs/TESTE-DE-ACEITACAO.md).

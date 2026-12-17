@@ -11,3 +11,6 @@ description: Administra cotas das contas Claude, Codex e Antigravity com medidor
 4. Não use troca de conta para contornar limites ou regras contratuais. Qualquer contratação adicional exige decisão humana.
 
 Regras comuns: AGENTS.md prevalece; não invente execução, use apenas ferramentas e ambientes autorizados. Em projetos industriais, política offline estrita.
+
+## V5
+Haiku/Sonnet/Opus compartilham cota Claude Max; use presets, não novas contas. Cursor agent, codex1/codex2 são comandos informados; verifique wrappers e disponibilidade. Use route_task.py.

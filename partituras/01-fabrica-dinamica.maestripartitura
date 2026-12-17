@@ -1,7 +1,7 @@
 {
   "appVersion": "0.45.6",
   "color": "#7C3AED",
-  "createdAt": "2026-12-16T00:00:00Z",
+  "createdAt": "2026-12-17T00:00:00Z",
   "description": "Escolha a trilha e recrute só depois de definir escopo. Use este modelo para instalar o catálogo completo de responsabilidades originais. Modelo v1 original: revise os comandos antes de adicionar ao canvas, confirme contas e roles.",
   "formatVersion": 1,
   "icon": "sparkles",
@@ -38,7 +38,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             9000,
@@ -51,7 +51,7 @@
         ],
         "id": "A5123E51-F926-5FCC-8259-375CE69CF2BE",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 50
       },
       {
@@ -70,7 +70,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             10030,
@@ -83,7 +83,7 @@
         ],
         "id": "653D3335-4241-56CC-A417-8A7C16689050",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 51
       },
       {
@@ -102,7 +102,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             10030,
@@ -115,7 +115,7 @@
         ],
         "id": "42761330-E966-5BF5-A3A8-414CB1A442FF",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 52
       },
       {
@@ -134,7 +134,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             10030,
@@ -147,7 +147,7 @@
         ],
         "id": "72A8CB53-4989-59A4-8324-94A1BD1818A4",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 53
       },
       {
@@ -166,7 +166,7 @@
             }
           }
         },
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "frame": [
           [
             10030,
@@ -179,13 +179,13 @@
         ],
         "id": "13CDD018-0814-51A3-AC2A-BDF5DF802275",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-16T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T00:00:00Z",
         "zIndex": 54
       }
     ],
     "noteConnections": [
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "51930337-2D05-5979-8DC3-295E324D1144",
         "ropePoints": [
           [
@@ -277,7 +277,7 @@
         "noteNodeId": "653D3335-4241-56CC-A417-8A7C16689050"
       },
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "997122B5-D5E6-58A4-8355-011B41985A29",
         "ropePoints": [
           [
@@ -369,7 +369,7 @@
         "noteNodeId": "42761330-E966-5BF5-A3A8-414CB1A442FF"
       },
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "1ACA0342-DD2A-5CF7-9ED5-AA0B89184946",
         "ropePoints": [
           [
@@ -461,7 +461,7 @@
         "noteNodeId": "72A8CB53-4989-59A4-8324-94A1BD1818A4"
       },
       {
-        "createdAt": "2026-12-16T00:00:00Z",
+        "createdAt": "2026-12-17T00:00:00Z",
         "id": "FF1326B6-BF1E-5024-BC47-426B64D42D29",
         "ropePoints": [
           [
@@ -556,7 +556,7 @@
     "noteTexts": {
       "653D3335-4241-56CC-A417-8A7C16689050": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
       "42761330-E966-5BF5-A3A8-414CB1A442FF": "# MISSÃO\n\nEscolha a trilha e recrute só depois de definir escopo. Use este modelo para instalar o catálogo completo de responsabilidades originais.\n",
-      "72A8CB53-4989-59A4-8324-94A1BD1818A4": "# CONTAS E TIME\n\nClaude Max: Maestro. Codex A: executor. Codex B: revisor independente. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+      "72A8CB53-4989-59A4-8324-94A1BD1818A4": "# CONTAS E TIME\n\nClaude Sonnet: Maestro; Haiku: roteiro comprovado. Codex1: executor; Codex2: revisão. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
       "13CDD018-0814-51A3-AC2A-BDF5DF802275": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
     },
     "noteToNoteConnections": [],
@@ -624,6 +624,14 @@
     },
     {
       "schemaVersion": 1,
+      "id": "D4050000-2026-4000-8000-000000000019",
+      "name": "AF-Instalador",
+      "color": "#0F766E",
+      "icon": "settings",
+      "prompt": "Prepare o ambiente de execução da Maestri AI Factory conforme BOOTSTRAP.md e af-bootstrap. Inventarie ferramentas, versões, presets, modelos, contas, MCPs, permissões, skills, qualidade e GUI. Reuse os comandos claude/agy/agent/codex1/codex2 confirmados pelo proprietário. Não reinstale, altere configurações globais, abra portas, faça login, gaste ou instale dependências sem autorização humana específica coordenada pelo Maestro. Verifique flags e configuração oficial da versão local, preserve backups e rollback. Faça smoke em projeto isolado e atualize readiness local com evidências, nunca credenciais. Não pergunte diretamente ao proprietário; decisões técnicas reversíveis você toma dentro do escopo, questões bloqueantes vão ao Maestro. Em OT, somente projeto offline e simulador isolado, nenhuma conexão ou ação física. Reporte READY/BLOCKED por capacidade com comandos realizados e limitações."
+    },
+    {
+      "schemaVersion": 1,
       "id": "D4050000-2026-4000-8000-000000000014",
       "name": "AF-Integrador",
       "prompt": "Integre apenas WPs autorizadas com bases conhecidas, sem sobrescrever trabalho alheio. Resolva conflitos com responsáveis; execute build e testes de integração em ambiente descartável. Entregue diff integrado e resultados; não faça push/merge remoto nem deploy.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
@@ -634,7 +642,7 @@
       "schemaVersion": 1,
       "id": "D4050000-2026-4000-8000-000000000001",
       "name": "AF-Maestro",
-      "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
+      "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV5: única interface de decisão com o proprietário; workers enviam DECISION_REQUEST ao Maestro, não interrompa humano por decisões reversíveis. Use BOOTSTRAP.md, PLANO-DE-EQUIPE.md, AUTONOMIA-E-DECISOES.md, readiness e route_task.py para escolher modelo econômico adequado. Reserve premium a escalada e preserve limites. Não responda permissões sensíveis pelo usuário.",
       "color": "#7C3AED",
       "icon": "crown"
     },
@@ -642,7 +650,7 @@
       "schemaVersion": 1,
       "id": "D4050000-2026-4000-8000-000000000010",
       "name": "AF-OperadorWindows",
-      "prompt": "Seja o único operador GUI por vez. Confirme janela, processo, diretório, modo offline e ações permitidas; faça snapshot antes/depois. Use Windows MCP apenas se ferramentas disponíveis. Evite coordenadas cegas, diálogos desconhecidos, instalações, login e ações irreversíveis. Se houver sinal de equipamento real ou conexão, pare. Entregue arquivo e evidência, não apenas cliques.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.",
+      "prompt": "Seja o único operador GUI por vez. Confirme janela, processo, diretório, modo offline e ações permitidas; faça snapshot antes/depois. Use Windows MCP apenas se ferramentas disponíveis. Evite coordenadas cegas, diálogos desconhecidos, instalações, login e ações irreversíveis. Se houver sinal de equipamento real ou conexão, pare. Entregue arquivo e evidência, não apenas cliques.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV5: siga AUTOMACAO-WINDOWS.md, af-windows-fast. Prefira API/CLI do fabricante, export/import e scripts, depois UIA/Win32, Maestri Computer Use e Windows MCP. Haiku só roteiro comprovado; estado desconhecido/diálogo sensível escale ao Maestro. Não pergunte diretamente ao usuário por decisões de tarefa.",
       "color": "#CA8A04",
       "icon": "mouse-pointer"
     },

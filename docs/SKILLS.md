@@ -31,3 +31,8 @@ As skills não instalam ferramentas, não carregam segredos, nem dão permissão
 | `af-test-engineer` | Cria testes que detectam erros de lógica, regressões e comportamentos incorretos. |
 | `af-refactor` | Corrige dívida técnica e reduz duplicação sem alterar comportamento não autorizado. |
 | `af-cursor` | Integra Cursor ou Grok Build ao Maestri por terminal e valida comunicação e uso. |
+
+## V5 — preparação, roteamento e Windows rápido
+- `af-bootstrap`: Prepara a Factory a partir de um só terminal Maestro, verifica CLIs, presets, MCPs, skills e comunicação.
+- `af-routing`: Escolhe modelo e terminal com menor custo adequado à WP, considera quota e escalada.
+- `af-windows-fast`: Seleciona caminho de automação Windows mais eficiente e reproduzível, com teste e isolamento.

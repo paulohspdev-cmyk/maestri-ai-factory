@@ -36,3 +36,6 @@ Para problemas do Codex, consulte [Solução de problemas](https://www.themaestr
 
 ## Partituras
 Selecione os terminais, notas e conexões; botão direito → Partituras → Criar nova. Exporte para reutilizar. Leia os comandos e não inclua chaves, caminhos pessoais, logs ou históricos. Uma partitura pode iniciar comandos ao ser aplicada. A Factory inclui sete modelos gerados no formato v1 com validação estrutural, ainda não importados em Maestri real. Veja [PARTITURAS.md](PARTITURAS.md) e faça o teste de comunicação. Confira também [Computer Use](COMPUTER-USE.md).
+
+## V5
+Use BOOTSTRAP.md para configuração assistida, config/preset-catalog.json para presets e [PLANO-DE-EQUIPE.md](PLANO-DE-EQUIPE.md). Crie/reutilize presets validados sem sobrescrever, e mantenha aprovações granulares. Único Maestro consolida decisões humanas; workers enviam ao Maestro. Certas CLIs/sistema ainda exibem prompts de permissão obrigatórios.

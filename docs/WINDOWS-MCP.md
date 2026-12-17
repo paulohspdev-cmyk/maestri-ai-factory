@@ -29,3 +29,5 @@ startup_timeout_sec = 60
 - Para projeto IHM/PLC: IDE vendor aprovada (ex.: TIA Portal/WinCC, CODESYS, Studio 5000, FactoryTalk, EcoStruxure ou equivalente, conforme sua licença e versão), cópia offline identificada, export/import suportado. Preferir APIs/export oficiais quando disponíveis.
 - Nunca conectar a PLC/CLP real, sistema SCADA produtivo, rede industrial, drive ou máquina; não acionar Run/Stop/download/upload/force ou alterar configurações de proteção. Foco em teste isolado.
 - Exporte artefato e registre screenshots do projeto offline, build/compile ou limitações, localização e hash se possível. Encerre lease após salvar cópia.
+
+V5: prefira API/CLI do fabricante, import/export documentado, PowerShell/Python e UIA/Win32 quando mais eficientes; teste [AUTOMACAO-WINDOWS.md](AUTOMACAO-WINDOWS.md). Confira os pré-requisitos atuais (README do Windows-MCP indica Python 3.14+ e uv na versão atual; valide versão do pacote). Instalação e configuração somente quando necessárias/ aprovadas; stdio local, sem porta pública/persistência.

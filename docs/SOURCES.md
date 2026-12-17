@@ -43,3 +43,16 @@ Os prompts/arquivos deste projeto são originais; não se trata de redistribuir 
 - Android Lint: https://developer.android.com/studio/write/lint
 - Detekt: https://detekt.dev/docs/gettingstarted/gradle/
 - Gitleaks: https://github.com/gitleaks/gitleaks
+
+## Pesquisa V5 (17/12/2026)
+- Claude models/effort: https://code.claude.com/docs/en/model-config
+- Claude permissions: https://code.claude.com/docs/en/permissions
+- Codex models: https://learn.chatgpt.com/docs/models?surface=cli
+- Codex CLI: https://developers.openai.com/codex/cli/reference
+- Codex config: https://learn.chatgpt.com/docs/config-file/config-reference
+- Antigravity CLI: https://antigravity.google/docs/cli/reference/
+- Antigravity permissions: https://antigravity.google/docs/permissions/
+- Cursor/Grok atual: https://docs.grok.com/build/whats-new
+- UI Automation: https://learn.microsoft.com/en-us/windows/win32/winauto/uiauto-uiautomationoverview
+- pywinauto: https://pywinauto.readthedocs.io/en/0.6.0/getting_started.html
+- TIA Openness exemplo V20 HMI: https://docs.tia.siemens.cloud/r/en-us/v20/tia-portal-openness-api-for-automation-of-engineering-workflows/export/import/importing/exporting-data-of-an-hmi-device/screens/importing-screens-to-an-hmi-device

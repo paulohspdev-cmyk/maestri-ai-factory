@@ -9,8 +9,11 @@
       "preferredRoles": [
         "AF-Maestro",
         "AF-Arquiteto",
-        "AF-Produto"
-      ]
+        "AF-Produto",
+        "AF-OperadorWindows",
+        "AF-Instalador"
+      ],
+      "commandReported": "claude"
     },
     {
       "alias": "codex-a",
@@ -22,7 +25,8 @@
         "AF-PLC",
         "AF-IHM",
         "AF-Integrador"
-      ]
+      ],
+      "commandReported": "codex1"
     },
     {
       "alias": "codex-b",
@@ -34,7 +38,8 @@
         "AF-Release",
         "AF-AuditorCodigo",
         "AF-TestEngineer"
-      ]
+      ],
+      "commandReported": "codex2"
     },
     {
       "alias": "antigravity",
@@ -44,7 +49,8 @@
         "AF-Pesquisador",
         "AF-QA",
         "AF-OperadorWindows"
-      ]
+      ],
+      "commandReported": "agy"
     },
     {
       "alias": "cursor",
@@ -57,7 +63,8 @@
         "AF-Revisor",
         "AF-Frontend",
         "AF-Backend"
-      ]
+      ],
+      "commandReported": "agent"
     }
   ],
   "rules": [
@@ -66,6 +73,8 @@
     "Revisor independente do autor.",
     "Uma sessão GUI por vez.",
     "Nenhum fallback que burle cotas ou autenticação.",
-    "Cursor opcional: habilitar somente no config do projeto após confirmar CLI, preset, conta, skill, comunicação e cotas; manter o limite inicial."
+    "Cursor opcional: habilitar somente no config do projeto após confirmar CLI, preset, conta, skill, comunicação e cotas; manter o limite inicial.",
+    "Os presets Haiku/Sonnet/Opus usam a mesma conta claude-principal e os mesmos limites; verificar modelos/effort por CLI. Não multiplicar cotas.",
+    "Usar preset-catalog.json e route_task.py; tarefas de GUI por operador único, agente pergunta ao Maestro, só Maestro consolida perguntas humanas."
   ]
 }
