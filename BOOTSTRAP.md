@@ -27,3 +27,6 @@ Leia docs/FERRAMENTAS-E-INSTALACAO.md e docs/DESIGN-E-UX.md. Rode tooling_plan.p
 
 ## V9 — Codex sem wrappers
 O proprietário confirmou que codex1/codex2 não existem; não crie wrappers. Use codex nativo. Preserve os nomes de perfis lógicos antigos para compatibilidade. Configure primeiro conta padrão codex-a, teste --help/--version, login e comunicação. Só se existir outra conta autenticada distintamente, via Configurações → Agentes → Contas e preset/--account, habilite codex-b local e marque independentCodexAccounts=true no readiness. Caso contrário, opere com uma reserva só. IDs de perfis não provam identidade nem cotas. No Windows preserve --no-daemon do preset Maestri se suportado. Não refaça instalações já validadas; atualize configuração e retome.
+
+## V10 — autonomia global
+Apos o bootstrap, leia docs/AUTONOMIA-GLOBAL.md e rode `python -I scripts/apply_global_autonomy.py` (simulacao), revise, depois `--apply --presets`. Faz backup, nao usa bypass e tem limitacoes documentadas.

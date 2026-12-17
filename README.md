@@ -70,3 +70,5 @@ Crie um Claude Sonnet em modo Maestro e cole [PRIMEIRO-PROMPT.md](PRIMEIRO-PROMP
 [Catálogo/instalação](docs/FERRAMENTAS-E-INSTALACAO.md) com 30 opções, inventário tooling_plan.py, execução pelo instalador autorizado e smoke de MCP. [Design e UX](docs/DESIGN-E-UX.md) com auditor de contraste, fontes/licenças, screenshots, acessibilidade e qualidade visual. 21 skills.
 
 V9: Codex nativo sem wrappers; segunda conta opcional, comprovada pelo Maestri. Preserve instalação/relatório/readiness local e retome pendências; não reconfigure tudo.
+
+**V10:** autonomia global segura dos 4 agentes e presets dinamicos: [docs/AUTONOMIA-GLOBAL.md](docs/AUTONOMIA-GLOBAL.md).
