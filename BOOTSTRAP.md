@@ -21,3 +21,6 @@ Crie primeiro Claude Maestro, Claude Sonnet programador e Claude Haiku operador;
 
 ## V7 — iniciar apenas com o link
 No Maestri, abra terminal Claude Sonnet no diretório de trabalho aprovado e ative Modo Maestro. Use [PRIMEIRO-PROMPT.md](PRIMEIRO-PROMPT.md). O líder clona ou reutiliza cópia verificada do kit, lê o contrato, inventaria e configura via recursos reais. Não crie projetos dentro do kit. Valide comunicação sem bate-papo; permissões e logins obrigatórios ainda precisam do proprietário. Não declare sucesso sem evidência.
+
+## V8 — instalação efetiva de ferramentas
+Leia docs/FERRAMENTAS-E-INSTALACAO.md e docs/DESIGN-E-UX.md. Rode tooling_plan.py --profile bootstrap --include-optional; para cada projeto selecione perfis reais. AF-Instalador prepara plano mínimo, registra fontes/versões/comandos, Maestro agrupa aprovação e trabalhador executa instalações/configurações locais autorizadas e smoke. Windows MCP, Playwright MCP e DevTools MCP são opções condicionais; prefira CLI e ferramentas existentes. AF-Designer/QA usam af-design-system, tokens reais, auditor de contraste e capturas verificadas. Não apenas listar nem declarar pronto sem executar testes.

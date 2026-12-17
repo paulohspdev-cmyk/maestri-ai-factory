@@ -11,3 +11,5 @@ description: Faz QA independente, revisão de código e gate de aceitação com 
 4. Registre evidência independente em arquivo distinto e use review no factoryctl com agente/conta diferentes do autor; não aprove se teste obrigatório falhou. Não modifique o código que está revisando.
 
 Regras comuns: AGENTS.md prevalece; não invente execução, use apenas ferramentas e ambientes autorizados. Em projetos industriais, política offline estrita.
+
+V8: em interfaces use af-design-system, design_audit.py e DESIGN-REPORT.md; valide visual real e acessibilidade conforme stack.

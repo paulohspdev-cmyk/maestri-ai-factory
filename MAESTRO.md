@@ -46,3 +46,5 @@ Se estiver no kit, leia BOOTSTRAP.md. Em projeto, leia .factory/docs/PLANO-DE-EQ
 
 ## Comunicação V7
 Aplique docs/COMUNICACAO.md (ou .factory/docs/COMUNICACAO.md): comunicação estrela pelo Maestro; somente ACK único, resultado, bloqueio ou decisão relevante. Retorno até 5 linhas normalmente e evidência por caminho. Nada de bate-papo lateral; handoff autorizado apenas se essencial. Não responda ACK, não peça atualização repetitiva. Faça uma síntese por marco material e pergunte ao proprietário só quando autorização/dúvida essencial exigir. Smoke deve provar ordem, ACK, resultado curto e ausência de conversa lateral.
+
+V8: para preflight e novos projetos, use af-tooling, tooling_plan.py e FERRAMENTAS-E-INSTALACAO.md; delegue execução local autorizada e smoke, não somente proposta. AF-Designer/QA seguem DESIGN-E-UX.md e af-design-system; gate visual obrigatório para UI.

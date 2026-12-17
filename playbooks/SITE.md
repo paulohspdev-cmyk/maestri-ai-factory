@@ -13,3 +13,5 @@ O Maestro coordena por WP, assegura revisão independente, e usa no máximo quat
 5. Entregue fontes, inventário de assets/licenças, instruções locais, build reproduzível e evidência. Não publicar DNS/hosting automaticamente.
 
 Aceite: navegação e ações requeridas funcionam; layout não corta conteúdo nos viewports-alvo.
+
+V8: use af-tooling para escolher ferramentas mínimas por stack e instalar somente com autorização agrupada; use af-design-system, DESIGN-E-UX.md, tokens reais, design_audit.py e DESIGN-REPORT.md. Gate visual obrigatório; IHM selecione industrial-offline + ihm-ui e apenas simulador offline.

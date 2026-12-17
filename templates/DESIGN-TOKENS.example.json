@@ -1,0 +1,10 @@
+{
+  "note": "Exemplo ilustrativo; não use como evidência. Substitua por tokens reais, inclua estados e temas efetivos, escolha tamanho e contraste no produto.",
+  "colors": {"surface":"#FFFFFF","text":"#18202A","mutedText":"#4D5662","primary":"#1649A0","onPrimary":"#FFFFFF"},
+  "fonts": [{"family":"system-ui","fallback":"sans-serif","license":"fonte de sistema; revisar licença se distribuir","source":"Sistema operacional; não redistribuir sem licença"}],
+  "contrastPairs": [
+    {"foreground":"text","background":"surface","kind":"normal-text"},
+    {"foreground":"mutedText","background":"surface","kind":"normal-text"},
+    {"foreground":"onPrimary","background":"primary","kind":"normal-text"}
+  ]
+}

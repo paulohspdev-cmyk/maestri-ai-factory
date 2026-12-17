@@ -10,3 +10,5 @@ Leia BOOTSTRAP.md, docs/PLANO-DE-EQUIPE.md, docs/AUTONOMIA-E-DECISOES.md e confi
 AGENTS.md e limites de autorização prevalecem. Não invente testes, cotas, capacidades ou resultados.
 
 V7: siga PRIMEIRO-PROMPT.md/BOOTSTRAP.md. Smoke do protocolo COMUNICACAO.md: uma ordem, um ACK, um resultado curto e nenhum bate-papo entre trabalhadores; não declare pronto sem observar.
+
+V8: use af-tooling e FERRAMENTAS-E-INSTALACAO.md; inventarie, prepare aprovação agrupada, execute instalação/configuração local aprovada e smoke real. Não apenas liste dependências.

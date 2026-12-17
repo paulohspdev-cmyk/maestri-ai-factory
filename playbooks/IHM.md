@@ -16,3 +16,5 @@ Fabricante e versão do editor/simulador, cópia offline isolada, resolução da
 5. Entregue fonte/export, mapa sintético, screenshots, versão do software e limitações. Protótipo web não é projeto nativo: distinguir claramente.
 
 Aceite: arquivo editável offline e evidência do simulador quando viável. Ausência de editor/simulador implica NÃO VERIFICADO; nenhum vínculo a I/O real, transferência ou comissionamento.
+
+V8: use af-tooling para escolher ferramentas mínimas por stack e instalar somente com autorização agrupada; use af-design-system, DESIGN-E-UX.md, tokens reais, design_audit.py e DESIGN-REPORT.md. Gate visual obrigatório; IHM selecione industrial-offline + ihm-ui e apenas simulador offline.

@@ -13,3 +13,5 @@ O Maestro coordena por WP, assegura revisão independente, e usa no máximo quat
 5. Entregue fontes, APK debug se gerado, versão do ambiente e instruções de build; sem Play Store, chave de assinatura de release ou dispositivo real sem aprovação.
 
 Aceite: APK debug compila; execução e cenários reais no emulador são registrados. Se não houver emulador, rotule execução NÃO VERIFICADA.
+
+V8: use af-tooling para escolher ferramentas mínimas por stack e instalar somente com autorização agrupada; use af-design-system, DESIGN-E-UX.md, tokens reais, design_audit.py e DESIGN-REPORT.md. Gate visual obrigatório; IHM selecione industrial-offline + ihm-ui e apenas simulador offline.

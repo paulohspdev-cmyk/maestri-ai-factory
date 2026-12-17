@@ -56,6 +56,7 @@ class GateTests(unittest.TestCase):
         self.root=create_project(Path(self.tmp.name)/"project","site")
         self.script=self.root/".factory/scripts/quality_gate.py"
         self.source=self.root/"index.html";self.source.write_text("<html>Example</html>",encoding="utf-8")
+        self.tokens=self.root/".factory/DESIGN-TOKENS.json";self.tokens.write_text((ROOT/"templates/DESIGN-TOKENS.example.json").read_text(encoding="utf-8"),encoding="utf-8")
         self.evidence=self.root/".factory/qa-fixture.md";self.evidence.write_text("Synthetic fixture only.",encoding="utf-8")
     def call(self,*args,ok=True):
         r=subprocess.run([sys.executable,str(self.script),*args],cwd=self.root,text=True,encoding="utf-8",
@@ -74,7 +75,7 @@ class GateTests(unittest.TestCase):
         profile=self.call("plan","--profile","static-site")
         for check in profile["checks"]:
             if check["required"] and check["id"]!="local-audit":
-                self.record(check["id"],author="Builder" if check["id"]=="independent-review" else None)
+                self.record(check["id"],author="Builder" if check["id"] in ("independent-review","design-review") else None)
         self.assertEqual(self.call("evaluate")["state"],"READY_FOR_REVIEW")
         self.source.write_text("<html>Changed</html>",encoding="utf-8")
         self.assertEqual(self.call("evaluate",ok=False)["state"],"BLOCKED")
@@ -100,6 +101,20 @@ class GateTests(unittest.TestCase):
         r=self.call("plan","--profile","web-js","--profile","typescript","--profile","python")
         checks={c["id"] for c in r["checks"]}
         self.assertTrue({"types-ts","lint-py","dead-js","dead-py","local-audit"}<=checks)
+    def test_design_gate_distinct_author_and_token_stale(self):
+        self.initialize()
+        self.record("design-review",author="QA",ok=False)
+        self.record("design-review",author="Designer")
+        d=json.loads(self.tokens.read_text(encoding="utf-8"))
+        d["colors"]["text"]="#AAAAAA"
+        self.tokens.write_text(json.dumps(d),encoding="utf-8")
+        rows=self.call("evaluate",ok=False)["checks"]
+        self.assertEqual(next(r["state"] for r in rows if r["id"]=="design-review"),"STALE")
+        self.record("design-review",author="Designer",ok=False)
+    def test_ihm_ui_requires_offline_profile(self):
+        self.call("plan","--profile","ihm-ui",ok=False)
+        r=self.call("plan","--profile","industrial-offline","--profile","ihm-ui")
+        self.assertIn("design-review",{c["id"] for c in r["checks"]})
     def test_cursor_enabled_with_explicit_disable(self):
         runtime=self.root/".factory/scripts/factoryctl.py"
         def call(*a):

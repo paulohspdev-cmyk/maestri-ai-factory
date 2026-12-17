@@ -36,3 +36,7 @@ As skills não instalam ferramentas, não carregam segredos, nem dão permissão
 - `af-bootstrap`: Prepara a Factory a partir de um só terminal Maestro, verifica CLIs, presets, MCPs, skills e comunicação.
 - `af-routing`: Escolhe modelo e terminal com menor custo adequado à WP, considera quota e escalada.
 - `af-windows-fast`: Seleciona caminho de automação Windows mais eficiente e reproduzível, com teste e isolamento.
+
+## V8
+- af-tooling: seleção e instalação local autorizada de ferramentas/MCP por stack, versões, rollback e smoke.
+- af-design-system: tokens, cores, fontes, layout, acessibilidade, QA visual real.

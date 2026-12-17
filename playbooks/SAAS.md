@@ -14,3 +14,5 @@ O Maestro coordena por WP, assegura revisão independente, e usa no máximo quat
 6. Entregar fontes, arquivo de exemplo de variáveis sem segredos, migrations, dados de demonstração, comandos de inicialização, screenshots e relatório. Nenhum deploy/cobrança sem autorização.
 
 Aceite: critérios individuais demonstrados; uma jornada principal funciona ponta a ponta sem depender de mock não declarado.
+
+V8: use af-tooling para escolher ferramentas mínimas por stack e instalar somente com autorização agrupada; use af-design-system, DESIGN-E-UX.md, tokens reais, design_audit.py e DESIGN-REPORT.md. Gate visual obrigatório; IHM selecione industrial-offline + ihm-ui e apenas simulador offline.

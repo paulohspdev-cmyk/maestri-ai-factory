@@ -31,3 +31,5 @@ startup_timeout_sec = 60
 - Exporte artefato e registre screenshots do projeto offline, build/compile ou limitações, localização e hash se possível. Encerre lease após salvar cópia.
 
 V5: prefira API/CLI do fabricante, import/export documentado, PowerShell/Python e UIA/Win32 quando mais eficientes; teste [AUTOMACAO-WINDOWS.md](AUTOMACAO-WINDOWS.md). Confira os pré-requisitos atuais (README do Windows-MCP indica Python 3.14+ e uv na versão atual; valide versão do pacote). Instalação e configuração somente quando necessárias/ aprovadas; stdio local, sem porta pública/persistência.
+
+V8: AF-Instalador usa tooling_plan.py --profile bootstrap --include-optional, verifica pré-requisitos/versão específica revisada, agrupa autorização, executa instalação local e registra smoke em PLANO-FERRAMENTAS.md; não apenas informa comando nem marca READY sem teste.

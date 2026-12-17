@@ -16,3 +16,5 @@ Fabricante, família e versão do software, descrição de requisitos não perig
 5. Entregue projeto/fontes offline, documentação de interfaces fictícias, relatório de compilação/simulação, limitações e pendências para revisão profissional.
 
 Aceite: compilação e testes em ambiente comprovadamente isolado, ou estado NÃO VERIFICADO. Nunca gerar autorização de uso em planta; nenhuma conexão ao PLC, energização ou transferência.
+
+V8: tooling_plan.py --profile industrial-offline --include-optional; fabricante/versão/SDK e simulador isolado confirmados. Não instalar ferramentas web desnecessárias; sem PLC físico.

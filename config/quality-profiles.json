@@ -127,6 +127,39 @@
           "Executar suite E2E local, teclado, viewport móvel, erro e persistência."
         ],
         "required": true
+      },
+      {
+        "id": "design-review",
+        "title": "Tokens, contraste, fontes, estados, screenshots e revisão visual independente",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/design_audit.py .factory/DESIGN-TOKENS.json",
+          "Revisar interface real em screenshots e estados, fontes/licenças, layout, foco e critérios. Não basta PASS de pares declarados; DESIGN-REPORT.md com evidência."
+        ],
+        "required": true
+      },
+      {
+        "id": "a11y-ui",
+        "title": "Acessibilidade automatizada e manual",
+        "tools": [
+          "playwright"
+        ],
+        "commands": [
+          "Executar teste axe-core se instalado e revisão em teclado/foco/labels, viewport e estados reais; registrar evidência independente."
+        ],
+        "required": true
+      },
+      {
+        "id": "performance-ui",
+        "title": "Desempenho local e erros de runtime",
+        "tools": [
+          "lighthouse",
+          "playwright"
+        ],
+        "commands": [
+          "Auditar localhost em condições controladas; registrar console, rede, métricas e regressões, conforme SPEC."
+        ],
+        "required": false
       }
     ],
     "typescript": [
@@ -254,6 +287,39 @@
           "Executar testes no navegador local e medir fluxo; conferir HTML/links/console."
         ],
         "required": true
+      },
+      {
+        "id": "design-review",
+        "title": "Tokens, contraste, fontes, estados, screenshots e revisão visual independente",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/design_audit.py .factory/DESIGN-TOKENS.json",
+          "Revisar interface real em screenshots e estados, fontes/licenças, layout, foco e critérios. Não basta PASS de pares declarados; DESIGN-REPORT.md com evidência."
+        ],
+        "required": true
+      },
+      {
+        "id": "a11y-ui",
+        "title": "Acessibilidade automatizada e manual",
+        "tools": [
+          "playwright"
+        ],
+        "commands": [
+          "Executar teste axe-core se instalado e revisão em teclado/foco/labels, viewport e estados reais; registrar evidência independente."
+        ],
+        "required": true
+      },
+      {
+        "id": "performance-ui",
+        "title": "Desempenho local e erros de runtime",
+        "tools": [
+          "lighthouse",
+          "playwright"
+        ],
+        "commands": [
+          "Auditar localhost em condições controladas; registrar console, rede, métricas e regressões, conforme SPEC."
+        ],
+        "required": false
       }
     ],
     "android": [
@@ -333,6 +399,16 @@
           "Confirme emulador autorizado e rode testes de UI; sem dispositivo industrial/físico."
         ],
         "required": true
+      },
+      {
+        "id": "design-review",
+        "title": "Tokens, contraste, fontes, estados, screenshots e revisão visual independente",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/design_audit.py .factory/DESIGN-TOKENS.json",
+          "Revisar interface real em screenshots e estados, fontes/licenças, layout, foco e critérios. Não basta PASS de pares declarados; DESIGN-REPORT.md com evidência."
+        ],
+        "required": true
       }
     ],
     "industrial-offline": [
@@ -380,6 +456,18 @@
           "python .factory/scripts/quality_gate.py audit"
         ],
         "required": false
+      }
+    ],
+    "ihm-ui": [
+      {
+        "id": "design-review",
+        "title": "Tokens, contraste, fontes, estados, screenshots e revisão visual independente",
+        "tools": [],
+        "commands": [
+          "python .factory/scripts/design_audit.py .factory/DESIGN-TOKENS.json",
+          "Revisar interface real em screenshots e estados, fontes/licenças, layout, foco e critérios. Não basta PASS de pares declarados; DESIGN-REPORT.md com evidência."
+        ],
+        "required": true
       }
     ]
   }

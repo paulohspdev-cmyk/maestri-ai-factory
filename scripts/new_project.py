@@ -21,7 +21,8 @@ def create_project(destination: Path, kind: str) -> Path:
     for name in ("AGENTS.md", "CLAUDE.md", ".gitignore"):
         shutil.copyfile(ROOT / name, target / name)
     shutil.copyfile(ROOT / "MAESTRO.md", target / "FACTORY-MAESTRO.md")
-    for template in (ROOT / "templates").glob("*.md"):
+    for template in (ROOT / "templates").iterdir():
+        if not template.is_file() or template.suffix not in {".md",".json"}: continue
         shutil.copyfile(template, factory / template.name)
     briefing = factory / "BRIEFING.md"
     briefing.write_text(briefing.read_text(encoding="utf-8").replace(
@@ -31,7 +32,7 @@ def create_project(destination: Path, kind: str) -> Path:
     shutil.copytree(ROOT / "docs", factory / "docs")
     shutil.copytree(ROOT / "config", factory / "config")
     (factory / "scripts").mkdir()
-    for script in ("factoryctl.py", "quality_audit.py", "quality_gate.py", "route_task.py", "Test-WindowsAutomation.ps1", "Test-FactoryEnvironment.ps1"):
+    for script in ("factoryctl.py", "quality_audit.py", "quality_gate.py", "route_task.py", "tooling_plan.py", "design_audit.py", "Test-WindowsAutomation.ps1", "Test-FactoryEnvironment.ps1"):
         shutil.copyfile(ROOT / "scripts" / script, factory / "scripts" / script)
     shutil.copytree(ROOT / "routines", factory / "routines")
     shutil.copytree(ROOT / "pilots", factory / "pilots")

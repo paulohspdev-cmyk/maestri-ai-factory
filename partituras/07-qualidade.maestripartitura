@@ -1,7 +1,7 @@
 {
   "appVersion": "0.45.6",
   "color": "#7C3AED",
-  "createdAt": "2026-12-17T13:00:00Z",
+  "createdAt": "2026-12-17T14:00:00Z",
   "description": "Audite código existente sem alterar como auditor: rode quality_gate, análise de clones/código morto, lint, tipos, revisão lógica e testes reais. Registre severidade e evidência, delegue correções ao builder e revalide. Cursor é auditor preferencial após teste do preset; Codex reserva. Modelo v1 original: revise os comandos antes de adicionar ao canvas, confirme contas e roles.",
   "formatVersion": 1,
   "icon": "sparkles",
@@ -10,7 +10,7 @@
   "payload": {
     "connections": [
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "33BFA556-5C8A-567C-A382-20FF392CFCAD",
         "ropePoints": [
           [
@@ -131,7 +131,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "frame": [
           [
             9000,
@@ -144,7 +144,7 @@
         ],
         "id": "3B3464E5-58F7-5BCF-8463-06F6FC0AEC43",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T13:00:00Z",
+        "lastModifiedAt": "2026-12-17T14:00:00Z",
         "zIndex": 50
       },
       {
@@ -174,7 +174,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "frame": [
           [
             9000,
@@ -187,7 +187,7 @@
         ],
         "id": "16A50854-07A8-5A9D-9AAA-72ADEFCD0EFD",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T13:00:00Z",
+        "lastModifiedAt": "2026-12-17T14:00:00Z",
         "zIndex": 51
       },
       {
@@ -206,7 +206,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "frame": [
           [
             10030,
@@ -219,7 +219,7 @@
         ],
         "id": "901FA819-FC2A-545E-8790-C6C7A5407F00",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T13:00:00Z",
+        "lastModifiedAt": "2026-12-17T14:00:00Z",
         "zIndex": 52
       },
       {
@@ -238,7 +238,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "frame": [
           [
             10030,
@@ -251,7 +251,7 @@
         ],
         "id": "DEF8AA88-820B-59D7-A43A-59B95538870C",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T13:00:00Z",
+        "lastModifiedAt": "2026-12-17T14:00:00Z",
         "zIndex": 53
       },
       {
@@ -270,7 +270,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "frame": [
           [
             10030,
@@ -283,7 +283,7 @@
         ],
         "id": "C98E4270-3D55-535F-9506-B83988054FCC",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T13:00:00Z",
+        "lastModifiedAt": "2026-12-17T14:00:00Z",
         "zIndex": 54
       },
       {
@@ -302,7 +302,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "frame": [
           [
             10030,
@@ -315,7 +315,7 @@
         ],
         "id": "FF5E4994-4861-5823-8086-AAECD1CA080A",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T13:00:00Z",
+        "lastModifiedAt": "2026-12-17T14:00:00Z",
         "zIndex": 55
       },
       {
@@ -334,7 +334,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "frame": [
           [
             10030,
@@ -347,13 +347,13 @@
         ],
         "id": "03AE20E1-1DC5-596A-84A2-41B6B69D85A5",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T13:00:00Z",
+        "lastModifiedAt": "2026-12-17T14:00:00Z",
         "zIndex": 56
       }
     ],
     "noteConnections": [
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "34D72FF8-A633-5BD7-B925-927DCFBD9923",
         "ropePoints": [
           [
@@ -445,7 +445,7 @@
         "noteNodeId": "901FA819-FC2A-545E-8790-C6C7A5407F00"
       },
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "F58659A4-2E23-5CB2-8988-617928B00CBD",
         "ropePoints": [
           [
@@ -537,7 +537,7 @@
         "noteNodeId": "DEF8AA88-820B-59D7-A43A-59B95538870C"
       },
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "56B46852-22B9-5EFC-A3D1-AA77A2516535",
         "ropePoints": [
           [
@@ -629,7 +629,7 @@
         "noteNodeId": "C98E4270-3D55-535F-9506-B83988054FCC"
       },
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "13426AD5-ABE2-5434-B3BA-6F7C7FA63850",
         "ropePoints": [
           [
@@ -721,7 +721,7 @@
         "noteNodeId": "FF5E4994-4861-5823-8086-AAECD1CA080A"
       },
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "CEEFB32A-0C41-57EA-93CC-7C41B2825C7B",
         "ropePoints": [
           [
@@ -813,7 +813,7 @@
         "noteNodeId": "03AE20E1-1DC5-596A-84A2-41B6B69D85A5"
       },
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "A6551FAE-51E7-5A1F-9AF8-9DABD6548940",
         "ropePoints": [
           [
@@ -905,7 +905,7 @@
         "noteNodeId": "DEF8AA88-820B-59D7-A43A-59B95538870C"
       },
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "185E5BCF-84C0-5334-B897-9AC5475709DF",
         "ropePoints": [
           [
@@ -997,7 +997,7 @@
         "noteNodeId": "FF5E4994-4861-5823-8086-AAECD1CA080A"
       },
       {
-        "createdAt": "2026-12-17T13:00:00Z",
+        "createdAt": "2026-12-17T14:00:00Z",
         "id": "38020C41-5417-5A8F-B31E-34EB35A9E364",
         "ropePoints": [
           [
@@ -1107,7 +1107,7 @@
       "schemaVersion": 1,
       "id": "D4050000-2026-4000-8000-000000000001",
       "name": "AF-Maestro",
-      "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV5: única interface de decisão com o proprietário; workers enviam DECISION_REQUEST ao Maestro, não interrompa humano por decisões reversíveis. Use BOOTSTRAP.md, PLANO-DE-EQUIPE.md, AUTONOMIA-E-DECISOES.md, readiness e route_task.py para escolher modelo econômico adequado. Reserve premium a escalada e preserve limites. Não responda permissões sensíveis pelo usuário.\nV6: Claude Sonnet Maestro + Claude Sonnet programador + Haiku operador; Cursor segundo programador e revisor; Antigravity design. Codex1/2 reserva justificada. Até cinco terminais; duas WPs Claude em OK, uma em WARN, todos compartilham a conta Max. Priorize núcleo; só recrute perfis com smoke real; revisão por outra conta.\nV7 — COMUNICAÇÃO MÍNIMA: leia docs/COMUNICACAO.md ou .factory/docs/COMUNICACAO.md. Maestro é canal único: delegue WP objetiva, não responda ACK nem faça polling repetitivo; consolide notas, evidências e perguntas humanas necessárias. Autorize handoff direto apenas se essencial.",
+      "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV5: única interface de decisão com o proprietário; workers enviam DECISION_REQUEST ao Maestro, não interrompa humano por decisões reversíveis. Use BOOTSTRAP.md, PLANO-DE-EQUIPE.md, AUTONOMIA-E-DECISOES.md, readiness e route_task.py para escolher modelo econômico adequado. Reserve premium a escalada e preserve limites. Não responda permissões sensíveis pelo usuário.\nV6: Claude Sonnet Maestro + Claude Sonnet programador + Haiku operador; Cursor segundo programador e revisor; Antigravity design. Codex1/2 reserva justificada. Até cinco terminais; duas WPs Claude em OK, uma em WARN, todos compartilham a conta Max. Priorize núcleo; só recrute perfis com smoke real; revisão por outra conta.\nV7 — COMUNICAÇÃO MÍNIMA: leia docs/COMUNICACAO.md ou .factory/docs/COMUNICACAO.md. Maestro é canal único: delegue WP objetiva, não responda ACK nem faça polling repetitivo; consolide notas, evidências e perguntas humanas necessárias. Autorize handoff direto apenas se essencial.\nV8: delegue AF-Instalador para ferramentas e MCP por stack usando af-tooling e AF-Designer/QA com af-design-system. Plano único de autorização, instalação real local, evidência e gates; não instale tudo nem declare pronto por documentação.",
       "color": "#7C3AED",
       "icon": "crown"
     },
@@ -1131,7 +1131,7 @@
       "schemaVersion": 1,
       "id": "D4050000-2026-4000-8000-000000000011",
       "name": "AF-QA",
-      "prompt": "Defina casos rastreáveis aos critérios de aceite e execute-os de forma independente, incluindo erros, limites e regressões. Capture comando, resultado, ambiente e artefato. Classifique falhas e não verificado; nunca aprove o que não conseguiu testar. Não corrija silenciosamente o código que testa.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV7 — COMUNICAÇÃO MÍNIMA: leia docs/COMUNICACAO.md ou .factory/docs/COMUNICACAO.md. Trabalhe, não converse: sem mensagens laterais entre agentes, salvo handoff específico autorizado pelo Maestro. ACK uma vez, resultado/bloqueio/decisão em até 5 linhas normalmente, com caminhos de evidência. Não faça perguntas diretas ao proprietário nem anuncie cada passo; não omita risco crítico.",
+      "prompt": "Defina casos rastreáveis aos critérios de aceite e execute-os de forma independente, incluindo erros, limites e regressões. Capture comando, resultado, ambiente e artefato. Classifique falhas e não verificado; nunca aprove o que não conseguiu testar. Não corrija silenciosamente o código que testa.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV7 — COMUNICAÇÃO MÍNIMA: leia docs/COMUNICACAO.md ou .factory/docs/COMUNICACAO.md. Trabalhe, não converse: sem mensagens laterais entre agentes, salvo handoff específico autorizado pelo Maestro. ACK uma vez, resultado/bloqueio/decisão em até 5 linhas normalmente, com caminhos de evidência. Não faça perguntas diretas ao proprietário nem anuncie cada passo; não omita risco crítico.\nV8: revise design independentemente com af-design-system, design_audit.py, screenshots, acessibilidade, console, desempenho e regressões conforme DESIGN-E-UX.md.",
       "color": "#0D9488",
       "icon": "check-circle"
     },

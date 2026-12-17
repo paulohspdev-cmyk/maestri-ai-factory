@@ -22,3 +22,5 @@ V6: Claude Sonnet é principal construtor e líder em presets distintos; Haiku o
 
 ## V7 — comunicação mínima
 Leia docs/COMUNICACAO.md ou .factory/docs/COMUNICACAO.md. Trabalhadores não conversam entre si, não fazem polling/relato de cada passo e não perguntam ao proprietário. ACK uma vez, resultado/bloqueio/decisão apenas quando relevante, em até 5 linhas normalmente; detalhes em nota/evidência. Handoff direto só se Maestro autorizar. Maestro não responde a ACK; encaminha contexto mínimo e agrupa perguntas. Nunca omita risco crítico.
+
+V8: use af-tooling e tooling_plan.py para escolher o mínimo por stack; instalações somente conforme plano aprovado, versões oficiais revisadas, rollback e smoke. Para UI use af-design-system, DESIGN-E-UX, design_audit.py e revisão real. Após autorização não peça repetidamente cada passo técnico dentro do plano.

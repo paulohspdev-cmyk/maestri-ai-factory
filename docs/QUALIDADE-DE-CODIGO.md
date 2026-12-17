@@ -52,4 +52,5 @@ Exemplos ilustrativos: use resultados reais, não estes textos como evidência. 
 
 ## 4. Limites
 A auditoria textual não cobre PLC binário nem prova segurança funcional. Para OT utilize exclusivamente cópias offline, sinais sintéticos, compilador e simulador isolados; nada de conexão física ou alterações de proteção. Se o formato não exportar fonte legível, reporte o limite e use evidências nativas autorizadas.
-No projeto, use `.factory/QUALITY-REPORT.md` para consolidar os achados, triagem e checklist. A versão de referência está em `templates/QUALITY-REPORT.md` no kit.
+
+V8: [FERRAMENTAS-E-INSTALACAO.md](FERRAMENTAS-E-INSTALACAO.md) organiza instalação e smoke via tooling_plan.py; [DESIGN-E-UX.md](DESIGN-E-UX.md) acrescenta gate visual, acessibilidade web e desempenho quando aplicável. Para IHM selecione industrial-offline + ihm-ui, PLC somente industrial-offline.

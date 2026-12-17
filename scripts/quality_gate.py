@@ -10,6 +10,7 @@ import sys
 import tempfile
 from pathlib import Path
 from quality_audit import audit, inventory, fingerprint
+from design_audit import audit as audit_design
 
 def encode(value): return json.dumps(value,ensure_ascii=False,indent=2)+"\n"
 def load(path): return json.loads(path.read_text(encoding="utf-8"))
@@ -41,6 +42,8 @@ def checks(catalog,profiles):
         raise ValueError("Perfil desconhecido: "+", ".join(profiles))
     if "typescript" in profiles and "web-js" not in profiles:
         raise ValueError("typescript complementa web-js; selecione ambos.")
+    if "ihm-ui" in profiles and "industrial-offline" not in profiles:
+        raise ValueError("ihm-ui complementa industrial-offline; selecione ambos.")
     out={}
     for name in ["common",*profiles]:
         for c in catalog[name]:
@@ -72,6 +75,12 @@ def current(root):
     files,skips=inventory(root)
     return fingerprint(files),skips
 
+def design_tokens(root):
+    rel,sha=evidence(root,".factory/DESIGN-TOKENS.json")
+    try: report=audit_design(load(root/rel))
+    except (KeyError, TypeError) as exc: raise ValueError("Tokens de design inválidos.") from exc
+    return sha,report
+
 def calculate(root,state,definitions):
     fp,skips=current(root); rows=[]
     for cid,c in definitions.items():
@@ -81,6 +90,9 @@ def calculate(root,state,definitions):
             try:
                 _,sha=evidence(root,r["evidence"])
                 if sha!=r["evidenceSha256"] or fp!=r["fingerprint"]: status="STALE"
+                if cid=="design-review" and r["status"]=="PASS":
+                    token_sha,report=design_tokens(root)
+                    if token_sha!=r.get("tokensSha256") or report["state"]!="PASS_DECLARED_PAIRS": status="STALE"
             except (OSError,ValueError): status="STALE"
         if cid=="local-audit" and skips and status=="PASS": status="BLOCKED"
         rows.append({"id":cid,"required":c["required"],"state":status,"result":r})
@@ -117,10 +129,14 @@ def run(args):
         return {"state":report["state"],"evidence":rel,"blockers":report["blockers"],"reviewFindings":report["reviewFindings"]},0 if report["state"]=="PASS" else 1
     if args.check not in defs or args.check=="local-audit": raise ValueError("Check desconhecido ou reservado ao auditor automático.")
     if not args.by.strip() or not args.note.strip(): raise ValueError("Responsável e resumo de resultado são obrigatórios.")
-    if args.check=="independent-review" and (not args.author or args.by.strip().casefold()==args.author.strip().casefold()):
+    if args.check in ("independent-review","design-review") and (not args.author or args.by.strip().casefold()==args.author.strip().casefold()):
         raise ValueError("Revisão independente exige --author distinto de --by.")
     rel,sha=evidence(root,args.evidence); fp,_=current(root)
     state["results"][args.check]={"status":args.status,"by":args.by,"note":args.note,"author":args.author,"evidence":rel,"evidenceSha256":sha,"fingerprint":fp}
+    if args.check=="design-review" and args.status=="PASS":
+        token_sha,report=design_tokens(root)
+        if report["state"]!="PASS_DECLARED_PAIRS": raise ValueError("Contraste dos tokens declarados não passou.")
+        state["results"][args.check]["tokensSha256"]=token_sha
     atomic(path,state)
     return {"state":"RECORDED","check":args.check,"result":args.status},0
 

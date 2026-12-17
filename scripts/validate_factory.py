@@ -38,11 +38,14 @@ def main():
             assert len(list((dest / ".maestri/roles").glob("*/role.json"))) == len(roles)
             assert len(list((dest / ".factory/partituras").glob("*.maestripartitura"))) == 5
             assert (dest / ".factory/scripts/route_task.py").is_file()
+            assert (dest / ".factory/scripts/tooling_plan.py").is_file()
+            assert (dest / ".factory/scripts/design_audit.py").is_file()
+            assert (dest / ".factory/DESIGN-TOKENS.example.json").is_file()
             assert (dest / ".factory/scripts/quality_gate.py").is_file()
             assert (dest / ".factory/scripts/factoryctl.py").is_file()
             assert (dest / ".factory/MEMORY.md").is_file()
             assert (dest / ".factory/routines/catalog.json").is_file()
-            assert len(list((dest / ".agents/skills").glob("*/SKILL.md"))) == len(list((dest / ".claude/skills").glob("*/SKILL.md"))) == 19
+            assert len(list((dest / ".agents/skills").glob("*/SKILL.md"))) == len(list((dest / ".claude/skills").glob("*/SKILL.md"))) == 21
             try:
                 create_project(dest, kind)
             except ValueError:

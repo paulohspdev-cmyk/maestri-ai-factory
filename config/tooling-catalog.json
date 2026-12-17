@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "notes": "Inventário e receitas de planejamento, não comandos executáveis automaticamente. Marcadores de versão devem ser resolvidos e revisados. Presença não comprova funcionamento. Instalar somente depois de plano local aprovado e smoke; nenhuma compra, admin ou mudança global automática.",
+  "profiles": [
+    "bootstrap",
+    "static-site",
+    "web-js",
+    "typescript",
+    "python",
+    "android",
+    "ihm-ui",
+    "industrial-offline"
+  ],
+  "tools": [
+    {
+      "id": "git",
+      "name": "Git",
+      "profiles": [
+        "bootstrap"
+      ],
+      "source": "https://git-scm.com/install",
+      "probe": [
+        "git"
+      ],
+      "installTemplate": "Reutilizar instalação; se ausente usar instalador oficial aprovado sem elevar privilégio desnecessário.",
+      "smoke": "git --version",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "python",
+      "name": "Python",
+      "profiles": [
+        "bootstrap",
+        "python"
+      ],
+      "source": "https://www.python.org/downloads/",
+      "probe": [
+        "python",
+        "python3",
+        "py"
+      ],
+      "installTemplate": "Reutilizar Python compatível; instalar versão oficial apenas se necessário.",
+      "smoke": "python --version",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "node",
+      "name": "Node.js/npm",
+      "profiles": [
+        "static-site",
+        "web-js",
+        "typescript"
+      ],
+      "source": "https://nodejs.org/en/download",
+      "probe": [
+        "node",
+        "npm"
+      ],
+      "installTemplate": "Reutilizar versão LTS compatível com stack; instalação oficial se necessária.",
+      "smoke": "node --version; npm --version",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "uv",
+      "name": "uv/uvx",
+      "profiles": [
+        "bootstrap",
+        "python",
+        "ihm-ui",
+        "industrial-offline"
+      ],
+      "source": "https://docs.astral.sh/uv/getting-started/installation/",
+      "probe": [
+        "uv",
+        "uvx"
+      ],
+      "installTemplate": "Instalar versão revisada conforme documentação oficial se faltante; preferir escopo do usuário/projeto.",
+      "smoke": "uv --version; uvx --version",
+      "kind": "cli",
+      "priority": "optional",
+      "platform": "any"
+    },
+    {
+      "id": "windows-mcp",
+      "name": "Windows MCP",
+      "profiles": [
+        "bootstrap",
+        "ihm-ui",
+        "industrial-offline"
+      ],
+      "source": "https://github.com/CursorTouch/Windows-MCP",
+      "probe": [
+        "uvx"
+      ],
+      "installTemplate": "Somente Windows, sessão isolada: revisar versão do pacote e pré-requisitos, registrar local stdio no Haiku autorizado; ver docs/WINDOWS-MCP.md. Não instalar para todos os agentes.",
+      "smoke": "Listar ferramentas no cliente; criar arquivo sintético no Bloco de Notas, verificar conteúdo e liberar desktop.",
+      "kind": "mcp",
+      "priority": "optional",
+      "platform": "windows"
+    },
+    {
+      "id": "uia",
+      "name": "pywinauto / UI Automation",
+      "profiles": [
+        "ihm-ui",
+        "industrial-offline"
+      ],
+      "source": "https://pywinauto.readthedocs.io/en/latest/",
+      "probe": [
+        "python"
+      ],
+      "installTemplate": "Em venv local: python -m pip install pywinauto==<versão revisada>. UIA/Win32 antes de MCP se mais eficiente.",
+      "smoke": "Testar janela e controle de aplicativo sintético no desktop isolado.",
+      "kind": "cli",
+      "priority": "optional",
+      "platform": "windows"
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright Test",
+      "profiles": [
+        "static-site",
+        "web-js"
+      ],
+      "source": "https://playwright.dev/docs/intro",
+      "probe": [
+        "playwright"
+      ],
+      "installTemplate": "No projeto JS: npm install -D --save-exact @playwright/test@<versão revisada>; instalar navegador somente se autorizado e necessário.",
+      "smoke": "Executar teste de navegação local, viewport, trace e screenshot; validar browser disponível.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "playwright-mcp",
+      "name": "Playwright MCP",
+      "profiles": [
+        "static-site",
+        "web-js"
+      ],
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "probe": [
+        "node",
+        "npm"
+      ],
+      "installTemplate": "Registrar stdio local no agente de navegador após revisar versão de @playwright/mcp; usar perfil isolado e localhost.",
+      "smoke": "Listar ferramentas e abrir apenas página de teste local.",
+      "kind": "mcp",
+      "priority": "optional",
+      "platform": "any"
+    },
+    {
+      "id": "devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "profiles": [
+        "static-site",
+        "web-js"
+      ],
+      "source": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "probe": [
+        "node",
+        "npm"
+      ],
+      "installTemplate": "Registrar stdio local com chrome-devtools-mcp@<versão revisada>; usar browser descartável, não anexar a perfil pessoal.",
+      "smoke": "Inspecionar console, network e performance de localhost; verificar privacidade/telemetria.",
+      "kind": "mcp",
+      "priority": "optional",
+      "platform": "any"
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint",
+      "profiles": [
+        "web-js",
+        "typescript"
+      ],
+      "source": "https://eslint.org/docs/latest/use/getting-started/",
+      "probe": [
+        "eslint"
+      ],
+      "installTemplate": "npm install -D --save-exact eslint@<versão revisada>; config mínima conforme stack.",
+      "smoke": "Executar lint do projeto; fixture com erro deve falhar.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "typescript",
+      "name": "TypeScript",
+      "profiles": [
+        "typescript"
+      ],
+      "source": "https://www.typescriptlang.org/download/",
+      "probe": [
+        "tsc"
+      ],
+      "installTemplate": "npm install -D --save-exact typescript@<versão revisada>; usar tsconfig real.",
+      "smoke": "tsc --noEmit no projeto.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "knip",
+      "name": "Knip",
+      "profiles": [
+        "web-js",
+        "typescript"
+      ],
+      "source": "https://knip.dev/",
+      "probe": [
+        "knip"
+      ],
+      "installTemplate": "npm install -D --save-exact knip@<versão revisada>",
+      "smoke": "Executar análise de exports e dependências; conferir falsos positivos.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "jscpd",
+      "name": "jscpd",
+      "profiles": [
+        "static-site",
+        "web-js",
+        "python",
+        "android"
+      ],
+      "source": "https://github.com/kucherenko/jscpd",
+      "probe": [
+        "jscpd"
+      ],
+      "installTemplate": "npm install -D --save-exact jscpd@<versão revisada> em tooling local se stack não usa Node.",
+      "smoke": "Executar contra fontes, excluir gerados e verificar clones reportados.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "vitest",
+      "name": "Vitest",
+      "profiles": [
+        "web-js",
+        "typescript"
+      ],
+      "source": "https://vitest.dev/guide/",
+      "probe": [
+        "vitest",
+        "jest"
+      ],
+      "installTemplate": "Reutilizar runner existente; se não houver, npm install -D --save-exact vitest@<versão revisada>.",
+      "smoke": "Executar testes unitários e integração; caso negativo conhecido deve falhar.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff",
+      "profiles": [
+        "python"
+      ],
+      "source": "https://docs.astral.sh/ruff/installation/",
+      "probe": [
+        "ruff"
+      ],
+      "installTemplate": "No venv do projeto, python -m pip install ruff==<versão revisada>.",
+      "smoke": "ruff check fontes; sem autofix cego.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "vulture",
+      "name": "Vulture",
+      "profiles": [
+        "python"
+      ],
+      "source": "https://github.com/jendrikseipp/vulture",
+      "probe": [
+        "vulture"
+      ],
+      "installTemplate": "No venv: python -m pip install vulture==<versão revisada>.",
+      "smoke": "Analisar candidatos sem uso; confirmar por revisão/teste.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "pytest",
+      "name": "pytest + coverage",
+      "profiles": [
+        "python"
+      ],
+      "source": "https://docs.pytest.org/en/stable/getting-started.html",
+      "probe": [
+        "pytest",
+        "coverage"
+      ],
+      "installTemplate": "No venv: instalar pytest e coverage com versões revisadas em dependências de dev.",
+      "smoke": "Executar unitários, integração e cobertura de ramificações críticas.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "mypy",
+      "name": "mypy/pyright",
+      "profiles": [
+        "python"
+      ],
+      "source": "https://mypy.readthedocs.io/en/stable/getting_started.html",
+      "probe": [
+        "mypy",
+        "pyright"
+      ],
+      "installTemplate": "Adote um verificador compatível; no venv python -m pip install mypy==<versão revisada>.",
+      "smoke": "Executar contra código tipado.",
+      "kind": "cli",
+      "priority": "optional",
+      "platform": "any"
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "profiles": [
+        "static-site",
+        "web-js",
+        "python",
+        "android"
+      ],
+      "source": "https://github.com/gitleaks/gitleaks",
+      "probe": [
+        "gitleaks"
+      ],
+      "installTemplate": "Binário oficial de release revisado, preferir diretório de ferramentas local, conferir integridade.",
+      "smoke": "Verificar somente repo autorizado com --redact; fixture sintética sem segredos reais.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep",
+      "profiles": [
+        "web-js",
+        "python",
+        "android"
+      ],
+      "source": "https://semgrep.dev/docs/getting-started/",
+      "probe": [
+        "semgrep"
+      ],
+      "installTemplate": "Instalar release compatível no ambiente dedicado após revisar documentação; regras locais e métricas desativadas quando suportado.",
+      "smoke": "Analisar fixture e projeto local sem enviar código.",
+      "kind": "cli",
+      "priority": "optional",
+      "platform": "any"
+    },
+    {
+      "id": "axe",
+      "name": "axe-core + Playwright",
+      "profiles": [
+        "static-site",
+        "web-js"
+      ],
+      "source": "https://playwright.dev/docs/accessibility-testing",
+      "probe": [
+        "playwright"
+      ],
+      "installTemplate": "npm install -D --save-exact @axe-core/playwright@<versão revisada>; conferir pacote importável em teste.",
+      "smoke": "Executar teste real axe, mais teclado, foco, labels e revisão manual.",
+      "kind": "library",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "lighthouse",
+      "name": "Lighthouse",
+      "profiles": [
+        "static-site",
+        "web-js"
+      ],
+      "source": "https://developer.chrome.com/docs/lighthouse/overview",
+      "probe": [
+        "lighthouse"
+      ],
+      "installTemplate": "Reutilizar DevTools ou instalar lighthouse@<versão revisada> no tooling Node local.",
+      "smoke": "Auditar localhost sob condições reproduzíveis; registrar desempenho, acessibilidade, SEO quando pertinente.",
+      "kind": "cli",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "fonts",
+      "name": "Fontes e assets licenciados",
+      "profiles": [
+        "static-site",
+        "web-js",
+        "android",
+        "ihm-ui"
+      ],
+      "source": "https://developers.google.com/fonts/faq",
+      "probe": [],
+      "installTemplate": "Não instalar fontes globais desnecessariamente. Usar system fonts ou fonte licenciada e aprovada, armazenar arquivo/LICENÇA no projeto; sem downloads externos em produção sem autorização.",
+      "smoke": "Verificar fonte renderizada, fallback, licenças e legibilidade em screenshots.",
+      "kind": "manual",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "design-audit",
+      "name": "Auditor de tokens e contraste da Factory",
+      "profiles": [
+        "static-site",
+        "web-js",
+        "android",
+        "ihm-ui"
+      ],
+      "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum",
+      "probe": [
+        "python"
+      ],
+      "installTemplate": "Já incluso em scripts/design_audit.py; nenhum pacote extra.",
+      "smoke": "Executar auditor com tokens reais e conferir contraste, fontes e estados; revisão visual continua obrigatória.",
+      "kind": "builtin",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "android-sdk",
+      "name": "Android SDK/JDK/Gradle/ADB",
+      "profiles": [
+        "android"
+      ],
+      "source": "https://developer.android.com/studio",
+      "probe": [
+        "adb",
+        "java",
+        "gradle"
+      ],
+      "installTemplate": "Reutilizar SDK/JDK/Gradle compatíveis; IDE/SDK oficial e licença com aprovação única. Não instalar ferramentas duplicadas.",
+      "smoke": "Versões, lint, assembleDebug, testes em emulador isolado.",
+      "kind": "manual",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "detekt",
+      "name": "Detekt",
+      "profiles": [
+        "android"
+      ],
+      "source": "https://detekt.dev/docs/gettingstarted/gradle/",
+      "probe": [
+        "detekt",
+        "gradle"
+      ],
+      "installTemplate": "Adicionar plugin Gradle versionado compatível com Kotlin somente se adotado.",
+      "smoke": "Executar detekt; rever complexidade e regras.",
+      "kind": "cli",
+      "priority": "optional",
+      "platform": "any"
+    },
+    {
+      "id": "vendor-ide",
+      "name": "IDE/compilador e simulador do fabricante",
+      "profiles": [
+        "industrial-offline",
+        "ihm-ui"
+      ],
+      "source": "https://www.themaestri.app/pt-br/docs/computer-use",
+      "probe": [],
+      "installTemplate": "Detectar IDE, versão e licenças; utilizar API/export oficiais preferenciais. Instalação oficial aprovada pelo proprietário; não conectar equipamento.",
+      "smoke": "Build, export e teste offline com dados fictícios, especialista de domínio; sem rede OT.",
+      "kind": "manual",
+      "priority": "recommended",
+      "platform": "any"
+    },
+    {
+      "id": "mutation",
+      "name": "Mutation testing",
+      "profiles": [
+        "web-js",
+        "python"
+      ],
+      "source": "https://stryker-mutator.io/docs/",
+      "probe": [
+        "stryker",
+        "mutmut"
+      ],
+      "installTemplate": "Escolher Stryker ou mutmut conforme stack, versão aprovada, apenas em ambiente local.",
+      "smoke": "Executar conjunto reduzido de mutações críticas, analisar sobreviventes.",
+      "kind": "cli",
+      "priority": "optional",
+      "platform": "any"
+    },
+    {
+      "id": "load-test",
+      "name": "k6",
+      "profiles": [
+        "web-js"
+      ],
+      "source": "https://grafana.com/docs/k6/latest/get-started/installation/",
+      "probe": [
+        "k6"
+      ],
+      "installTemplate": "Instalar release oficial revisada em tooling local quando necessário e autorizado.",
+      "smoke": "Teste de carga limitado e controlado em localhost, sem terceiros.",
+      "kind": "cli",
+      "priority": "optional",
+      "platform": "any"
+    }
+  ]
+}
