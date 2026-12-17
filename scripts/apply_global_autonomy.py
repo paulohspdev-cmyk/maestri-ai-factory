@@ -32,6 +32,7 @@ def plan_claude():
     perm = d.setdefault("permissions", {})
     for k in ("allow", "ask", "deny"):
         perm[k] = union(perm.get(k), c[k])
+    perm["ask"] = [x for x in perm["ask"] if x not in c.get("ask_remove", [])]  # ask vence allow: remove o que foi liberado
     perm.setdefault("defaultMode", c["defaultMode"])
     # statusLine que grava rate_limits (cotas Claude); nunca sobrescreve um statusLine existente do usuario
     if "statusLine" not in d:

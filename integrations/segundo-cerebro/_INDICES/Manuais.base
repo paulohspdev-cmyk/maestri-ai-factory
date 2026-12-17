@@ -1,0 +1,28 @@
+filters:
+  and:
+    - file.ext == "md"
+    - tipo == "manual"
+    - file.hasProperty("id")
+views:
+  - type: table
+    name: Manuais
+    order:
+      - file.name
+      - fabricante
+      - modelo
+      - validacao
+      - revisado
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Pendentes de validação
+    filters:
+      and:
+        - validacao == "rascunho" || validacao == "a_validar"
+    order:
+      - file.name
+      - fabricante
+      - modelo
+      - validacao
+      - revisado

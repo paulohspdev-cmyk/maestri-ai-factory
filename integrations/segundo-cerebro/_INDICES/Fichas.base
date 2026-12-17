@@ -1,0 +1,49 @@
+filters:
+  and:
+    - file.ext == "md"
+    - tipo != "moc"
+    - tipo != "fonte"
+    - file.hasProperty("id")
+views:
+  - type: table
+    name: Todas as fichas
+    order:
+      - file.name
+      - tipo
+      - categoria
+      - fabricante
+      - modelo
+      - validacao
+      - ciclo_vida
+      - revisado
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Por categoria
+    order:
+      - file.name
+      - tipo
+      - categoria
+      - fabricante
+      - modelo
+      - validacao
+      - ciclo_vida
+      - revisado
+    sort:
+      - property: categoria
+        direction: ASC
+  - type: table
+    name: Por tipo
+    order:
+      - file.name
+      - tipo
+      - categoria
+      - fabricante
+      - modelo
+      - validacao
+      - ciclo_vida
+      - revisado
+    sort:
+      - property: tipo
+        direction: ASC

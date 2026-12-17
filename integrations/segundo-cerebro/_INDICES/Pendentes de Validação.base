@@ -1,0 +1,21 @@
+filters:
+  and:
+    - file.ext == "md"
+    - tipo != "moc"
+    - tipo != "fonte"
+    - file.hasProperty("id")
+    - validacao != "validado_campo"
+    - validacao != "documentado"
+views:
+  - type: table
+    name: Rascunho e a validar
+    order:
+      - file.name
+      - tipo
+      - categoria
+      - validacao
+      - revisor
+      - revisado
+    sort:
+      - property: revisado
+        direction: ASC

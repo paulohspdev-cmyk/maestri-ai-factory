@@ -48,7 +48,17 @@
       "mcp__windows-mcp__Screenshot",
       "mcp__windows-mcp__DisplayInventory",
       "mcp__windows-mcp__Wait",
-      "mcp__windows-mcp__WaitFor"
+      "mcp__windows-mcp__WaitFor",
+      "mcp__windows-mcp__App",
+      "mcp__windows-mcp__Click",
+      "mcp__windows-mcp__Type",
+      "mcp__windows-mcp__Shortcut",
+      "mcp__windows-mcp__Scroll",
+      "mcp__windows-mcp__Move",
+      "mcp__windows-mcp__MultiSelect",
+      "mcp__windows-mcp__MultiEdit",
+      "mcp__windows-mcp__Clipboard",
+      "mcp__windows-mcp__Notification"
     ],
     "ask": [
       "Bash(npm install*)",
@@ -64,10 +74,6 @@
       "Bash(git pull*)",
       "Bash(git merge*)",
       "Bash(git rebase*)",
-      "mcp__windows-mcp__App",
-      "mcp__windows-mcp__Click",
-      "mcp__windows-mcp__Type",
-      "mcp__windows-mcp__Shortcut",
       "mcp__windows-mcp__PowerShell",
       "mcp__windows-mcp__Registry",
       "mcp__windows-mcp__Process",
@@ -105,6 +111,19 @@
       "Read(~/.claude.json)",
       "Read(~/.codex/auth.json)",
       "Read(~/.gemini/**/oauth*)"
+    ],
+    "_nota_gui": "V11: GUI rotineira (clicar, digitar, atalhos, rolar, abrir apps, menus, area de transferencia) em allow. Registry/Process/FileSystem/PowerShell do Windows MCP permanecem em ask: use Bash (com deny de destrutivos) para shell. Controle do desktop continua cedendo ao usuario (ControlStatus).",
+    "ask_remove": [
+      "mcp__windows-mcp__App",
+      "mcp__windows-mcp__Click",
+      "mcp__windows-mcp__Type",
+      "mcp__windows-mcp__Shortcut",
+      "mcp__windows-mcp__Scroll",
+      "mcp__windows-mcp__Move",
+      "mcp__windows-mcp__MultiSelect",
+      "mcp__windows-mcp__MultiEdit",
+      "mcp__windows-mcp__Clipboard",
+      "mcp__windows-mcp__Notification"
     ]
   },
   "claudeMcpUser": {

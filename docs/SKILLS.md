@@ -40,3 +40,8 @@ As skills não instalam ferramentas, não carregam segredos, nem dão permissão
 ## V8
 - af-tooling: seleção e instalação local autorizada de ferramentas/MCP por stack, versões, rollback e smoke.
 - af-design-system: tokens, cores, fontes, layout, acessibilidade, QA visual real.
+
+## Segundo Cérebro (opcional)
+| Skill | Uso |
+|---|---|
+| `af-segundo-cerebro` | Consulta, pesquisa e proposta de notas no vault Obsidian local, com limites, fontes, estado de validação e confidencialidade. Só em projetos com a integração habilitada. |

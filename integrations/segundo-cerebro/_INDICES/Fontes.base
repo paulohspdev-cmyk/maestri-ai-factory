@@ -1,0 +1,24 @@
+filters:
+  and:
+    - file.ext == "md"
+    - tipo == "fonte"
+    - file.hasProperty("id")
+views:
+  - type: table
+    name: Fontes
+    order:
+      - file.name
+      - validacao
+      - revisado
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Pendentes de validação
+    filters:
+      and:
+        - validacao == "rascunho" || validacao == "a_validar"
+    order:
+      - file.name
+      - validacao
+      - revisado

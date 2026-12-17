@@ -1,0 +1,46 @@
+filters:
+  and:
+    - file.ext == "md"
+    - tipo != "moc"
+    - tipo != "fonte"
+    - file.hasProperty("id")
+views:
+  - type: table
+    name: Sem fontes
+    filters:
+      and:
+        - fontes.isEmpty()
+    order:
+      - file.name
+      - tipo
+      - validacao
+      - criado
+  - type: table
+    name: Sem revisor
+    filters:
+      and:
+        - revisor == ""
+    order:
+      - file.name
+      - tipo
+      - validacao
+      - criado
+  - type: table
+    name: Confidenciais e restritas
+    filters:
+      and:
+        - confidencialidade == "confidencial" || confidencialidade == "restrito"
+    order:
+      - file.name
+      - tipo
+      - confidencialidade
+  - type: table
+    name: Legado e obsoleto
+    filters:
+      and:
+        - ciclo_vida == "legado" || ciclo_vida == "obsoleto"
+    order:
+      - file.name
+      - tipo
+      - ciclo_vida
+      - validacao
