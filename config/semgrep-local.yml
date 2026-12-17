@@ -1,0 +1,38 @@
+rules:
+  - id: af-js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: "eval/new Function executa texto como codigo."
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+  - id: af-js-innerhtml
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "innerHTML com valor dinamico permite XSS; use textContent."
+    pattern: $EL.innerHTML = $X
+    pattern-not: $EL.innerHTML = "..."
+  - id: af-js-document-write
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: "document.write com dados dinamicos permite XSS."
+    pattern: document.write(...)
+  - id: af-py-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "subprocess com shell=True permite injecao de comando."
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: af-py-eval-exec
+    languages: [python]
+    severity: ERROR
+    message: "eval/exec de texto dinamico."
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+  - id: af-py-pickle-load
+    languages: [python]
+    severity: WARNING
+    message: "pickle.load em dado nao confiavel executa codigo."
+    pattern-either:
+      - pattern: pickle.load(...)
+      - pattern: pickle.loads(...)

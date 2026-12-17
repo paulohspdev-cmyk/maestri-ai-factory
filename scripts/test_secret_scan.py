@@ -10,7 +10,7 @@ class T(unittest.TestCase):
         fake = "AKIA" + "ABCDEFGHIJKLMNOP"; r = self.run_scan(f'const k = "{fake}";\n')
         self.assertEqual(r.returncode, 1); self.assertIn("aws-access-key", r.stdout); self.assertNotIn(fake, r.stdout)
     def test_detects_github_token_and_credential(self):
-        r = self.run_scan('t = "ghp_' + "a" * 36 + '"\npassword = "umasenhalonga123"\n'); self.assertEqual(r.stdout.count("SEGREDO-CANDIDATO"), 2)
+        r = self.run_scan('t = "ghp_' + "a" * 36 + '"\npassword = "umasenhalonga123"\n'); self.assertEqual(r.stdout.count("SEGREDO-CANDIDATO"), 2)  # gitleaks:allow
     def test_clean_file_passes(self):
         self.assertEqual(self.run_scan('const x = 1; // sem segredos\n').returncode, 0)
 if __name__ == "__main__": unittest.main(verbosity=2)

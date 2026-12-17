@@ -340,7 +340,7 @@
       "probe": [
         "gitleaks"
       ],
-      "installTemplate": "Binário oficial de release revisado, preferir diretório de ferramentas local, conferir integridade.",
+      "installTemplate": "winget install --id Gitleaks.Gitleaks --exact --source winget (release oficial 8.30.1+). Uso local: scripts/security_gate.py (offline, --redact).",
       "smoke": "Verificar somente repo autorizado com --redact; fixture sintética sem segredos reais.",
       "kind": "cli",
       "priority": "recommended",
@@ -358,7 +358,7 @@
       "probe": [
         "semgrep"
       ],
-      "installTemplate": "Instalar release compatível no ambiente dedicado após revisar documentação; regras locais e métricas desativadas quando suportado.",
+      "installTemplate": "venv isolado: python -m venv tools/semgrep-venv; tools/semgrep-venv/Scripts/pip install semgrep. Uso: scripts/security_gate.py com config/semgrep-local.yml, --metrics=off, sem registry.",
       "smoke": "Analisar fixture e projeto local sem enviar código.",
       "kind": "cli",
       "priority": "optional",

@@ -36,3 +36,10 @@ Os presets `AF ...` usam o modo automatico de cada CLI **sem bypass** e descobre
 - `scripts/maestri_ask_safe.py "AF-Nome" "msg"`: espera o terminal ficar pronto, confere que a mensagem apareceu e reenvia uma vez se foi perdida.
 - `scripts/secret_scan.py [pasta] [--git-staged]`: scanner local mínimo com saída mascarada. O `quality_gate` não detecta segredos; use este e, com autorização de instalação, `gitleaks`/`semgrep` do catálogo. Rode `--git-staged` antes de cada commit.
 - Conflito de caminhos: o `claim` do `factoryctl` bloqueia WPs com o mesmo arquivo ou pasta pai. É controle de reivindicação, não trava de sistema de arquivos.
+
+## V10.2 — ferramentas de segurança locais
+- **Instalado (fontes oficiais, com autorização do dono):** Gitleaks 8.30.1 via `winget install --id Gitleaks.Gitleaks --exact --source winget`; Semgrep 1.189.0 via PyPI em venv isolado `D:\maestri\tools\semgrep-venv` (não altera o Python global; a pasta `tools/` não é versionada).
+- **Uso:** `python -I scripts/security_gate.py <projeto>` roda gitleaks (`dir --redact`, offline), semgrep (somente `config/semgrep-local.yml`, `--metrics=off`, sem registry/`--config auto`) e `secret_scan.py`. Nenhum código é enviado a serviço externo. Evidência: `<projeto>/.factory/local/security-gate.json`. Códigos de saída: 0 PASS, 1 FAIL, 2 BLOCKED (ferramenta ausente: nunca vira PASS sem executar).
+- **Falsos positivos:** registre em `.gitleaksignore` do projeto (impressões digitais revisadas) ou `# gitleaks:allow` na linha. O piloto tem 4 entradas (nome da chave do localStorage, não é segredo).
+- **Limites:** as regras Semgrep locais são poucas (eval, innerHTML, document.write, shell=True, pickle); não substituem revisão humana nem os rulesets do registry (que exigiriam rede). `check_all` valida o gate com um segredo plantado (FAIL esperado) e aceita PASS/BLOCKED no caso limpo.
+- **Cotas Claude:** confirmado que `~/.claude/af-rate-limits.json` é gravado pelo statusLine (só percentuais e resets) e que `refresh_quotas.py` o consome.
