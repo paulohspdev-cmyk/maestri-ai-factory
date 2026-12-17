@@ -1,16 +1,35 @@
-# Nemotron 3 Ultra via OpenCode (somente endpoints gratuitos)
+# OpenCode com modelos gratuitos (provedor nativo) e Nemotron
 
-## Comprovado (2026-12-17)
-- **OpenCode 2.6.1** instalado de `npm install -g @opencode/cli` (pacote indicado na documentação oficial opencode.ai/docs; mantenedor e repositório `anomalyco/opencode`). O pacote antigo `opencode-ai` (1.x) não foi usado. O npm avisou que o script `postinstall` não está em `allowScripts`; o binário funcionou sem ele.
-- **Catálogos públicos (sem chave, nenhum código enviado):**
-  - NVIDIA Build `https://integrate.api.nvidia.com/v1`: modelo `nvidia/nemotron-3-ultra-550b-a55b` listado. Serviço *trial* (NVIDIA API Trial Terms), para prototipagem; limites de taxa.
-  - OpenRouter: `nvidia/nemotron-3-ultra-550b-a55b:free` (preço 0/0, contexto 1M, suporta tools). **A variante sem `:free` cobra** (US$0,30 entrada / US$1,20 saída por 1M tokens) e não está configurada.
-- `config/opencode-nemotron.jsonc` (copiado para `~/.config/opencode/opencode.jsonc`, que estava vazio): o OpenCode lista `nvidia-build/nvidia/nemotron-3-ultra-550b-a55b` e `openrouter-free/nvidia/nemotron-3-ultra-550b-a55b:free`.
-- Permissões (ordem, vale a última que casar): leitura/edição liberadas; `shell` pergunta, com allow para git somente-leitura, `ls`, `node`, `python -I`, `npm test`; **negados** `git push`, `git reset --hard`, `git clean`, `rm -rf`, `curl|sh`, leitura de `.env`/`.pem`/`.key`/`.ssh`/`.aws`, e **`webfetch`/`websearch`** (para o código não sair do projeto); `external_directory` pergunta. Não se usa `--auto`.
-- Preset Maestri `AF Nemotron` (`opencode "<pasta do projeto dinâmica>"`, não é Maestro) e role global `AF-Nemotron` (reserva de custo zero, só projetos descartáveis/públicos, não aprova o próprio trabalho, dúvidas vão ao Maestro como `DECISION_REQUEST`).
+## Instalação (comprovada)
+OpenCode 2.6.1 via `npm install -g @opencode/cli` (pacote da documentação oficial opencode.ai/docs; repositório `anomalyco/opencode`). O pacote antigo `opencode-ai` 1.x não é usado. Login nativo: `opencode auth login` (conta OpenCode). Configuração global: `config/opencode-nemotron.jsonc` → `~/.config/opencode/opencode.jsonc`.
 
-## NÃO VERIFICADO (exige conta/chave do dono)
-Chamada real ao modelo, programação, execução de comandos, edição de arquivos, revisão de código, comunicação com o Maestro e medidor de cota. Dependem de `NVIDIA_API_KEY` (build.nvidia.com) ou `OPENROUTER_API_KEY`.
+## Modelos gratuitos validados (provedor `opencode`, somente `-free`)
+Bateria em projeto descartável sintético (`criar slugify+testes`, `corrigir bug em cart.js sem tocar nos testes`, `revisar report.js`), conferida por verificador independente com casos ocultos:
 
-## Privacidade e custo
-Endpoints gratuitos/trial podem registrar prompts: **nunca** enviar código confidencial, dados pessoais ou industriais/PLC. Use só projetos descartáveis ou públicos. Chaves ficam no armazenamento do OpenCode (`opencode auth login`) ou em variável de ambiente; nunca em arquivos versionados.
+| Modelo | Testes | Bug | Review | Casos ocultos | Tempo | Privacidade (docs) |
+|---|---|---|---|---|---|---|
+| deepseek-v4.1-flash-free | 10/10 | corrigido | 3/3 | 5/5 | 23 s | retenção zero, sem treino |
+| mimo-v2.6-flash-free | 10/10 | corrigido | 3/3 | 5/5 | 94 s | feedback coletado |
+| nemotron-3.5-lightning-free | 9/9 | corrigido | 3/3 | 5/5 | 181 s | feedback coletado |
+| nemotron-3.5-super-vl-free | 9/9 | **corrigido com bug novo** (`qty \|\| 1` trata 0 como 1) | 3/3 | 5/5 | 92 s | feedback coletado |
+
+Lição: os próprios testes do modelo passaram mesmo com o bug; só a verificação independente o achou. **Todo código de modelo free exige revisão por outro agente.** São gratuitos por *tempo limitado*.
+
+## Presets e responsabilidades (Maestri)
+`AF DeepSeek Flash`, `AF MiMo Flash`, `AF Nemotron Lightning`, `AF Nemotron Super VL` (comando: `Set-Location "<projeto dinâmico>"; opencode mini --model opencode/<id>`), mais `AF Nemotron OpenRouter` (alternativa). Role global `AF-Gratuito`: só projetos descartáveis/públicos, não aprova o próprio trabalho, escala dúvidas ao Maestro (`DECISION_REQUEST`), nunca troca para modelo pago. Permissões OpenCode: ver `config/opencode-nemotron.jsonc` (inclui `maestri list/ask`; nega `git push`, `rm -rf`, `.env`/chaves, `webfetch`/`websearch`).
+
+## Comprovado no Maestri (AF-Free = AF DeepSeek Flash)
+Abriu na pasta e com o modelo corretos; Maestro→worker (`PONG-FREE`); worker→Maestro (`DECISION_REQUEST WP FREE-1`), decisão devolvida e confirmada sem arquivos criados.
+
+## Cotas e custo
+- `scripts/opencode_free.py budget <projeto>` lê `opencode stats --days 0` (chamadas ao modelo = passos; custo calculado) e grava a conta `opencode-free` no factoryctl como % de um **orçamento LOCAL** de 200 chamadas/dia (`config/opencode-free.json`). Não é medidor do provedor: os limites dos modelos free não são documentados. Medido hoje: 70 chamadas = 35%, custo calculado 0.
+- "Sem cobrança": todos os ids são `-free` e o `guard` bloqueia qualquer outro; `opencode stats` mostra custo 0. NÃO VERIFICADO: o saldo da conta no console do OpenCode.
+
+## Fallback sem modelo pago
+`scripts/opencode_free.py pick` devolve o próximo modelo gratuito validado disponível (prioridade 1→4, ignora o marcado indisponível/limitado ou fora do catálogo); se nenhum, `BLOCKED: encaminhe a outro agente`. Testado com indisponibilidade **simulada** (DeepSeek fora → MiMo; todos fora → BLOCKED). O Maestro decide e recruta com o preset indicado.
+
+## OpenRouter / NVIDIA Build (alternativas)
+Catálogos públicos confirmam `nvidia/nemotron-3-ultra-550b-a55b` (NVIDIA trial) e `...:free` no OpenRouter (a variante sem `:free` **cobra**). NÃO VERIFICADO: a chave do OpenRouter está salva, mas o pedido sai sem cabeçalho de autenticação (`Missing Authentication header`); NVIDIA retorna 401 (sem chave). Nenhuma chamada paga foi feita.
+
+## Privacidade
+Nunca enviar código confidencial, dados pessoais ou industriais/PLC. Exceto DeepSeek (retenção zero), os modelos free podem usar prompts para melhorar o modelo.

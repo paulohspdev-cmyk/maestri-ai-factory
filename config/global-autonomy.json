@@ -179,6 +179,10 @@
     "AF Antigravity": "agy --model gemini-4-carbon-medium --mode auto --add-dir \"{DIR}\"",
     "AF Codex Sol": "codex --no-daemon --model gpt-6.2-sol -c model_reasoning_effort=medium --approve-for-me --add-dir \"{DIR}\"",
     "AF Codex Terra": "codex --no-daemon --model gpt-6.1-terra -c model_reasoning_effort=low --approve-for-me --add-dir \"{DIR}\"",
-    "AF Nemotron": "opencode \"{DIR}\""
+    "AF DeepSeek Flash": "Set-Location \"{DIR}\"; opencode mini --model opencode/deepseek-v4.1-flash-free",
+    "AF MiMo Flash": "Set-Location \"{DIR}\"; opencode mini --model opencode/mimo-v2.6-flash-free",
+    "AF Nemotron Lightning": "Set-Location \"{DIR}\"; opencode mini --model opencode/nemotron-3.5-lightning-free",
+    "AF Nemotron Super VL": "Set-Location \"{DIR}\"; opencode mini --model opencode/nemotron-3.5-super-vl-free",
+    "AF Nemotron OpenRouter": "Set-Location \"{DIR}\"; opencode mini --model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
   }
 }

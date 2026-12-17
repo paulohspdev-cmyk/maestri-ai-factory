@@ -39,6 +39,8 @@
     { "action": "shell", "resource": "node *", "effect": "allow" },
     { "action": "shell", "resource": "python -I *", "effect": "allow" },
     { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    { "action": "shell", "resource": "maestri list*", "effect": "allow" },
+    { "action": "shell", "resource": "maestri ask *", "effect": "allow" },
     { "action": "shell", "resource": "git push *", "effect": "deny" },
     { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
     { "action": "shell", "resource": "git clean *", "effect": "deny" },

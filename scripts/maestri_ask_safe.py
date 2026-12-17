@@ -10,7 +10,7 @@ def run(args, t):
     except subprocess.TimeoutExpired: return ""
 def norm(s): return re.sub(r"\s+", " ", s)
 def screen(): return norm(run(["check", a.name], 30))
-def ready(s): return bool(re.search(r"for shortcuts|^\s*[>›❯]\s*$|Add a follow-up|esc to interrupt", s)) and "Trust" not in s
+def ready(s): return bool(re.search(r"for shortcuts|Build · [^|]*(?:ms|Free)|Ask anything|ctrl\+p menu|^\s*[>›❯]\s*$|Add a follow-up|esc to interrupt", s)) and "Trust" not in s
 t0 = time.time()
 while time.time() - t0 < a.ready_timeout:
     s = screen()

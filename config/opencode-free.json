@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "description": "Modelos GRATUITOS do provedor nativo OpenCode validados na Factory. So ids terminados em -free; nunca modelos pagos.",
+  "provider": "opencode",
+  "validated": [
+    {"id": "deepseek-v4.1-flash-free", "preset": "AF DeepSeek Flash", "priority": 1, "privacy": "zero-retention, sem treino (docs OpenCode)", "validation": "10/10 testes, bug corrigido, review 3/3, 5/5 casos ocultos, 23 s"},
+    {"id": "mimo-v2.6-flash-free", "preset": "AF MiMo Flash", "priority": 2, "privacy": "feedback coletado pela equipe", "validation": "10/10 testes, bug corrigido, review 3/3, 5/5 casos ocultos, 94 s"},
+    {"id": "nemotron-3.5-lightning-free", "preset": "AF Nemotron Lightning", "priority": 3, "privacy": "feedback coletado pela equipe", "validation": "9/9 testes, bug corrigido, review 3/3, 5/5 casos ocultos, 181 s"},
+    {"id": "nemotron-3.5-super-vl-free", "preset": "AF Nemotron Super VL", "priority": 4, "privacy": "feedback coletado pela equipe", "validation": "9/9 testes proprios, MAS bug sutil novo (qty||1 trata 0 como 1) detectado pela verificacao independente; exigir revisao"}
+  ],
+  "alternative": {"id": "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free", "preset": "AF Nemotron OpenRouter", "status": "NAO VERIFICADO: credencial salva nao chega ao pedido (Missing Authentication header)"},
+  "localBudget": {"account": "opencode-free", "requestsPerDay": 200, "note": "Orcamento LOCAL conservador da Factory, nao e medidor do provedor (limites dos modelos free nao sao documentados)."},
+  "rules": [
+    "Somente ids que terminam em -free e constam em validated.",
+    "Nao enviar codigo confidencial, dados pessoais ou industriais: exceto deepseek, os free podem ser usados para melhorar o modelo.",
+    "Free e por tempo limitado: se um id sumir do catalogo ou responder erro/429, o Maestro usa opencode_free.py pick e escolhe o proximo validado.",
+    "Autor e revisor devem ser agentes diferentes; modelo free nao aprova o proprio trabalho."
+  ]
+}

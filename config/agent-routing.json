@@ -81,6 +81,19 @@
       ],
       "commandReported": "agent",
       "dispatchClass": "core"
+    },
+    {
+      "alias": "opencode-free",
+      "provider": "OpenCode (modelos gratuitos nativos, so ids -free validados)",
+      "preferredRoles": [
+        "AF-TestEngineer",
+        "AF-Pesquisador"
+      ],
+      "commandReported": "opencode",
+      "dispatchClass": "reserve",
+      "enabled": true,
+      "optional": true,
+      "requiresIndependentAccount": false
     }
   ],
   "rules": [
