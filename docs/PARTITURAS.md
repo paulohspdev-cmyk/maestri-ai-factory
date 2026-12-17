@@ -28,3 +28,5 @@ Não importamos nem executamos partituras externas. Algumas incluem flags de per
 
 Estado: estrutura e geração validadas localmente; importação, campos runtime, contas e operações da GUI aguardam o app real. Reporte o erro concreto; nunca declare execução concluída sem evidência.
 A partitura 07-qualidade é um modelo de auditoria; use em ambiente de projeto autorizado, com equipe anterior pausada ou trabalho coordenado. Recrute Cursor como núcleo, não embutido automaticamente: confirme preset na documentação [CURSOR.md](CURSOR.md).
+
+V7: cada partitura contém nota COMUNICAÇÃO MÍNIMA com ligações aos terminais, e papéis incluem protocolo. Smoke: uma ordem, um ACK, um resultado curto; sem conversa lateral.

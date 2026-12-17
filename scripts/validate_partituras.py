@@ -61,8 +61,9 @@ def validate(doc):
             raise AssertionError("Tipo de nó inesperado: "+kind)
     assert not nodes.intersection(terminals)
     assert len(managers) == 1 and 1 <= len(terminals) <= 2
-    assert notes == set(p["noteTexts"]) and len(notes) == 4
+    assert notes == set(p["noteTexts"]) and len(notes) == 5
     assert all(isinstance(v,str) and v.strip() for v in p["noteTexts"].values())
+    assert any("COMUNICAÇÃO MÍNIMA" in v for v in p["noteTexts"].values())
     links = set()
     for key, a, b in (("connections","terminalIdA","terminalIdB"),("noteConnections","terminalId","noteNodeId")):
         for c in p[key]:

@@ -26,3 +26,6 @@ Maestro: avalie contexto e decida A/B dentro do contrato; registre em DECISIONS.
 
 ## Contexto econômico
 WP deve conter objetivo, escopo, arquivos, dependências, critério, teste exato, contexto essencial e limite. Reporte saída curta e caminhos de logs, não cole centenas de linhas/snapshots no chat. Use arquivo como fonte; combine consultas ao invés de polling. O Maestro recebe evidência resumida e perguntas em lote. Nenhuma repetição ilimitada: 2 tentativas sem progresso = bloqueio ou escalada fundamentada.
+
+## V7
+Siga [COMUNICACAO.md](COMUNICACAO.md). Trabalhadores não iniciam conversas entre si; somente Maestro pode autorizar handoff técnico específico. ACK único, resultados, blocos e decisões relevantes; mensagens curtas e evidências em disco. Só o Maestro consolida perguntas humanas.

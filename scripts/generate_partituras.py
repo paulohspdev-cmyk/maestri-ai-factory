@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "partituras"
-DATE = "2026-12-17T12:00:00Z"
+DATE = "2026-12-17T13:00:00Z"
 # Formato de referência estudado (não é uma exportação real desta máquina).
 APP_VERSION = "0.45.6"
 NAMESPACE = uuid.UUID("d405f512-4050-4f80-8d20-456a97000001")
@@ -141,12 +141,14 @@ def generate(slug, roles):
         note("mission", "MISSÃO", mission + (" " + OT if slug in {"05-ihm","06-plc"} else ""), 10030, 8370, "blue"),
         note("routing", "CONTAS E TIME", ROUTING, 10030, 8740, "purple"),
         note("gates", "PORTÕES DE QUALIDADE", GATES + " O disco (.factory/) é a fonte da verdade.", 10030, 9110, "green"),
+        note("comms", "COMUNICAÇÃO MÍNIMA", "Só Maestro coordena. ACK uma vez; RESULT/BLOCKED/DECISION_REQUEST curtos com caminho da evidência. Sem bate-papo lateral ou polling. Leia COMUNICACAO.md. Não omita risco crítico.", 10030, 9480, "blue"),
     ]
     for n in notes:
         link(maestro,n,"noteConnections")
     if colleague:
         link(colleague,notes[1],"noteConnections")
         link(colleague,notes[3],"noteConnections")
+        link(colleague,notes[4],"noteConnections")
     desc = mission + " Modelo v1 original: revise os comandos antes de adicionar ao canvas, confirme contas e roles."
     return {"appVersion": APP_VERSION, "color": "#7C3AED", "createdAt": DATE,
             "description": desc, "formatVersion": 1, "icon": "sparkles",

@@ -14,3 +14,6 @@ Estados: TODO, READY, RUNNING, BLOCKED, REVIEW, FAIL, DONE. DONE somente após c
 - Aceite e comandos de teste:
 - Limite de tempo/tokens, sem novas autorizações:
 - Formato de devolução:
+
+## Retorno breve
+ACK WP-ID uma vez. RESULT WP-ID | READY_FOR_REVIEW/FAIL | arquivos | teste | evidência; BLOCKED WP-ID | fato | próxima ação | evidência. Até 5 linhas normalmente; detalhes em nota/evidência. Sem diálogo lateral. DONE só após revisão independente.

@@ -54,3 +54,6 @@ Leia [BOOTSTRAP.md](BOOTSTRAP.md) e [PLANO-DE-EQUIPE.md](docs/PLANO-DE-EQUIPE.md
 
 ## 9. V6 — equipe principal
 Claude Sonnet Maestro + Sonnet builder + Haiku operador, Cursor segundo builder/QA, Antigravity design. Codex1/2 reserva justificada. Até 5 terminais ativos; configure 12 perfis, não abra todos. Leia PLANO-DE-EQUIPE.
+
+## V7 — prompt único
+Cole [PRIMEIRO-PROMPT.md](PRIMEIRO-PROMPT.md) no único Claude Sonnet em modo Maestro, em workspace autorizado. O protocolo de comunicação mínima: [COMUNICACAO.md](docs/COMUNICACAO.md).

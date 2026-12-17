@@ -58,7 +58,10 @@ Dados reais, credenciais, arquivos de clientes e projetos industriais não entra
 
 ## Estado do kit
 
-Versão 6: Claude-first, Cursor núcleo, Codex reserva, nove partituras, 19 skills, 19 papéis, catálogo e roteamento por capacidade comprovada, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
+Versão 7: Claude-first, Cursor núcleo, Codex reserva, nove partituras, 19 skills, 19 papéis, catálogo e roteamento por capacidade comprovada, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
 
 
 Validação local completa: `python scripts/check_all.py`. Para comprovar que o Maestri está orquestrando terminais reais, siga [docs/TESTE-DE-ACEITACAO.md](docs/TESTE-DE-ACEITACAO.md).
+
+## V7 — iniciar com um terminal
+Crie um Claude Sonnet em modo Maestro e cole [PRIMEIRO-PROMPT.md](PRIMEIRO-PROMPT.md). O protocolo [COMUNICACAO.md](docs/COMUNICACAO.md) está embutido nos 19 papéis e nove partituras; configuração e smoke reais são necessários, não uma promessa de instalação automática.

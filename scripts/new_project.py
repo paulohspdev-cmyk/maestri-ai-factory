@@ -17,6 +17,7 @@ def create_project(destination: Path, kind: str) -> Path:
     factory = target / ".factory"
     factory.mkdir()
     shutil.copyfile(ROOT / "BOOTSTRAP.md", factory / "BOOTSTRAP.md")
+    shutil.copyfile(ROOT / "PRIMEIRO-PROMPT.md", factory / "PRIMEIRO-PROMPT.md")
     for name in ("AGENTS.md", "CLAUDE.md", ".gitignore"):
         shutil.copyfile(ROOT / name, target / name)
     shutil.copyfile(ROOT / "MAESTRO.md", target / "FACTORY-MAESTRO.md")

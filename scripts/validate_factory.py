@@ -18,6 +18,7 @@ def main():
         assert role["name"] not in names
         assert role["name"].startswith("AF-")
         assert len(role["prompt"]) > 200
+        assert "COMUNICAÇÃO MÍNIMA" in role["prompt"]
         assert role["color"].startswith("#")
         assert role["icon"]
         ids.add(rid)
@@ -29,9 +30,9 @@ def main():
         for kind in KINDS:
             dest = create_project(Path(tmp) / kind, kind)
             for path in ("AGENTS.md", "CLAUDE.md", "FACTORY-MAESTRO.md",
-                         ".factory/BRIEFING.md", ".factory/PLAYBOOK.md",
+                         ".factory/BRIEFING.md", ".factory/PLAYBOOK.md", ".factory/PRIMEIRO-PROMPT.md",
                          ".factory/SPEC.md", ".factory/TASKS.md", ".factory/EVIDENCE.md",
-                         ".factory/DELIVERY.md", ".factory/docs/SEGURANCA-OT.md"):
+                         ".factory/DELIVERY.md", ".factory/docs/SEGURANCA-OT.md", ".factory/docs/COMUNICACAO.md"):
                 assert (dest / path).is_file(), path
             assert f"- Trilha: {kind}" in (dest / ".factory/BRIEFING.md").read_text(encoding="utf-8")
             assert len(list((dest / ".maestri/roles").glob("*/role.json"))) == len(roles)

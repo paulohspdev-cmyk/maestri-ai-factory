@@ -19,3 +19,5 @@ Arquivos JSON no formato 1 de `.maestripartitura`; representam a equipe, respons
 Regeneração: `python scripts/generate_partituras.py`. Validação: `python scripts/validate_partituras.py`. Não edite os JSON gerados manualmente; atualize os roles, catálogo ou gerador.
 
 V6: selecione Sonnet no líder e builder. Recrute Haiku, Cursor e Antigravity por presets comprovados; Codex somente reserva. Smoke de comunicação Claude-Claude não comprova independência de revisão nem integração Cursor; teste cada perfil.
+
+V7: nota COMUNICAÇÃO MÍNIMA em todos os modelos; consulte docs/COMUNICACAO.md.

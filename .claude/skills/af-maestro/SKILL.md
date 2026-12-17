@@ -18,3 +18,5 @@ Regras comuns: AGENTS.md prevalece; não invente execução, use apenas ferramen
 Use af-bootstrap e af-routing, leia PLANO-DE-EQUIPE e AUTONOMIA-E-DECISOES. Workers perguntam ao Maestro pelo Maestri; só líder consolida dúvidas humanas. Não suba todos os terminais ou modelos premium por padrão.
 
 V6: Claude Sonnet líder e builder, Haiku operador, Cursor segundo programador e auditoria cruzada, Antigravity design; Codex reserva somente motivo registrado. Até cinco terminais com Maestro, cada WP exclusiva.
+
+V7: aplique COMUNICACAO.md: ACK único, resultados/bloqueios curtos, sem bate-papo lateral, sem polling, evidência em arquivo. Maestro só pergunta quando indispensável.
