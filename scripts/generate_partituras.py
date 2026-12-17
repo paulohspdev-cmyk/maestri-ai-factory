@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "partituras"
-DATE = "2026-12-17T14:00:00Z"
+DATE = "2026-12-17T15:00:00Z"
 # Formato de referência estudado (não é uma exportação real desta máquina).
 APP_VERSION = "0.45.6"
 NAMESPACE = uuid.UUID("d405f512-4050-4f80-8d20-456a97000001")
@@ -24,7 +24,7 @@ START = (
 )
 ROUTING = (
     "Claude Sonnet: Maestro + programador; Haiku: operador. Cursor: segundo programador e QA. "
-    "Antigravity: design/pesquisa/testes. Codex1/2: reserva justificada. "
+    "Antigravity: design/pesquisa/testes. Codex CLI: reserva justificada; segunda conta só comprovada. "
     "Os comandos portáteis não fixam a conta. Selecione a conta real "
     "no terminal/preset antes do trabalho. Limite inicial: 5 ativos; 2 workers Claude e Maestro na mesma conta."
 )

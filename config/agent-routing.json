@@ -33,7 +33,7 @@
         "AF-IHM",
         "AF-Integrador"
       ],
-      "commandReported": "codex1",
+      "commandReported": "codex",
       "dispatchClass": "reserve"
     },
     {
@@ -47,8 +47,11 @@
         "AF-AuditorCodigo",
         "AF-TestEngineer"
       ],
-      "commandReported": "codex2",
-      "dispatchClass": "reserve"
+      "commandReported": "codex",
+      "dispatchClass": "reserve",
+      "enabled": false,
+      "optional": true,
+      "requiresIndependentAccount": true
     },
     {
       "alias": "antigravity",
@@ -90,6 +93,7 @@
     "Usar preset-catalog.json e route_task.py; tarefas de GUI por operador único, agente pergunta ao Maestro, só Maestro consolida perguntas humanas.",
     "Cursor é núcleo, com readiness e quota obrigatórias.",
     "Codex A/B são reservas: Maestro registra motivo antes de autorizar dispatch.",
-    "Claude Maestro + dois workers na mesma conta quando quota OK; se WARN, reduza a um worker. Até quatro workers totais."
+    "Claude Maestro + dois workers na mesma conta quando quota OK; se WARN, reduza a um worker. Até quatro workers totais.",
+    "Codex CLI nativo: codex-a padrão; codex-b desabilitado até comprovar conta separada no Maestri. Não criar wrappers nem duplicar login/cota. Use o preset Codex nativo, inclua --no-daemon quando suportado no Windows."
   ]
 }

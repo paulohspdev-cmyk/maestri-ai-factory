@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "description": "Copiar para .factory/local/readiness.json no projeto; preenchido pelo Maestro após teste real. Não inserir tokens, identidade pessoal ou credenciais.",
+  "description": "Copiar para .factory/local/readiness.json no projeto; preenchido pelo Maestro após teste real. Não inserir tokens, identidade pessoal ou credenciais. codex-b requer confirmação explícita de login/conta distinta e enabled no catálogo local, sem segredos.",
   "profiles": [
     {
       "id": "claude-maestro",
@@ -93,5 +93,6 @@
     "uia-win32": false,
     "maestri-computer": false,
     "windows-mcp": false
-  }
+  },
+  "independentCodexAccounts": false
 }

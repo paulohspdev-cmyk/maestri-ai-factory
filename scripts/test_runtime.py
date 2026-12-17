@@ -16,6 +16,11 @@ class RuntimeTests(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root=create_project(Path(self.tmp.name)/"project","site")
         self.script=self.root/".factory/scripts/factoryctl.py"
+        cfg=self.root/".factory/config/agent-routing.json"
+        routing=json.loads(cfg.read_text(encoding="utf-8"))
+        for acc in routing["accounts"]:
+            if acc["alias"]=="codex-b": acc["enabled"]=True  # fixture de duas contas verificadas
+        cfg.write_text(json.dumps(routing),encoding="utf-8")
         self.cli("init")
         for file in ("build-evidence.md","qa-evidence.md"):
             (self.root/".factory"/file).write_text("Fixture sintética de teste de controle.\n",encoding="utf-8")
@@ -54,6 +59,13 @@ class RuntimeTests(unittest.TestCase):
         self.quota()
         old=(datetime.now(timezone.utc)-timedelta(minutes=10)).isoformat()
         self.cli("quota-set","--account","codex-a","--window","session","--used","2","--observed-at",old,ok=False)
+    def test_second_codex_disabled_by_default(self):
+        cfg=self.root/".factory/config/agent-routing.json"
+        routing=json.loads(cfg.read_text(encoding="utf-8"))
+        for acc in routing["accounts"]:
+            if acc["alias"]=="codex-b": acc["enabled"]=False
+        cfg.write_text(json.dumps(routing),encoding="utf-8")
+        self.cli("quota-set","--account","codex-b","--window","session","--used","20",ok=False)
     def test_claim_overlap_and_account(self):
         self.quota(); self.quota("codex-b")
         self.add(); self.add("WP-02","SRC/feature")

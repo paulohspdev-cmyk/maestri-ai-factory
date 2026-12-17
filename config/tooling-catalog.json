@@ -517,6 +517,22 @@
       "kind": "cli",
       "priority": "optional",
       "platform": "any"
+    },
+    {
+      "id": "codex-cli",
+      "name": "Codex CLI nativo",
+      "profiles": [
+        "bootstrap"
+      ],
+      "source": "https://www.themaestri.app/pt-br/docs/terminals",
+      "probe": [
+        "codex"
+      ],
+      "installTemplate": "Reutilizar Codex CLI oficial; se faltar, confirmar instalação/autenticação autorizada. Não criar wrappers codex1/codex2.",
+      "smoke": "codex --version; codex --help; validar conta e comunicação Maestri; segunda conta só se independente.",
+      "kind": "cli",
+      "priority": "optional",
+      "platform": "any"
     }
   ]
 }

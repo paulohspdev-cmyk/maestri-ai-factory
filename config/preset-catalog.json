@@ -1,12 +1,11 @@
 {
   "schemaVersion": 1,
-  "generatedFor": "Comandos informados pelo proprietário em 17/12/2026. Não são presets nativos nem prova de login.",
+  "generatedFor": "Comandos pretendidos com Codex CLI nativo; confirmar autenticação e versão local. Não são presets nativos.",
   "userReportedCommands": [
     "claude",
     "agy",
     "agent",
-    "codex1",
-    "codex2"
+    "codex"
   ],
   "maxActiveTerminals": 5,
   "reservedMaestroSlots": 1,
@@ -99,7 +98,7 @@
       "id": "codex1-terra",
       "account": "codex-a",
       "command": [
-        "codex1",
+        "codex",
         "--model",
         "gpt-6.1-terra",
         "-c",
@@ -117,13 +116,13 @@
         "test",
         "gui-script"
       ],
-      "confirm": "Wrapper deve repassar flags, confirmar conta e modelo em /model; senão configure pelo preset/TUI."
+      "confirm": "Confirme conta real e modelos em preset nativo Maestri, codex --help e /model. Windows: preserve --no-daemon do preset nativo quando suportado; não invente flags. Conta padrão inicialmente."
     },
     {
       "id": "codex1-sol",
       "account": "codex-a",
       "command": [
-        "codex1",
+        "codex",
         "--model",
         "gpt-6.2-sol",
         "-c",
@@ -134,22 +133,24 @@
         "on-request"
       ],
       "tier": "standard",
-      "purpose": "Especialista de reserva, problemas difíceis e integração",
+      "purpose": "Especialista/revisor de reserva da conta padrão; revisão só de autor de outra conta",
       "capabilities": [
         "implementation",
         "architecture",
         "domain-ot",
         "test",
         "setup",
-        "specialist"
+        "specialist",
+        "review",
+        "critical-review"
       ],
-      "confirm": "Modelo e esforço devem aparecer na conta 1; confirmar wrapper."
+      "confirm": "Confirme conta real e modelos em preset nativo Maestri, codex --help e /model. Windows: preserve --no-daemon do preset nativo quando suportado; não invente flags. Conta padrão inicialmente."
     },
     {
       "id": "codex2-terra",
       "account": "codex-b",
       "command": [
-        "codex2",
+        "codex",
         "--model",
         "gpt-6.1-terra",
         "-c",
@@ -166,13 +167,13 @@
         "test",
         "gui-script"
       ],
-      "confirm": "Confirmar assinatura 2 independente; modelo e esforço disponíveis."
+      "confirm": "Confirme conta real e modelos em preset nativo Maestri, codex --help e /model. Windows: preserve --no-daemon do preset nativo quando suportado; não invente flags. Só habilitar após autenticação e smoke de conta independente de codex-a; caso contrário deixar bloqueado."
     },
     {
       "id": "codex2-sol",
       "account": "codex-b",
       "command": [
-        "codex2",
+        "codex",
         "--model",
         "gpt-6.2-sol",
         "-c",
@@ -194,7 +195,7 @@
         "specialist",
         "critical-review"
       ],
-      "confirm": "Confirmar assinatura 2 e prioridade de revisão independente."
+      "confirm": "Confirme conta real e modelos em preset nativo Maestri, codex --help e /model. Windows: preserve --no-daemon do preset nativo quando suportado; não invente flags. Só habilitar após autenticação e smoke de conta independente de codex-a; caso contrário deixar bloqueado."
     },
     {
       "id": "agy-economy",
@@ -316,6 +317,7 @@
       "cursor-standard",
       "agy-standard",
       "codex2-sol",
+      "codex1-sol",
       "claude-opus"
     ],
     "test": [
@@ -349,6 +351,7 @@
       "codex2-sol"
     ],
     "critical-review": [
+      "codex1-sol",
       "codex2-sol"
     ]
   },
@@ -363,10 +366,10 @@
   "notes": [
     "Escolha candidato somente quando preset, conta, modelo e capacidade tiverem smoke confirmado.",
     "Haiku no mesmo Claude Max compartilha cota com Sonnet/Opus; não crie outra conta lógica.",
-    "Codex1 e codex2 são wrappers fornecidos pelo usuário; confirmar que não perdem argumentos, role, integração e contas.",
     "Preferir método determinístico a screenshots; não executar GUI em produção ou rede industrial.",
     "Maestro e quatro workers no máximo, dois workers Claude na mesma conta quando OK; em WARN só um novo/ativo. Codex reserva explícita; nunca em rotina por padrão. GUI exclusiva.",
-    "Preferência baseada no relato de Paulo: Claude Max tem mais autonomia prática que Codex. Não é medida universal. Cursor integra núcleo após smoke, sem assumir conta ou modelo disponível."
+    "Preferência baseada no relato de Paulo: Claude Max tem mais autonomia prática que Codex. Não é medida universal. Cursor integra núcleo após smoke, sem assumir conta ou modelo disponível.",
+    "Codex1/Codex2 em IDs são nomes de perfil históricos, não comandos. Use somente codex. Conta codex-b é condicional, nunca duplique cota/conta; Maestri Contas e --account quando suportado. Se só uma conta confirmada, use codex-a para especialidade ou revisão independente de Claude/Cursor/Antigravity."
   ],
   "accountWorkerLimits": {
     "claude-principal": 2,
@@ -396,5 +399,8 @@
     "codex1-sol",
     "codex2-sol",
     "claude-opus"
-  ]
+  ],
+  "conditionalAccounts": {
+    "codex-b": "independentCodexAccounts"
+  }
 }

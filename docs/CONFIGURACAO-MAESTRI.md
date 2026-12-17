@@ -39,3 +39,5 @@ Selecione os terminais, notas e conexões; botão direito → Partituras → Cri
 
 ## V5
 Use BOOTSTRAP.md para configuração assistida, config/preset-catalog.json para presets e [PLANO-DE-EQUIPE.md](PLANO-DE-EQUIPE.md). Crie/reutilize presets validados sem sobrescrever, e mantenha aprovações granulares. Único Maestro consolida decisões humanas; workers enviam ao Maestro. Certas CLIs/sistema ainda exibem prompts de permissão obrigatórios.
+
+V9: use somente codex nativo, selecione conta pelo menu Conta do terminal ou preset. Caso disponível, Configurações → Agentes → Contas permite autenticar uma segunda conta, cujo login o dono confirma. Ver [Terminais](https://www.themaestri.app/pt-br/docs/terminals). Sem segunda conta verificada, mantenha codex-b desabilitada; não criar aliases executáveis.

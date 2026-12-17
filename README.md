@@ -4,7 +4,7 @@ Fábrica de projetos originais orquestrada no Maestri: SaaS, aplicações Androi
 
 ## Começar no Windows — V5
 
-**[BOOTSTRAP.md](BOOTSTRAP.md)**: cole um único prompt no terminal Claude em Modo Maestro. [Plano de equipe/modelos](docs/PLANO-DE-EQUIPE.md), [autonomia e decisões](docs/AUTONOMIA-E-DECISOES.md), [automação Windows rápida](docs/AUTOMACAO-WINDOWS.md). Comandos informados: `claude`, `agy`, `agent`, `codex1`, `codex2`. Presets e integração precisam de smoke local.
+**[BOOTSTRAP.md](BOOTSTRAP.md)**: cole um único prompt no terminal Claude em Modo Maestro. [Plano de equipe/modelos](docs/PLANO-DE-EQUIPE.md), [autonomia e decisões](docs/AUTONOMIA-E-DECISOES.md), [automação Windows rápida](docs/AUTOMACAO-WINDOWS.md). Comandos informados: `claude`, `agy`, `agent`, `codex`. Presets e integração precisam de smoke local.
 
 
 1. Faça login nas CLIs que você já utiliza e confirme os presets no Maestri (Claude Code, Cursor, Antigravity e Codex de reserva, quando instalados e disponíveis).
@@ -58,7 +58,7 @@ Dados reais, credenciais, arquivos de clientes e projetos industriais não entra
 
 ## Estado do kit
 
-Versão 8: Claude-first, Cursor núcleo, Codex reserva, nove partituras, 21 skills, 19 papéis, catálogo e roteamento por capacidade comprovada, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
+Versão 9: Claude-first, Cursor núcleo, Codex reserva, nove partituras, 21 skills, 19 papéis, catálogo e roteamento por capacidade comprovada, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
 
 
 Validação local completa: `python scripts/check_all.py`. Para comprovar que o Maestri está orquestrando terminais reais, siga [docs/TESTE-DE-ACEITACAO.md](docs/TESTE-DE-ACEITACAO.md).
@@ -67,4 +67,6 @@ Validação local completa: `python scripts/check_all.py`. Para comprovar que o 
 Crie um Claude Sonnet em modo Maestro e cole [PRIMEIRO-PROMPT.md](PRIMEIRO-PROMPT.md). O protocolo [COMUNICACAO.md](docs/COMUNICACAO.md) está embutido nos 19 papéis e nove partituras; configuração e smoke reais são necessários, não uma promessa de instalação automática.
 
 ## V8 — ferramentas e design
-[Catálogo/instalação](docs/FERRAMENTAS-E-INSTALACAO.md) com 29 opções, inventário tooling_plan.py, execução pelo instalador autorizado e smoke de MCP. [Design e UX](docs/DESIGN-E-UX.md) com auditor de contraste, fontes/licenças, screenshots, acessibilidade e qualidade visual. 21 skills.
+[Catálogo/instalação](docs/FERRAMENTAS-E-INSTALACAO.md) com 30 opções, inventário tooling_plan.py, execução pelo instalador autorizado e smoke de MCP. [Design e UX](docs/DESIGN-E-UX.md) com auditor de contraste, fontes/licenças, screenshots, acessibilidade e qualidade visual. 21 skills.
+
+V9: Codex nativo sem wrappers; segunda conta opcional, comprovada pelo Maestri. Preserve instalação/relatório/readiness local e retome pendências; não reconfigure tudo.

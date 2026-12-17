@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 class RoutingTests(unittest.TestCase):
     def setUp(self):
         self.catalog=json.loads((ROOT/"config/preset-catalog.json").read_text(encoding="utf-8"))
-        self.ready={"profiles":[{"id":p["id"],"verified":True,"presetName":"test-"+p["id"],"capabilities":p["capabilities"]} for p in self.catalog["profiles"]],
+        self.ready={"independentCodexAccounts":False,"profiles":[{"id":p["id"],"verified":True,"presetName":"test-"+p["id"],"capabilities":p["capabilities"]} for p in self.catalog["profiles"]],
                     "windowsMethods":{"native-cli-api":True,"windows-mcp":True}}
         self.status={"quota":[{"account":a,"state":"OK"} for a in sorted({p["account"] for p in self.catalog["profiles"]})],"tasks":[]}
     def route(self,task,**kw):
@@ -74,12 +74,16 @@ class RoutingTests(unittest.TestCase):
     def test_reserve_explicit(self):
         self.assertEqual(self.route("specialist")["state"],"BLOCKED")
         self.assertEqual(self.route("specialist",allow_reserve=True)["profile"],"codex1-sol")
-        self.assertEqual(self.route("critical-review",author="claude-principal",allow_reserve=True)["profile"],"codex2-sol")
-        self.assertEqual(self.route("critical-review",author="codex-b",allow_reserve=True)["state"],"BLOCKED")
+        self.assertEqual(self.route("critical-review",author="claude-principal",allow_reserve=True)["profile"],"codex1-sol")
+        self.assertEqual(self.route("critical-review",author="codex-a",allow_reserve=True)["state"],"BLOCKED")
         for p in self.ready["profiles"]:
             p["verified"]=p["id"].startswith("codex")
         self.assertEqual(self.route("implementation")["state"],"BLOCKED")
         self.assertEqual(self.route("implementation",allow_reserve=True)["profile"],"codex1-sol")
+    def test_codex_secondary_requires_independent_account(self):
+        self.assertEqual(self.route("critical-review",author="codex-a",allow_reserve=True)["state"],"BLOCKED")
+        self.ready["independentCodexAccounts"]=True
+        self.assertEqual(self.route("critical-review",author="codex-a",allow_reserve=True)["profile"],"codex2-sol")
     def test_catalog_integrity(self):
         profiles={p["id"]:p for p in self.catalog["profiles"]}
         for task,order in self.catalog["routeOrder"].items():
@@ -88,6 +92,7 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(profiles["claude-haiku"]["account"],profiles["claude-sonnet"]["account"])
         self.assertNotEqual(profiles["codex1-sol"]["account"],profiles["codex2-sol"]["account"])
         for p in profiles.values():
+            if p["account"].startswith("codex-"): self.assertEqual(p["command"][0],"codex")
             self.assertNotIn("--dangerously-skip-permissions",p["command"])
             self.assertNotIn("danger-full-access",p["command"])
 if __name__=="__main__": unittest.main(verbosity=2)

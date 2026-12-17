@@ -13,4 +13,6 @@ description: Administra cotas das contas Claude, Cursor, Antigravity e Codex com
 Regras comuns: AGENTS.md prevalece; não invente execução, use apenas ferramentas e ambientes autorizados. Em projetos industriais, política offline estrita.
 
 ## V5
-Haiku/Sonnet/Opus compartilham cota Claude Max; use presets, não novas contas. Cursor agent, codex1/codex2 são comandos informados; verifique wrappers e disponibilidade. Use route_task.py.
+Haiku/Sonnet/Opus compartilham cota Claude Max; use presets, não novas contas. Cursor agent e Codex codex nativo; confirme CLI, conta e disponibilidade. Use route_task.py.
+
+V9: use codex nativo, sem wrappers. codex-a padrão; codex-b desabilitado até confirmação de conta independente e readiness explícito. Nunca conte aliases como duas cotas.

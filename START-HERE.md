@@ -50,10 +50,10 @@ Na raiz de projeto gerado, rode `python .factory/scripts/factoryctl.py init`. Le
 Leia `.factory/docs/QUALIDADE-DE-CODIGO.md`: selecione perfis de stack e inicie o quality gate. Para auditoria de projeto existente, use partitura `07-qualidade.maestripartitura`. Consulte `.factory/docs/CURSOR.md` para teste de shell e preset do segundo programador/QA, obrigatório no smoke do núcleo.
 
 ## 8. V5 — configuração a partir de um terminal
-Leia [BOOTSTRAP.md](BOOTSTRAP.md) e [PLANO-DE-EQUIPE.md](docs/PLANO-DE-EQUIPE.md). O proprietário confirmou `claude`, `agy`, `agent`, `codex1`, `codex2`. Abra Claude em modo Maestro, cole o prompt de bootstrap. Teste presets e contas reais, preencha readiness local, siga política de decisão única e método Windows mais eficiente. O kit não concede acesso geral nem instala automaticamente sem aprovação.
+Leia [BOOTSTRAP.md](BOOTSTRAP.md) e [PLANO-DE-EQUIPE.md](docs/PLANO-DE-EQUIPE.md). O proprietário confirmou `claude`, `agy`, `agent`, `codex`. Abra Claude em modo Maestro, cole o prompt de bootstrap. Teste presets e contas reais, preencha readiness local, siga política de decisão única e método Windows mais eficiente. O kit não concede acesso geral nem instala automaticamente sem aprovação.
 
 ## 9. V6 — equipe principal
-Claude Sonnet Maestro + Sonnet builder + Haiku operador, Cursor segundo builder/QA, Antigravity design. Codex1/2 reserva justificada. Até 5 terminais ativos; configure 12 perfis, não abra todos. Leia PLANO-DE-EQUIPE.
+Claude Sonnet Maestro + Sonnet builder + Haiku operador, Cursor segundo builder/QA, Antigravity design. Codex A/B (B condicional) reserva justificada. Até 5 terminais ativos; configure 12 perfis, não abra todos. Leia PLANO-DE-EQUIPE.
 
 ## V7 — prompt único
 Cole [PRIMEIRO-PROMPT.md](PRIMEIRO-PROMPT.md) no único Claude Sonnet em modo Maestro, em workspace autorizado. O protocolo de comunicação mínima: [COMUNICACAO.md](docs/COMUNICACAO.md).

@@ -34,6 +34,9 @@ def decide(catalog,readiness,status,task,difficulty="normal",attempt=0,author=No
         p=entries[pid]; r=actual.get(pid,{})
         if not r.get("verified") or not r.get("presetName") or task not in r.get("capabilities",[]):
             skipped.append((pid,"preset/capacidade não verificados"));continue
+        condition=catalog.get("conditionalAccounts",{}).get(p["account"])
+        if condition and readiness.get(condition) is not True:
+            skipped.append((pid,"conta adicional não comprovada como independente"));continue
         if p["account"]==author:
             skipped.append((pid,"conta do autor"));continue
         if p["account"] in catalog.get("reserveAccounts",[]) and not allow_reserve:

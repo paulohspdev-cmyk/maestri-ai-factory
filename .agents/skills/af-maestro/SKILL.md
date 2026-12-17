@@ -22,3 +22,5 @@ V6: Claude Sonnet líder e builder, Haiku operador, Cursor segundo programador e
 V7: aplique COMUNICACAO.md: ACK único, resultados/bloqueios curtos, sem bate-papo lateral, sem polling, evidência em arquivo. Maestro só pergunta quando indispensável.
 
 V8: delegue AF-Instalador com af-tooling, AF-Designer com af-design-system. Use tooling_plan por stack, versão e necessidade; plano agrupado e execução autorizada.
+
+V9: use codex nativo, sem wrappers. codex-a padrão; codex-b desabilitado até confirmação de conta independente e readiness explícito. Nunca conte aliases como duas cotas.

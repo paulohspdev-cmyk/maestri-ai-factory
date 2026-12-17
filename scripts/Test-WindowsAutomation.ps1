@@ -1,6 +1,6 @@
 # Inventário local: não abre aplicativos, não instala, não controla GUI.
 $ErrorActionPreference = 'Stop'
-$commands = @('powershell','pwsh','python','py','uvx','claude','codex1','codex2','agy','agent','maestri','node','adb','gradle')
+$commands = @('powershell','pwsh','python','py','uvx','claude','codex','agy','agent','maestri','node','adb','gradle')
 foreach ($name in $commands) {
     $available = $null -ne (Get-Command $name -ErrorAction SilentlyContinue | Select-Object -First 1)
     Write-Output ("{0}: {1}" -f $name, $(if ($available) { 'DETECTADO' } else { 'NAO DETECTADO' }))
