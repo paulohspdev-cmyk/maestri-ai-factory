@@ -49,9 +49,10 @@
       ],
       "commandReported": "codex",
       "dispatchClass": "reserve",
-      "enabled": false,
+      "enabled": true,
       "optional": true,
-      "requiresIndependentAccount": true
+      "requiresIndependentAccount": true,
+      "note": "Segunda conta Codex (CODEX_HOME=~/.codex2, plano free, janela mensal). Reserva; nunca duplique a conta codex-a."
     },
     {
       "alias": "antigravity",

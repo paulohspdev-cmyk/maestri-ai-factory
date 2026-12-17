@@ -183,6 +183,7 @@
     "AF MiMo Flash": "Set-Location \"{DIR}\"; opencode mini --model opencode/mimo-v2.6-flash-free",
     "AF Nemotron Lightning": "Set-Location \"{DIR}\"; opencode mini --model opencode/nemotron-3.5-lightning-free",
     "AF Nemotron Super VL": "Set-Location \"{DIR}\"; opencode mini --model opencode/nemotron-3.5-super-vl-free",
-    "AF Nemotron OpenRouter": "Set-Location \"{DIR}\"; opencode mini --model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free"
+    "AF Nemotron OpenRouter": "Set-Location \"{DIR}\"; opencode mini --model openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+    "AF Codex Conta 2": "$env:CODEX_HOME = \"$HOME\\.codex2\"; Set-Location \"{DIR}\"; codex --no-daemon -c model_reasoning_effort=low --approve-for-me"
   }
 }

@@ -7,7 +7,7 @@ Uso: python -I scripts/refresh_quotas.py <raiz do projeto com .factory> [--codex
 import argparse, datetime, json, os, re, subprocess, sys
 from pathlib import Path
 ap = argparse.ArgumentParser(); ap.add_argument("project")
-ap.add_argument("--codex-account", default="codex-a"); ap.add_argument("--claude-account", default="claude-principal")
+ap.add_argument("--codex-account", default="codex-a"); ap.add_argument("--claude-account", default="claude-principal"); ap.add_argument("--codex2-account", default="codex-b")
 a = ap.parse_args(); HOME = Path(os.environ.get("USERPROFILE") or Path.home())
 CTL = Path(__file__).resolve().parent / "factoryctl.py"
 def iso(e): return datetime.datetime.fromtimestamp(e, datetime.timezone.utc).isoformat(timespec="seconds")
@@ -26,21 +26,25 @@ def antigravity():
         if m and m.group(1).startswith("Gemini"): seen["week" if m.group(2) == "Weekly" else "5h"] = (100 - int(m.group(3)), m.group(4))
     for w, (u, r) in seen.items(): setq("antigravity", w, u, now, r or None)
     if not seen: print("antigravity: sem leitura")
-def codex():
-    files = sorted((HOME / ".codex" / "sessions").glob("*/*/*/rollout-*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)[:5]
+WIN = {300: "5h", 10080: "week", 43200: "month"}
+def codex(home=".codex", account=None):
+    account = account or a.codex_account
+    files = sorted((HOME / home / "sessions").glob("*/*/*/rollout-*.jsonl"), key=lambda p: p.stat().st_mtime, reverse=True)[:5]
     for f in files:
         last = None
         for line in f.read_text(encoding="utf-8", errors="ignore").splitlines():
             if '"rate_limits"' in line and '"primary"' in line:
-                try: last = json.loads(line)
+                try:
+                    d = json.loads(line)
+                    if d["payload"].get("rate_limits"): last = d
                 except Exception: pass
         if last:
             rl = last["payload"]["rate_limits"]; ts = datetime.datetime.fromisoformat(last["timestamp"].replace("Z", "+00:00")).isoformat(timespec="seconds")
-            for key, win in (("primary", "5h"), ("secondary", "week")):
+            for key in ("primary", "secondary"):
                 w = rl.get(key)
-                if w: setq(a.codex_account, win, w["used_percent"], ts, iso(w["resets_at"]) if w.get("resets_at") else None)
+                if w: setq(account, WIN.get(w.get("window_minutes"), "5h" if key == "primary" else "week"), w["used_percent"], ts, iso(w["resets_at"]) if w.get("resets_at") else None)
             return
-    print("codex: sem rate_limits nos logs de sessao")
+    print(f"{account}: sem rate_limits nos logs de sessao de {home}")
 def claude():
     p = HOME / ".claude" / "af-rate-limits.json"
     if not p.exists(): return print("claude: sem cache (statusLine ainda nao rodou numa sessao com assinatura)")
@@ -48,3 +52,4 @@ def claude():
     for key, win in (("five_hour", "5h"), ("seven_day", "week")):
         if key in d: setq(a.claude_account, win, d[key]["used"], obs, iso(d[key]["resets_at"]) if d[key].get("resets_at") else None)
 antigravity(); codex(); claude()
+if (HOME / '.codex2' / 'sessions').exists(): codex('.codex2', a.codex2_account)

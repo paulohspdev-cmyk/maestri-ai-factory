@@ -72,3 +72,6 @@ Crie um Claude Sonnet em modo Maestro e cole [PRIMEIRO-PROMPT.md](PRIMEIRO-PROMP
 V9: Codex nativo sem wrappers; segunda conta opcional, comprovada pelo Maestri. Preserve instalação/relatório/readiness local e retome pendências; não reconfigure tudo.
 
 **V10:** autonomia global segura dos 4 agentes e presets dinamicos: [docs/AUTONOMIA-GLOBAL.md](docs/AUTONOMIA-GLOBAL.md).
+
+
+V10.5: estado final, conta 2 do Codex e guia de inicio em `docs/ESTADO-FINAL.md`.

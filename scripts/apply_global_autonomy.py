@@ -13,7 +13,7 @@ HOME = Path(os.environ.get("USERPROFILE") or Path.home())
 CFG = json.load(open(Path(__file__).resolve().parent.parent / "config" / "global-autonomy.json", encoding="utf-8"))
 FILES = {
     "claude": HOME / ".claude" / "settings.json",
-    "codex": HOME / ".codex" / "config.toml",
+    "codex": Path(os.environ.get("CODEX_HOME") or (HOME / ".codex")) / "config.toml",
     "cursor": HOME / ".cursor" / "cli-config.json",
     "antigravity": HOME / ".gemini" / "antigravity-cli" / "settings.json",
 }
