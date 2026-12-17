@@ -38,4 +38,18 @@ class GlobalAutonomyTests(unittest.TestCase):
         for k, v in CFG["presets"].items():
             if "--approve-for-me" in v: self.assertNotIn("--sandbox", v, k)
 
+    def test_statusline_added_but_never_overwritten(self):
+        self.run_script("--apply")
+        self.assertIn("claude_statusline_cache.py", json.loads((self.home / ".claude/settings.json").read_text())["statusLine"]["command"])
+        (self.home / ".claude/settings.json").write_text(json.dumps({"statusLine": {"type": "command", "command": "meu"}}))
+        self.run_script("--apply")
+        self.assertEqual(json.loads((self.home / ".claude/settings.json").read_text())["statusLine"]["command"], "meu")
+    def test_statusline_cache_keeps_only_percentages(self):
+        env = dict(os.environ, USERPROFILE=str(self.home))
+        payload = json.dumps({"model": {"display_name": "S"}, "session_id": "SEGREDO", "rate_limits": {"five_hour": {"used_percentage": 7, "resets_at": 1}, "seven_day": {"used_percentage": 9, "resets_at": 2}}})
+        r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts/claude_statusline_cache.py")], input=payload, capture_output=True, text=True, env=env)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        raw = (self.home / ".claude/af-rate-limits.json").read_text(); d = json.loads(raw)
+        self.assertEqual((d["five_hour"]["used"], d["seven_day"]["used"]), (7, 9)); self.assertNotIn("SEGREDO", raw)
+
 if __name__ == "__main__": unittest.main(verbosity=2)

@@ -30,3 +30,9 @@ Os presets `AF ...` usam o modo automatico de cada CLI **sem bypass** e descobre
 4. **Antigravity:** nao ha formato de allow-list de comandos conhecido; o modo `auto` aprova edicoes e comandos seguros. Confirme que `trustedWorkspaces` de raiz cobre subpastas no seu ambiente (testado: sim para `C:\` e `D:\`).
 5. **Windows MCP** so atua com o desktop livre por 10 s; GUI mutavel nao e liberada globalmente (prompt injection).
 6. Cotas e logins nao sao alterados; o kit nunca guarda credenciais.
+
+## V10.1 — cotas automáticas, envio seguro, segredos
+- `scripts/refresh_quotas.py <projeto>` lê só medidores reais: Antigravity (`agy usage`), Codex (último `rate_limits` nos logs de `~/.codex/sessions`, com a hora do evento) e Claude (`~/.claude/af-rate-limits.json`, gravado pelo `statusLine` `claude_statusline_cache.py`, que guarda só percentuais). Cursor segue por leitura do rodapé. Sem leitura nova a cota fica STALE e o claim é bloqueado. O `statusLine` só é instalado se o usuário não tiver um.
+- `scripts/maestri_ask_safe.py "AF-Nome" "msg"`: espera o terminal ficar pronto, confere que a mensagem apareceu e reenvia uma vez se foi perdida.
+- `scripts/secret_scan.py [pasta] [--git-staged]`: scanner local mínimo com saída mascarada. O `quality_gate` não detecta segredos; use este e, com autorização de instalação, `gitleaks`/`semgrep` do catálogo. Rode `--git-staged` antes de cada commit.
+- Conflito de caminhos: o `claim` do `factoryctl` bloqueia WPs com o mesmo arquivo ou pasta pai. É controle de reivindicação, não trava de sistema de arquivos.

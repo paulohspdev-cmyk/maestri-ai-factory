@@ -33,6 +33,10 @@ def plan_claude():
     for k in ("allow", "ask", "deny"):
         perm[k] = union(perm.get(k), c[k])
     perm.setdefault("defaultMode", c["defaultMode"])
+    # statusLine que grava rate_limits (cotas Claude); nunca sobrescreve um statusLine existente do usuario
+    if "statusLine" not in d:
+        script = (Path(__file__).resolve().parent / "claude_statusline_cache.py").as_posix()
+        d["statusLine"] = {"type": "command", "command": f'python "{script}"'}
     return json.dumps(d, indent=2, ensure_ascii=False)
 
 def plan_cursor():
