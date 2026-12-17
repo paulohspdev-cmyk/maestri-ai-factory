@@ -86,11 +86,23 @@ class RuntimeTests(unittest.TestCase):
         self.assertIn("reavaliação",self.claim(ok=False))
         self.assertEqual(self.cli("claim","WP-01","--agent","Builder","--account","codex-a","--resume-approved")["state"],"RUNNING")
     def test_cap_and_read_only(self):
-        for ix,acct in enumerate(("codex-a","codex-b","antigravity","claude-principal")):
+        for ix,acct in enumerate(("claude-principal","claude-principal","cursor","antigravity","codex-a")):
             self.quota(acct)
             self.cli("task-add",f"WP-{ix}","--objective","Fixture","--read-only")
-            r=self.claim(f"WP-{ix}",f"Agent{ix}",acct,ok=ix<3)
-            if ix==3:self.assertIn("Limite de WPs",r)
+            r=self.claim(f"WP-{ix}",f"Agent{ix}",acct,ok=ix<4)
+            if ix==4:self.assertIn("Limite de WPs",r)
+    def test_claude_two_workers_shared_quota(self):
+        self.quota("claude-principal")
+        for ix in range(3): self.add(f"WP-{ix}",f"part{ix}")
+        self.claim("WP-0","Haiku","claude-principal")
+        self.claim("WP-1","Sonnet","claude-principal")
+        self.assertIn("Conta",self.claim("WP-2","Other","claude-principal",ok=False))
+        self.assertEqual(self.cli("status")["running"],2)
+    def test_claude_warn_protect_maestro(self):
+        self.quota("claude-principal","75")
+        self.add("WP-0","a");self.add("WP-1","b")
+        self.claim("WP-0","Haiku","claude-principal")
+        self.assertIn("Conta",self.claim("WP-1","Sonnet","claude-principal",ok=False))
     def test_concurrent_claim_atomic(self):
         self.quota(); self.quota("codex-b")
         self.add("WP-01","src")

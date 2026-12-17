@@ -1,4 +1,4 @@
-"""Fixtures sintéticas: erros conhecidos, clones, stale gate e Cursor opcional."""
+"""Fixtures sintéticas: erros conhecidos, clones, stale gate e Cursor ativo com quota."""
 import json
 import os
 import subprocess
@@ -100,17 +100,17 @@ class GateTests(unittest.TestCase):
         r=self.call("plan","--profile","web-js","--profile","typescript","--profile","python")
         checks={c["id"] for c in r["checks"]}
         self.assertTrue({"types-ts","lint-py","dead-js","dead-py","local-audit"}<=checks)
-    def test_cursor_disabled(self):
+    def test_cursor_enabled_with_explicit_disable(self):
         runtime=self.root/".factory/scripts/factoryctl.py"
         def call(*a):
             return subprocess.run([sys.executable,str(runtime),*a],cwd=self.root,capture_output=True,text=True,encoding="utf-8",env={**os.environ,"PYTHONUTF8":"1"})
         self.assertEqual(call("init").returncode,0)
-        self.assertNotEqual(call("quota-set","--account","cursor","--window","session","--used","10").returncode,0)
+        self.assertEqual(call("quota-set","--account","cursor","--window","session","--used","10").returncode,0)
         path=self.root/".factory/config/agent-routing.json"
         d=json.loads(path.read_text(encoding="utf-8"))
         for account in d["accounts"]:
-            if account["alias"]=="cursor": account["enabled"]=True
+            if account["alias"]=="cursor": account["enabled"]=False
         path.write_text(json.dumps(d),encoding="utf-8")
-        self.assertEqual(call("quota-set","--account","cursor","--window","session","--used","10").returncode,0)
+        self.assertNotEqual(call("quota-set","--account","cursor","--window","session","--used","10").returncode,0)
 
 if __name__=="__main__":unittest.main(verbosity=2)

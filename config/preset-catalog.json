@@ -8,11 +8,28 @@
     "codex1",
     "codex2"
   ],
-  "maxActiveTerminals": 4,
+  "maxActiveTerminals": 5,
   "reservedMaestroSlots": 1,
   "maxWorkerPerAccount": 1,
   "premiumRequiresApproval": true,
   "profiles": [
+    {
+      "id": "claude-maestro",
+      "account": "claude-principal",
+      "command": [
+        "claude",
+        "--model",
+        "sonnet",
+        "--permission-mode",
+        "acceptEdits"
+      ],
+      "tier": "standard",
+      "purpose": "Maestro exclusivo, decisões e planejamento",
+      "capabilities": [
+        "maestro"
+      ],
+      "confirm": "Verifique /model e /effort; use medium se disponível; auto mode somente se a versão/modelo suportar."
+    },
     {
       "id": "claude-haiku",
       "account": "claude-principal",
@@ -24,11 +41,12 @@
         "acceptEdits"
       ],
       "tier": "economy",
-      "purpose": "triagem, tarefas pequenas, executar roteiro GUI comprovado",
+      "purpose": "Operador Windows, scripts pequenos e triagem",
       "capabilities": [
         "routine",
         "gui-script",
-        "setup"
+        "setup",
+        "implementation"
       ],
       "confirm": "Alias e modo na versão local; Haiku só usa GUI após benchmark."
     },
@@ -43,9 +61,8 @@
         "acceptEdits"
       ],
       "tier": "standard",
-      "purpose": "Maestro padrão, implementação, diagnóstico, GUI ambígua",
+      "purpose": "Programador principal, engenharia offline e diagnóstico",
       "capabilities": [
-        "maestro",
         "implementation",
         "architecture",
         "gui-unfamiliar",
@@ -66,7 +83,7 @@
         "acceptEdits"
       ],
       "tier": "premium",
-      "purpose": "decisão arquitetural difícil, falha de investigação, revisão crítica",
+      "purpose": "Escalada Claude sob demanda, inclusive Maestro temporário",
       "capabilities": [
         "architecture",
         "implementation",
@@ -93,7 +110,7 @@
         "on-request"
       ],
       "tier": "economy",
-      "purpose": "tarefas pequenas, scripts, testes repetitivos",
+      "purpose": "Reserva para tarefas específicas limitadas e scripts",
       "capabilities": [
         "routine",
         "implementation",
@@ -117,14 +134,14 @@
         "on-request"
       ],
       "tier": "standard",
-      "purpose": "construtor principal, backend, arquitetura e refatoração",
+      "purpose": "Especialista de reserva, problemas difíceis e integração",
       "capabilities": [
         "implementation",
         "architecture",
         "domain-ot",
         "test",
         "setup",
-        "maestro"
+        "specialist"
       ],
       "confirm": "Modelo e esforço devem aparecer na conta 1; confirmar wrapper."
     },
@@ -143,7 +160,7 @@
         "on-request"
       ],
       "tier": "economy",
-      "purpose": "triagem, lint, execução de testes, diagnóstico simples",
+      "purpose": "Reserva para teste específico ou reprodução simples",
       "capabilities": [
         "routine",
         "test",
@@ -166,14 +183,16 @@
         "on-request"
       ],
       "tier": "standard",
-      "purpose": "QA independente e revisão lógica, bug complexo",
+      "purpose": "Reserva para revisão crítica independente e bugs complexos",
       "capabilities": [
         "review",
         "test",
         "implementation",
         "architecture",
         "domain-ot",
-        "gui-unfamiliar"
+        "gui-unfamiliar",
+        "specialist",
+        "critical-review"
       ],
       "confirm": "Confirmar assinatura 2 e prioridade de revisão independente."
     },
@@ -229,7 +248,7 @@
         "agent"
       ],
       "tier": "standard",
-      "purpose": "auditoria cruzada, refatoração e revisão de código",
+      "purpose": "Segundo programador ativo, refatoração, auditoria independente",
       "capabilities": [
         "review",
         "implementation",
@@ -237,61 +256,77 @@
         "architecture"
       ],
       "confirm": "Usuário confirmou agent; escolha modelo econômico/médio disponível na TUI/ajuda local; não atualizar CLI automaticamente."
+    },
+    {
+      "id": "cursor-economy",
+      "account": "cursor",
+      "command": [
+        "agent"
+      ],
+      "tier": "economy",
+      "purpose": "Cursor econômico: scripts e teste determinístico",
+      "capabilities": [
+        "routine",
+        "implementation",
+        "test"
+      ],
+      "confirm": "Escolha modelo rápido realmente disponível em agent, valide preset, quota, capacidade e comunicação. Sem migração automática."
     }
   ],
   "routeOrder": {
     "maestro": [
-      "claude-sonnet",
-      "codex1-sol",
+      "claude-maestro",
       "claude-opus"
     ],
     "routine": [
       "claude-haiku",
-      "codex2-terra",
+      "cursor-economy",
       "agy-economy",
+      "codex2-terra",
       "codex1-terra"
     ],
     "gui-script": [
       "claude-haiku",
-      "codex2-terra",
       "agy-economy",
-      "codex1-terra"
+      "codex1-terra",
+      "codex2-terra"
     ],
     "gui-unfamiliar": [
       "claude-sonnet",
-      "codex2-sol",
       "agy-standard",
+      "codex2-sol",
       "claude-opus"
     ],
     "implementation": [
-      "codex1-sol",
       "claude-sonnet",
-      "agy-standard",
       "cursor-standard",
+      "agy-standard",
+      "codex1-sol",
       "codex2-sol",
       "claude-opus"
     ],
     "architecture": [
       "claude-sonnet",
+      "cursor-standard",
       "codex1-sol",
       "codex2-sol",
-      "cursor-standard",
       "claude-opus"
     ],
     "review": [
-      "codex2-sol",
       "cursor-standard",
       "agy-standard",
+      "codex2-sol",
       "claude-opus"
     ],
     "test": [
-      "codex2-terra",
+      "cursor-economy",
       "agy-economy",
-      "codex1-terra",
-      "codex2-sol",
+      "cursor-standard",
       "agy-standard",
       "claude-sonnet",
-      "cursor-standard"
+      "codex2-terra",
+      "codex1-terra",
+      "codex2-sol"
     ],
     "design": [
       "agy-economy",
@@ -308,6 +343,13 @@
       "claude-sonnet",
       "codex1-sol",
       "claude-opus"
+    ],
+    "specialist": [
+      "codex1-sol",
+      "codex2-sol"
+    ],
+    "critical-review": [
+      "codex2-sol"
     ]
   },
   "windowsMethods": [
@@ -323,6 +365,36 @@
     "Haiku no mesmo Claude Max compartilha cota com Sonnet/Opus; não crie outra conta lógica.",
     "Codex1 e codex2 são wrappers fornecidos pelo usuário; confirmar que não perdem argumentos, role, integração e contas.",
     "Preferir método determinístico a screenshots; não executar GUI em produção ou rede industrial.",
-    "Um terminal Maestro e até três trabalhadores ativos; GUI exclusiva. Quota UNKNOWN/STALE/HOLD bloqueia."
+    "Maestro e quatro workers no máximo, dois workers Claude na mesma conta quando OK; em WARN só um novo/ativo. Codex reserva explícita; nunca em rotina por padrão. GUI exclusiva.",
+    "Preferência baseada no relato de Paulo: Claude Max tem mais autonomia prática que Codex. Não é medida universal. Cursor integra núcleo após smoke, sem assumir conta ou modelo disponível."
+  ],
+  "accountWorkerLimits": {
+    "claude-principal": 2,
+    "cursor": 1,
+    "antigravity": 1,
+    "codex-a": 1,
+    "codex-b": 1
+  },
+  "reserveAccounts": [
+    "codex-a",
+    "codex-b"
+  ],
+  "coreProfiles": [
+    "claude-maestro",
+    "claude-sonnet",
+    "claude-haiku",
+    "cursor-standard",
+    "agy-economy"
+  ],
+  "simpleImplementationOrder": [
+    "claude-haiku",
+    "cursor-economy",
+    "claude-sonnet",
+    "cursor-standard",
+    "agy-standard",
+    "codex1-terra",
+    "codex1-sol",
+    "codex2-sol",
+    "claude-opus"
   ]
 }

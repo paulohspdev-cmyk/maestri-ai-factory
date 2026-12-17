@@ -3,6 +3,13 @@
   "description": "Copiar para .factory/local/readiness.json no projeto; preenchido pelo Maestro após teste real. Não inserir tokens, identidade pessoal ou credenciais.",
   "profiles": [
     {
+      "id": "claude-maestro",
+      "verified": false,
+      "presetName": "",
+      "capabilities": [],
+      "notes": ""
+    },
+    {
       "id": "claude-haiku",
       "verified": false,
       "presetName": "",
@@ -67,6 +74,13 @@
     },
     {
       "id": "cursor-standard",
+      "verified": false,
+      "presetName": "",
+      "capabilities": [],
+      "notes": ""
+    },
+    {
+      "id": "cursor-economy",
       "verified": false,
       "presetName": "",
       "capabilities": [],

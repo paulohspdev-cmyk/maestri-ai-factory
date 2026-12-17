@@ -1,40 +1,35 @@
-# Equipe forte e econômica — plano de regência V5 (17/12/2026)
+# Equipe forte e econômica — V6: Claude-first, Cursor efetivo, Codex reserva
 
-Objetivo: fazer trabalho real com os cinco comandos confirmados pelo proprietário. O conjunto de presets é maior que o número de terminais ativos; recrutar por necessidade. **O modelo é escolhido por tarefa, não por cargo fixo, nem por prestígio.** Começar com Maestro + até 3 trabalhadores. Claude Haiku/Sonnet/Opus compartilham Claude Max; Codex1 e Codex2 devem ser contas distintas confirmadas. Cursor fica opcional até smoke.
+O proprietário relata que Claude Max oferece mais autonomia no uso dele e Codex atinge o limite rapidamente. Esta é a preferência operacional dele, não benchmark universal; medir janelas e custo por WP aceita. Claude é líder e executor principal. Cursor é parte obrigatória do teste de núcleo, não opcional. As cinco CLIs confirmadas ainda precisam passar smoke no Maestri.
 
-## Distribuição via preset
-| Assento/preset | Modelo inicial | Esforço | Uso |
-|---|---|---|---|
-| Maestro (claude) | Sonnet | médio, quando disponível | orquestração, decisões, arquitetura comum, human interface |
-| Operador rápido (claude) | Haiku | padrão/baixo, se suportado | scripts de GUI comprovados, inventário, leitura de relatórios, triagem |
-| Programador Claude | Sonnet | médio | código, diagnóstico, GUI não trivial |
-| Escalada Claude | Opus | médio/alto justificado | investigação difícil, arquitetura de risco, ambiguidade; não permanente |
-| Codex1 econômico | GPT-6.1 Terra, se disponível | low | tarefa simples, scripts e testes |
-| Codex1 principal | GPT-6.2 Sol, se disponível | medium | backend/frontend, integração, refatoração |
-| Codex2 econômico | GPT-6.1 Terra, se disponível | low | executar testes, triagem de relatórios |
-| Codex2 revisor | GPT-6.2 Sol, se disponível | medium | revisão independente, lógica, QA |
-| Antigravity | modelo econômico/rápido confirmado por agy models (por exemplo família Flash se oferecida) | low | design, pesquisa, browser, testes |
-| Antigravity padrão | modelo padrão confirmado por agy models | medium | UI complexa, frontend, E2E |
-| Cursor | modelo econômico/intermediário real escolhido em agent | baixo/médio se disponível | revisão cruzada, refatoração, programação adicional |
+| Perfil/assento | Modelo inicial | Tarefa |
+|---|---|---|
+| Claude Maestro | Sonnet | Planejamento, comunicação, decisões e contrato |
+| Claude Programador | Sonnet | Construção principal, arquitetura e correções complexas |
+| Claude Operador | Haiku | Windows, scripts, triagem, tarefas pequenas e comprovadas |
+| Cursor Programador/QA | Modelo rápido ou padrão disponível em agent | Segundo construtor, lint/refatoração, testes e revisão cruzada independente de Claude |
+| Antigravity | Modelo rápido/padrão confirmado em agy models | Design, frontend, pesquisa e navegador |
+| Codex1 reserva | Sol/alternativa disponível | Especialista em bug difícil, análise e integração |
+| Codex2 reserva | Sol/alternativa disponível | Revisão crítica independente, reprodução complexa |
+| Claude Opus | Sob demanda | Exceção premium justificada |
 
-Cláusula: nomes, aliases/flags e qualidade medidas no runtime. Não presuma que modelo existe em sua conta; use /model, /effort, agy models, help. Não mude de versão do Cursor que já funciona sem autorização. Nenhum uso premium por padrão. Use Sol/Sonnet padrão para código que demanda entendimento; Haiku não é revisor final de lógica industrial. A economia depende de custo por WP aceita (incluindo retrabalho), não só preço/token.
+Núcleo de cinco terminais no máximo: Maestro + dois Claude trabalhadores + Cursor + Antigravity. Nunca abrir todos se não houver WPs úteis. Codex substitui slot de worker, não aumenta concorrência. Uma conta Claude Max, sem multiplicar cotas: dois workers autorizados em OK, um em WARN; HOLD/UNKNOWN/STALE bloqueiam claim. Um worker por cada outra conta, uma GUI por vez. Observe também as janelas de uso, RAM, latência e carga real. Se Maestro precisar usar a própria cota, pause workers antes de esgotá-la.
 
-## Escalonar por risco
-- Simples: não use AI para comando repetível quando um script/teste determinístico resolve. Use Haiku/Terra/modelo rápido para interpretar saída curta e operar roteiro estável.
-- Média: Sonnet/Sol e modelo intermediário para mudanças com contratos, múltiplos arquivos, regras de negócio, diagnóstico ou GUI conhecida mas variável.
-- Alta: Opus/ou modelo mais forte **apenas** quando investigação limitada falhar duas vezes, ou arquitetura/risco justificar. Maestro valida motivo e orçamento. Se método GUI falha, primeiro mude interface (API/UIA etc.), não apenas modelo.
-- Revisor independente de autor e conta. Caso WP industrial seja crítica, engenheiro habilitado revisa; simulação não prova segurança funcional. Não use modelos para lógica de proteção ou operação física.
+## Roteamento
+- Simples: script determinístico primeiro; Haiku para operação/teste confirmado e código pequeno; Cursor econômico/Antigravity rápido.
+- Código/arquitetura: Claude Sonnet como construtor principal, Cursor padrão segundo construtor, Antigravity no frontend. Não use Codex para rotina.
+- QA: Cursor se autor Claude/Antigravity; Antigravity se autor Cursor; execução de testes automatizados em perfil apto. Outra conta deve revisar o autor.
+- Codex1 especialista e Codex2 revisão crítica: use somente motivo registrado pelo Maestro e `--allow-reserve`. Se nenhum núcleo tiver capacidade comprovada, Maestro também pode autorizar fallback. Caso limite de Codex esteja alto/desatualizado, não inicie.
+- Opus apenas se dificuldade/risco justificar, com orçamento autorizado. Depois de duas tentativas sem progresso, reavalie método/contrato. OT sempre offline, simulador isolado, sem operação física, revisão de domínio habilitada.
 
-## Recrutamento por ondas
-| Projeto | Onda 1 (descoberta) | Onda 2 (execução) | Onda 3 (validação) |
-|---|---|---|---|
-| SaaS | Maestro + Codex1/Sonnet arquiteto | Codex1 backend + Antigravity design/front + Sonnet quando necessário | Codex2 QA + Cursor revisor + integrador sob demanda |
-| Site | Maestro + Antigravity designer | Antigravity ou Codex1 builder, outro front se escopo | Codex2 QA + Cursor revisor |
-| Android | Maestro + Codex1 arquitetura | Codex1 Android + Sonnet especialista, Antigravity design | Codex2 test/QA + Cursor revisão |
-| IHM offline | Maestro + especialista de domínio | Sonnet/Codex1 para modelo e fonte offline, Haiku operador roteiro comprovado (um GUI) | Codex2/ Cursor revisão + QA no simulador isolado |
-| PLC offline | Maestro + especialista domínio | Codex1/Sonnet com engenharia offline; GUI só se necessária | revisor de domínio + simulador isolado, sem conexão física |
-
-Não precisa todos juntos; reutilize e dispense terminais depois do handoff. Se Claude lidera e Haiku trabalha simultaneamente, ambas sessões consomem mesma quota; não criar aliases de conta por modelo. Evitar subagentes invisíveis, workflows em paralelo do fornecedor ou rotinas de alto custo sem Maestro autorizar; tarefas de revisão e teste têm valor mais que gerar relatórios repetidos.
+## Ondas por projeto
+| Projeto | Construção | QA |
+|---|---|---|
+| SaaS | Claude Sonnet backend/integração; Cursor segundo builder; Antigravity UI | Cursor/Antigravity independente conforme autor |
+| Site | Antigravity design; Cursor e Sonnet implementação | outro fornecedor + navegador |
+| Android | Sonnet arquitetura/Android; Cursor código; Antigravity UI | build/emulador, outro fornecedor |
+| IHM offline | Sonnet domínio; Haiku operador GUI; Cursor scripts | simulador e revisão independente |
+| PLC offline | Sonnet engenharia offline; Cursor ferramentas; Haiku GUI conhecida | simulador, revisor independente e engenheiro; Codex reserva crítica |
 
 ## Ferramentas por fornecedor
 - Claude Code: `claude --model haiku`, `--model sonnet`, `--model opus`, aliás opusplan opcional para planejamento Opus/executar Sonnet. `--effort` onde suportado; o plano Max e a seleção /model determinam disponibilidade. [Model config](https://code.claude.com/docs/en/model-config), [permissions](https://code.claude.com/docs/en/permissions).
@@ -47,6 +42,6 @@ Não precisa todos juntos; reutilize e dispense terminais depois do handoff. Se 
 Copie config/readiness.example.json para .factory/local/readiness.json, preencha verified=true, presetName e somente capacidades que passaram smoke; métodos Windows comprovados. Nenhum segredo. Antes de recomendar, registre cotas de todas as janelas reais, faça `factoryctl status` (JSON) e grave em .factory/local/status.json em UTF-8. 
 ```powershell
 python .factory/scripts/route_task.py --task gui-script --difficulty simple --readiness .factory/local/readiness.json --status .factory/local/status.json
-python .factory/scripts/route_task.py --task review --author-account codex-a --readiness .factory/local/readiness.json --status .factory/local/status.json
+python .factory/scripts/route_task.py --task review --author-account claude-principal --readiness .factory/local/readiness.json --status .factory/local/status.json
 ```
-Use --active-workers para informar terminais reais, --gui-busy quando houver operador, --attempt após falha, --allow-premium somente decisão registrada. UNKNOWN/STALE/HOLD e capacidades não validadas não recomendam agente; WARN prefere outro OK na mesma faixa. Roteador apenas recomenda; claim e limites continuam controlados por factoryctl/Maestro. Status é snapshot; regenere antes de cada decisão. A ferramenta não autentica quem está no terminal nem coleta quota automaticamente. 
+Use --active-workers para informar terminais reais, --active-profile para cada preset ocupado, --gui-busy quando houver operador, --attempt após falha, --allow-premium somente decisão registrada. UNKNOWN/STALE/HOLD e capacidades não validadas não recomendam agente; WARN prefere outro núcleo OK; Codex exige --allow-reserve. Para tarefa especializada use --task specialist; para revisão crítica --task critical-review --author-account <conta> --allow-reserve. Roteador apenas recomenda; claim e limites continuam controlados por factoryctl/Maestro. Status é snapshot; regenere antes de cada decisão. A ferramenta não autentica quem está no terminal nem coleta quota automaticamente. 

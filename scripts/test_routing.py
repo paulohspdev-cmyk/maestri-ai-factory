@@ -17,8 +17,8 @@ class RoutingTests(unittest.TestCase):
     def test_routine(self):
         self.assertEqual(self.route("routine")["profile"],"claude-haiku")
     def test_simple_implementation(self):
-        self.assertEqual(self.route("implementation",difficulty="simple")["profile"],"codex1-terra")
-        self.assertEqual(self.route("implementation",difficulty="complex")["profile"],"codex1-sol")
+        self.assertEqual(self.route("implementation",difficulty="simple")["profile"],"claude-haiku")
+        self.assertEqual(self.route("implementation",difficulty="complex")["profile"],"claude-sonnet")
     def test_gui_script(self):
         r=self.route("gui-script")
         self.assertEqual((r["profile"],r["method"]),("claude-haiku","native-cli-api"))
@@ -31,13 +31,13 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(self.route("gui-script")["state"],"BLOCKED")
     def test_quota_unknown(self):
         next(q for q in self.status["quota"] if q["account"]=="claude-principal")["state"]="UNKNOWN"
-        self.assertEqual(self.route("routine")["profile"],"codex2-terra")
+        self.assertEqual(self.route("routine")["profile"],"cursor-economy")
     def test_qa_independent(self):
         self.assertNotEqual(self.route("review",author="codex-b")["account"],"codex-b")
         self.disable("cursor-standard")
         self.assertEqual(self.route("review",author="codex-b")["profile"],"agy-standard")
     def test_capacity(self):
-        self.assertEqual(self.route("test",active_workers=3)["state"],"WAIT")
+        self.assertEqual(self.route("test",active_workers=4)["state"],"WAIT")
     def test_premium(self):
         for p in self.ready["profiles"]:
             p["verified"]=p["id"]=="claude-opus"
@@ -51,10 +51,35 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(self.route("maestro")["state"],"BLOCKED")
     def test_warn(self):
         next(q for q in self.status["quota"] if q["account"]=="claude-principal")["state"]="WARN"
-        self.assertEqual(self.route("routine")["profile"],"codex2-terra")
+        self.assertEqual(self.route("routine")["profile"],"cursor-economy")
     def test_busy(self):
         self.status["tasks"]=[{"state":"RUNNING","account":"codex-a"}]
         self.assertNotEqual(self.route("implementation")["account"],"codex-a")
+    def test_core_team(self):
+        self.assertEqual(self.route("maestro")["profile"],"claude-maestro")
+        self.assertEqual(self.route("implementation")["profile"],"claude-sonnet")
+        self.assertEqual(self.route("review",author="claude-principal")["profile"],"cursor-standard")
+        self.assertEqual(self.route("design")["profile"],"agy-economy")
+    def test_shared_claude_workers(self):
+        self.status["tasks"]=[{"state":"RUNNING","account":"claude-principal"}]
+        self.assertEqual(self.route("implementation",active_profiles=["claude-haiku"])["profile"],"claude-sonnet")
+        self.status["tasks"].append({"state":"RUNNING","account":"claude-principal"})
+        self.assertEqual(self.route("implementation")["profile"],"cursor-standard")
+        self.status["tasks"]=[]
+        self.assertEqual(self.route("architecture",active_profiles=["claude-haiku","claude-sonnet"])["profile"],"cursor-standard")
+    def test_claude_warn_single_worker(self):
+        self.status["tasks"]=[{"state":"RUNNING","account":"claude-principal"}]
+        next(q for q in self.status["quota"] if q["account"]=="claude-principal")["state"]="WARN"
+        self.assertEqual(self.route("implementation")["profile"],"cursor-standard")
+    def test_reserve_explicit(self):
+        self.assertEqual(self.route("specialist")["state"],"BLOCKED")
+        self.assertEqual(self.route("specialist",allow_reserve=True)["profile"],"codex1-sol")
+        self.assertEqual(self.route("critical-review",author="claude-principal",allow_reserve=True)["profile"],"codex2-sol")
+        self.assertEqual(self.route("critical-review",author="codex-b",allow_reserve=True)["state"],"BLOCKED")
+        for p in self.ready["profiles"]:
+            p["verified"]=p["id"].startswith("codex")
+        self.assertEqual(self.route("implementation")["state"],"BLOCKED")
+        self.assertEqual(self.route("implementation",allow_reserve=True)["profile"],"codex1-sol")
     def test_catalog_integrity(self):
         profiles={p["id"]:p for p in self.catalog["profiles"]}
         for task,order in self.catalog["routeOrder"].items():

@@ -1,25 +1,11 @@
-# Estratégia de uso das assinaturas
+# Estratégia de assinaturas V6
 
-Você já pode experimentar a fábrica com um Claude Code, dois assentos autorizados de Codex e um Antigravity (quando CLIs e presets instalados). Os rótulos deste repo não são os nomes reais das contas. Configure e confira localmente.
+Paulo informa que Claude Max dura mais na prática e Codex atinge cotas rapidamente. Por isso priorizamos Claude Sonnet como Maestro e programador, Haiku como operador e tarefas simples, Cursor como segundo programador e revisor, Antigravity para design/frontend. Codex1/2 ficam reserva para especialistas e revisão crítica. Nenhum valor de cota é presumido.
 
-| Assento lógico | Prioridade inicial | Alternativa |
-|---|---|---|
-| Líder Claude | Maestro, arquitetura difícil, síntese | Codex disponível |
-| Codex executor | Implementar uma fatia, testes de unidade | Claude/Antigravity com capacidade comprovada |
-| Codex revisão | Revisar código independente do autor, testar, depurar | Outro modelo quando possível |
-| Antigravity | Pesquisa/design/UI/testes conforme ferramentas verificadas | Qualquer preset compatível |
+- Núcleo: até cinco terminais, um Maestro + quatro workers. Na conta Claude Max, até duas WPs trabalhadoras simultâneas enquanto OK (uma em WARN), sempre mesma cota compartilhada com Maestro. Outras contas: uma WP ativa por conta. Se limites/RAM/latência não comportarem, reduza o número. Não multiplique aliases por modelo.
+- Meça janelas oficiais de cada conta: WARN 75%, HOLD 90%, STALE após 120 minutos ou reset informado. São limiares locais ajustáveis, não limites de assinatura. Proteja a liderança; pause trabalho novo e reduza concorrência quando WARN. Não contorne cotas.
+- Cursor é núcleo habilitado no catálogo lógico; só opere após conta, comunicação, preset, modelo, capacidade e cotas confirmados. CLI `agent` informada pelo dono.
+- Codex reserva exige motivo do Maestro e `--allow-reserve` no roteador, nunca compras automáticas. Para problemas dedicados: `--task specialist` e `--task critical-review --author-account ...`. Uma reserva ocupa slot existente.
+- Compare duração, consumo real e retrabalho por WP aceita. Não estime por contagem de mensagens.
 
-Não é um benchmark de modelos. Não pressupomos capacidade ilimitada, nem que cada terminal adiciona uma cota. As cotas e regras de cada fornecedor prevalecem.
-
-- Comece com time de três a quatro terminais, ative monitoramento de uso e observe RAM. Recrute sob demanda, não inicie 15 agentes permanentes.
-- Use raciocínio maior em contrato/decisão crítica; modelo custo-eficiente para tarefas repetitivas testáveis. Compare duração, taxa de retrabalho, sucesso, contexto e consumo por WP, sem expor segredos.
-- Se um limite for alcançado: pause, salve evidência, replaneje e retome de forma permitida com conta autorizada; não contorne limites/restrições.
-- Contratar novos serviços não é pré-requisito. Só considere depois de medir gargalo real e custo versus entregas. Não compre ou configure gasto automático.
-
-## Ferramenta implementada
-O controle local `factoryctl.py` guarda medições oficiais inseridas pelo Maestro, identifica cota desconhecida/desatualizada/alta e bloqueia novos claims locais. Limite inicial de três WPs ativas para preservar o terminal líder; não é limite de API. Veja [CONTROLE-OPERACIONAL.md](CONTROLE-OPERACIONAL.md). Esta ferramenta não coleta consumo automaticamente, não impede terminal real de executar e não estima tokens ou saldo monetário. Consulte medidores oficiais e não omita janelas.
-
-Cursor é uma quinta conta **opcional**. Configure preset real, smoke da comunicação e medidores oficiais; só então habilite o alias local em agent-routing.json. Não aumente automaticamente limite de trabalho, nem presuma que a assinatura seja ilimitada. Veja [CURSOR.md](CURSOR.md).
-
-## V5
-Consulte [PLANO-DE-EQUIPE.md](PLANO-DE-EQUIPE.md) e config/preset-catalog.json. Haiku/Sonnet/Opus são presets com a mesma cota Claude Max; codex1/codex2 informados pelo usuário devem ser verificados como contas distintas. Cursor agent funciona no shell segundo proprietário, smoke Maestri pendente. Use route_task.py e métricas por WP aceita; não baseie economia só em nome de modelo.
+[Plano de equipe](PLANO-DE-EQUIPE.md), [Cursor](CURSOR.md), [controle](CONTROLE-OPERACIONAL.md). factoryctl registra medidores inseridos pelo Maestro, controla claims locais e não captura tokens nem controla automaticamente os processos. O roteador recomenda, não lança agentes.

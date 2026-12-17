@@ -1,7 +1,7 @@
 {
   "appVersion": "0.45.6",
   "color": "#7C3AED",
-  "createdAt": "2026-12-17T00:00:00Z",
+  "createdAt": "2026-12-17T12:00:00Z",
   "description": "Escolha a trilha e recrute só depois de definir escopo. Use este modelo para instalar o catálogo completo de responsabilidades originais. Modelo v1 original: revise os comandos antes de adicionar ao canvas, confirme contas e roles.",
   "formatVersion": 1,
   "icon": "sparkles",
@@ -38,7 +38,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "frame": [
           [
             9000,
@@ -51,7 +51,7 @@
         ],
         "id": "A5123E51-F926-5FCC-8259-375CE69CF2BE",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T12:00:00Z",
         "zIndex": 50
       },
       {
@@ -70,7 +70,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "frame": [
           [
             10030,
@@ -83,7 +83,7 @@
         ],
         "id": "653D3335-4241-56CC-A417-8A7C16689050",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T12:00:00Z",
         "zIndex": 51
       },
       {
@@ -102,7 +102,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "frame": [
           [
             10030,
@@ -115,7 +115,7 @@
         ],
         "id": "42761330-E966-5BF5-A3A8-414CB1A442FF",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T12:00:00Z",
         "zIndex": 52
       },
       {
@@ -134,7 +134,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "frame": [
           [
             10030,
@@ -147,7 +147,7 @@
         ],
         "id": "72A8CB53-4989-59A4-8324-94A1BD1818A4",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T12:00:00Z",
         "zIndex": 53
       },
       {
@@ -166,7 +166,7 @@
             }
           }
         },
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "frame": [
           [
             10030,
@@ -179,13 +179,13 @@
         ],
         "id": "13CDD018-0814-51A3-AC2A-BDF5DF802275",
         "isLocked": false,
-        "lastModifiedAt": "2026-12-17T00:00:00Z",
+        "lastModifiedAt": "2026-12-17T12:00:00Z",
         "zIndex": 54
       }
     ],
     "noteConnections": [
       {
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "id": "51930337-2D05-5979-8DC3-295E324D1144",
         "ropePoints": [
           [
@@ -277,7 +277,7 @@
         "noteNodeId": "653D3335-4241-56CC-A417-8A7C16689050"
       },
       {
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "id": "997122B5-D5E6-58A4-8355-011B41985A29",
         "ropePoints": [
           [
@@ -369,7 +369,7 @@
         "noteNodeId": "42761330-E966-5BF5-A3A8-414CB1A442FF"
       },
       {
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "id": "1ACA0342-DD2A-5CF7-9ED5-AA0B89184946",
         "ropePoints": [
           [
@@ -461,7 +461,7 @@
         "noteNodeId": "72A8CB53-4989-59A4-8324-94A1BD1818A4"
       },
       {
-        "createdAt": "2026-12-17T00:00:00Z",
+        "createdAt": "2026-12-17T12:00:00Z",
         "id": "FF1326B6-BF1E-5024-BC47-426B64D42D29",
         "ropePoints": [
           [
@@ -556,7 +556,7 @@
     "noteTexts": {
       "653D3335-4241-56CC-A417-8A7C16689050": "# COMEÇAR\n\nNo terminal Maestro, leia AGENTS.md e FACTORY-MAESTRO.md (MAESTRO.md se estiver no kit), .factory/BRIEFING.md, SPEC e PLAYBOOK. Faça inventário e smoke de comunicação. Apresente equipe e orçamento; aguarde aprovação humana antes de implementar. Não use o repo público do kit para projetos de cliente.\n",
       "42761330-E966-5BF5-A3A8-414CB1A442FF": "# MISSÃO\n\nEscolha a trilha e recrute só depois de definir escopo. Use este modelo para instalar o catálogo completo de responsabilidades originais.\n",
-      "72A8CB53-4989-59A4-8324-94A1BD1818A4": "# CONTAS E TIME\n\nClaude Sonnet: Maestro; Haiku: roteiro comprovado. Codex1: executor; Codex2: revisão. Antigravity: design/pesquisa/testes. Cursor opcional após smoke do preset. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 4 ativos.\n",
+      "72A8CB53-4989-59A4-8324-94A1BD1818A4": "# CONTAS E TIME\n\nClaude Sonnet: Maestro + programador; Haiku: operador. Cursor: segundo programador e QA. Antigravity: design/pesquisa/testes. Codex1/2: reserva justificada. Os comandos portáteis não fixam a conta. Selecione a conta real no terminal/preset antes do trabalho. Limite inicial: 5 ativos; 2 workers Claude e Maestro na mesma conta.\n",
       "13CDD018-0814-51A3-AC2A-BDF5DF802275": "# PORTÕES DE QUALIDADE\n\n1. Preflight e comunicação real; 2. SPEC aprovada; 3. WP com dono único por caminho; 4. Construção em etapas e testes; 5. QA independente; 6. Integração e DELIVERY. Se teste não ocorreu, NÃO VERIFICADO. Sem publicação ou gastos automáticos. O disco (.factory/) é a fonte da verdade.\n"
     },
     "noteToNoteConnections": [],
@@ -642,7 +642,7 @@
       "schemaVersion": 1,
       "id": "D4050000-2026-4000-8000-000000000001",
       "name": "AF-Maestro",
-      "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV5: única interface de decisão com o proprietário; workers enviam DECISION_REQUEST ao Maestro, não interrompa humano por decisões reversíveis. Use BOOTSTRAP.md, PLANO-DE-EQUIPE.md, AUTONOMIA-E-DECISOES.md, readiness e route_task.py para escolher modelo econômico adequado. Reserve premium a escalada e preserve limites. Não responda permissões sensíveis pelo usuário.",
+      "prompt": "Você coordena o time. Leia FACTORY-MAESTRO.md (ou MAESTRO.md no kit) integralmente. Faça preflight, descubra presets/contas/roles reais, proponha equipe mínima e peça aprovação antes de implementar. Recrute via Maestri, delegue por WP, acompanhe respostas, evidências e limites, resolva dependências, reprove entregas sem testes e conclua somente após revisão independente. Não faça o trabalho de todos por conta própria.\n\nLeia AGENTS.md, .factory/SPEC.md, .factory/TASKS.md e .factory/PLAYBOOK.md (ou o caminho indicado pelo Maestro). Confirme a raiz, o ID de WP, caminhos permitidos e critérios; pergunte se faltarem. Trabalhe em arquivos exclusivos e preserve alterações alheias. Use maestri list para descobrir colegas, e maestri ask/check conforme sua CLI. Não invente comandos, resultados nem capacidades. Ao terminar, reporte ao Maestro ID, DONE/FAIL/BLOCKED, arquivos, comandos/saídas, evidências, riscos e próximos passos. Nunca publique, use credenciais, gaste, altere produção ou opere equipamento físico sem os limites da política. Em OT, somente cópia offline e simulador isolado; nenhuma conexão, transferência, acionamento ou alteração de segurança.\nV5: única interface de decisão com o proprietário; workers enviam DECISION_REQUEST ao Maestro, não interrompa humano por decisões reversíveis. Use BOOTSTRAP.md, PLANO-DE-EQUIPE.md, AUTONOMIA-E-DECISOES.md, readiness e route_task.py para escolher modelo econômico adequado. Reserve premium a escalada e preserve limites. Não responda permissões sensíveis pelo usuário.\nV6: Claude Sonnet Maestro + Claude Sonnet programador + Haiku operador; Cursor segundo programador e revisor; Antigravity design. Codex1/2 reserva justificada. Até cinco terminais; duas WPs Claude em OK, uma em WARN, todos compartilham a conta Max. Priorize núcleo; só recrute perfis com smoke real; revisão por outra conta.",
       "color": "#7C3AED",
       "icon": "crown"
     },

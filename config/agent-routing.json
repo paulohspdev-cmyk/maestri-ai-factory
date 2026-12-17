@@ -1,6 +1,6 @@
 {
   "description": "Plano lógico da Factory; não é arquivo de configuração nativo do Maestri. Resolver nomes e disponibilidade durante preflight.",
-  "maxActiveAgents": 4,
+  "maxActiveAgents": 5,
   "maxCorrectionRounds": 2,
   "accounts": [
     {
@@ -11,9 +11,16 @@
         "AF-Arquiteto",
         "AF-Produto",
         "AF-OperadorWindows",
-        "AF-Instalador"
+        "AF-Instalador",
+        "AF-Frontend",
+        "AF-Backend",
+        "AF-Android",
+        "AF-PLC",
+        "AF-IHM",
+        "AF-Integrador"
       ],
-      "commandReported": "claude"
+      "commandReported": "claude",
+      "dispatchClass": "core"
     },
     {
       "alias": "codex-a",
@@ -26,7 +33,8 @@
         "AF-IHM",
         "AF-Integrador"
       ],
-      "commandReported": "codex1"
+      "commandReported": "codex1",
+      "dispatchClass": "reserve"
     },
     {
       "alias": "codex-b",
@@ -39,7 +47,8 @@
         "AF-AuditorCodigo",
         "AF-TestEngineer"
       ],
-      "commandReported": "codex2"
+      "commandReported": "codex2",
+      "dispatchClass": "reserve"
     },
     {
       "alias": "antigravity",
@@ -50,21 +59,25 @@
         "AF-QA",
         "AF-OperadorWindows"
       ],
-      "commandReported": "agy"
+      "commandReported": "agy",
+      "dispatchClass": "core"
     },
     {
       "alias": "cursor",
       "provider": "Cursor CLI / Grok Build (conforme instalação)",
-      "enabled": false,
-      "optional": true,
+      "enabled": true,
+      "optional": false,
       "preferredRoles": [
         "AF-AuditorCodigo",
         "AF-TestEngineer",
         "AF-Revisor",
         "AF-Frontend",
-        "AF-Backend"
+        "AF-Backend",
+        "AF-Integrador",
+        "AF-Android"
       ],
-      "commandReported": "agent"
+      "commandReported": "agent",
+      "dispatchClass": "core"
     }
   ],
   "rules": [
@@ -73,8 +86,10 @@
     "Revisor independente do autor.",
     "Uma sessão GUI por vez.",
     "Nenhum fallback que burle cotas ou autenticação.",
-    "Cursor opcional: habilitar somente no config do projeto após confirmar CLI, preset, conta, skill, comunicação e cotas; manter o limite inicial.",
     "Os presets Haiku/Sonnet/Opus usam a mesma conta claude-principal e os mesmos limites; verificar modelos/effort por CLI. Não multiplicar cotas.",
-    "Usar preset-catalog.json e route_task.py; tarefas de GUI por operador único, agente pergunta ao Maestro, só Maestro consolida perguntas humanas."
+    "Usar preset-catalog.json e route_task.py; tarefas de GUI por operador único, agente pergunta ao Maestro, só Maestro consolida perguntas humanas.",
+    "Cursor é núcleo, com readiness e quota obrigatórias.",
+    "Codex A/B são reservas: Maestro registra motivo antes de autorizar dispatch.",
+    "Claude Maestro + dois workers na mesma conta quando quota OK; se WARN, reduza a um worker. Até quatro workers totais."
   ]
 }

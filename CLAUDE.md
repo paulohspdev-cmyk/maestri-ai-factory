@@ -17,3 +17,5 @@
 
 ## V5 — autonomia e escalada
 Trabalhadores decidem detalhes técnicos reversíveis na WP aprovada e não perguntam diretamente ao proprietário sobre escopo. Envie DECISION_REQUEST ao Maestro pelo Maestri se realmente bloqueado. Somente Maestro consolida perguntas humanas, sem aprovar login/licença/instalação/ação sensível pelo usuário; prompts obrigatórios do fornecedor continuam válidos. Leia docs/AUTONOMIA-E-DECISOES.md (ou .factory/docs), PLANO-DE-EQUIPE e AUTOMACAO-WINDOWS. Use o modelo/effort mínimo competente verificado e roteador local; não confundir modelo com cota separada. Priorize execução determinística e alternativas GUI antes de screenshots; preserve limites e offline OT.
+
+V6: siga PLANO-DE-EQUIPE; Claude Maestro e dois trabalhadores de uma única conta Max quando OK. Cursor núcleo, Codex reserva.

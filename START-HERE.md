@@ -47,7 +47,10 @@ Não confunda biblioteca de roles com um arquivo de Partitura. O layout é criad
 Na raiz de projeto gerado, rode `python .factory/scripts/factoryctl.py init`. Leia `.factory/docs/CONTROLE-OPERACIONAL.md`; registre uso real por janela antes do claim. Confirme as skills em `.agents/skills/` e `.claude/skills/`. Para primeiro projeto real, use `.factory/pilots/01-site/BRIEFING.md` e critérios do teste de navegador. Rotinas desligadas por padrão até aprovação. A suíte do kit é `python scripts/check_all.py`.
 
 ## 7. Qualidade e Cursor (V4)
-Leia `.factory/docs/QUALIDADE-DE-CODIGO.md`: selecione perfis de stack e inicie o quality gate. Para auditoria de projeto existente, use partitura `07-qualidade.maestripartitura`. Consulte `.factory/docs/CURSOR.md` para teste de shell e preset extra, sem habilitação inicial.
+Leia `.factory/docs/QUALIDADE-DE-CODIGO.md`: selecione perfis de stack e inicie o quality gate. Para auditoria de projeto existente, use partitura `07-qualidade.maestripartitura`. Consulte `.factory/docs/CURSOR.md` para teste de shell e preset do segundo programador/QA, obrigatório no smoke do núcleo.
 
 ## 8. V5 — configuração a partir de um terminal
 Leia [BOOTSTRAP.md](BOOTSTRAP.md) e [PLANO-DE-EQUIPE.md](docs/PLANO-DE-EQUIPE.md). O proprietário confirmou `claude`, `agy`, `agent`, `codex1`, `codex2`. Abra Claude em modo Maestro, cole o prompt de bootstrap. Teste presets e contas reais, preencha readiness local, siga política de decisão única e método Windows mais eficiente. O kit não concede acesso geral nem instala automaticamente sem aprovação.
+
+## 9. V6 — equipe principal
+Claude Sonnet Maestro + Sonnet builder + Haiku operador, Cursor segundo builder/QA, Antigravity design. Codex1/2 reserva justificada. Até 5 terminais ativos; configure 12 perfis, não abra todos. Leia PLANO-DE-EQUIPE.

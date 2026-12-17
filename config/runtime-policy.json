@@ -3,9 +3,16 @@
   "quotaWarningPercent": 75,
   "quotaHoldPercent": 90,
   "quotaMaxAgeMinutes": 120,
-  "maxConcurrentWorkPackages": 3,
-  "oneActiveWorkPackagePerAccount": true,
+  "maxConcurrentWorkPackages": 4,
   "maxCorrectionRounds": 2,
   "stalledAfterMinutes": 45,
-  "notes": "Política local conservadora; não lê tokens nem bloqueia a CLI Maestri. Registre os medidores oficiais antes de autorizar trabalho."
+  "notes": "Política local: duas WPs Claude quando OK, uma em WARN; demais contas uma. Maestro reservado. Cotas observadas, não limites do provedor.",
+  "maxWorkerPerAccount": 1,
+  "accountWorkerLimits": {
+    "claude-principal": 2,
+    "cursor": 1,
+    "antigravity": 1,
+    "codex-a": 1,
+    "codex-b": 1
+  }
 }

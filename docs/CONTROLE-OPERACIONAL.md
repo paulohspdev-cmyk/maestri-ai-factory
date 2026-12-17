@@ -21,11 +21,11 @@ Opcional: `--observed-at 2026-12-16T15:00:00-03:00` e `--reset-at` com data/fuso
 Depois do contrato aprovado, copie os IDs e caminhos de TASKS.md:
 ```powershell
 python .factory/scripts/factoryctl.py task-add WP-001 --objective "Implementar lista" --path src/lista
-python .factory/scripts/factoryctl.py claim WP-001 --agent Builder --account codex-a
+python .factory/scripts/factoryctl.py claim WP-001 --agent Builder --account claude-principal
 python .factory/scripts/factoryctl.py submit WP-001 --agent Builder --evidence .factory/EVIDENCE.md
-python .factory/scripts/factoryctl.py review WP-001 --reviewer QA --account codex-b --result pass --evidence .factory/QA-WP-001.md
+python .factory/scripts/factoryctl.py review WP-001 --reviewer QA --account cursor --result pass --evidence .factory/QA-WP-001.md
 ```
-A revisão registra que o revisor realmente executou o trabalho; o comando não reserva uma sessão de QA nem consulta sua cota. Confirme cota e capacidade do QA antes de solicitar a revisão. O último exemplo pressupõe evidência independente de QA realmente existente; não crie arquivo vazio para passar. IDs e contas são declarações locais, não identidade autenticada. Para WP só de leitura, use `--read-only`; para dependências já cadastradas, `--depends WP-001` (repetível). Claims checam estado, dependências DONE, quota, três WPs ativas no máximo (vaga para o líder), um agente/conta por WP ativa e conflito de caminhos entre WPs. Os caminhos são metadados, **não uma sandbox**; agentes precisam respeitá-los.
+A revisão registra que o revisor realmente executou o trabalho; o comando não reserva uma sessão de QA nem consulta sua cota. Confirme cota e capacidade do QA antes de solicitar a revisão. O último exemplo pressupõe evidência independente de QA realmente existente; não crie arquivo vazio para passar. IDs e contas são declarações locais, não identidade autenticada. Para WP só de leitura, use `--read-only`; para dependências já cadastradas, `--depends WP-001` (repetível). Claims checam estado, dependências DONE, quota, quatro WPs ativas no máximo (vaga para o líder), um WP por agente, duas WPs Claude compartilhadas quando OK e uma em WARN, uma por demais contas e conflito de caminhos entre WPs. Os caminhos são metadados, **não uma sandbox**; agentes precisam respeitá-los.
 
 O fluxo é TODO → RUNNING → REVIEW → DONE/FAIL. Uma falha permite duas novas tentativas; depois escale. Para bloquear:
 ```
@@ -42,4 +42,4 @@ O estado e eventos ficam em `.factory/local/state.sqlite3` (ignorados pelo Git).
 
 SPEC, TASKS e DECISIONS são o contrato versionado; a base registra transições operacionais. O Maestro reconcilia ambos. Se houver divergência, pare e confira o estado real em Git/Maestri. O controle é aplicável a qualquer CLI, mas a conformidade do agente depende do uso correto.
 ## Gate de qualidade V4
-O controle de WPs continua independente: antes de solicitar review/pass, o Maestro e o QA devem consultar o quality_gate correspondente à stack e atestar checks reais. Leia [QUALIDADE-DE-CODIGO.md](QUALIDADE-DE-CODIGO.md). Cursor opcional fica desabilitado no catálogo até confirmação local, sem consumo automático.
+O controle de WPs continua independente: antes de solicitar review/pass, o Maestro e o QA devem consultar o quality_gate correspondente à stack e atestar checks reais. Leia [QUALIDADE-DE-CODIGO.md](QUALIDADE-DE-CODIGO.md). Cursor integra o núcleo no catálogo lógico; readiness e quotas continuam obrigatórias, sem consumo automático. Codex reserva é governado pelo roteador e Maestro, não bloqueio de processo do factoryctl.

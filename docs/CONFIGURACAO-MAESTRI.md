@@ -7,7 +7,7 @@ Referência em 16/12/2026; nomes de botões podem variar por versão. Confira [d
 - Maestri atualizado, Agentes CLI instalados e autenticados pelo fluxo de cada fornecedor. O Maestri não fornece modelos nem tokens de IA.
 - Em Configurações → Agentes → Contas, configure as contas Codex e Claude que possui (separadas por nomes que você reconheça). Nunca envie token ou senha em notas. A seleção de conta no terminal/preset vale no próximo início.
 - Presets em Configurações de terminal/Agentes. Dê nomes reconhecíveis para o líder, executor, revisor e Antigravity. Confira comandos locais (não assumimos ID de modelo). Na documentação recente, Codex no Windows utiliza `--no-daemon` no preset para evitar confusão entre terminais; siga o troubleshooting da sua versão, não configure acesso irrestrito.
-- Configurações → Agentes → Uso: quando disponível, ative medidores de cotas. Inicie com 3–4 terminais e observe RAM, consumo e progresso. Não confunda limites de assinatura com limites independentes por terminal.
+- Configurações → Agentes → Uso: quando disponível, ative medidores de cotas. Inicie com até 5 terminais e observe RAM, consumo e progresso. Não confunda limites de assinatura com limites independentes por terminal.
 
 ## Workspace, responsabilidades e conexões
 1. Um workspace por projeto, diretório raiz do repositório de código. Em projeto novo, primeiro prepare Git e o commit base.
@@ -35,7 +35,7 @@ Exemplo com placeholders: `maestri recruit "Builder" --preset "<preset real>" --
 Para problemas do Codex, consulte [Solução de problemas](https://www.themaestri.app/pt-br/docs/troubleshooting) (PATH/variáveis MAESTRI_*, versão, daemon, sandbox). Mantenha os controles de segurança e aprove apenas o necessário; não modifique automaticamente regras globais.
 
 ## Partituras
-Selecione os terminais, notas e conexões; botão direito → Partituras → Criar nova. Exporte para reutilizar. Leia os comandos e não inclua chaves, caminhos pessoais, logs ou históricos. Uma partitura pode iniciar comandos ao ser aplicada. A Factory inclui sete modelos gerados no formato v1 com validação estrutural, ainda não importados em Maestri real. Veja [PARTITURAS.md](PARTITURAS.md) e faça o teste de comunicação. Confira também [Computer Use](COMPUTER-USE.md).
+Selecione os terminais, notas e conexões; botão direito → Partituras → Criar nova. Exporte para reutilizar. Leia os comandos e não inclua chaves, caminhos pessoais, logs ou históricos. Uma partitura pode iniciar comandos ao ser aplicada. A Factory inclui nove modelos gerados no formato v1 com validação estrutural, ainda não importados em Maestri real. Veja [PARTITURAS.md](PARTITURAS.md) e faça o teste de comunicação. Confira também [Computer Use](COMPUTER-USE.md).
 
 ## V5
 Use BOOTSTRAP.md para configuração assistida, config/preset-catalog.json para presets e [PLANO-DE-EQUIPE.md](PLANO-DE-EQUIPE.md). Crie/reutilize presets validados sem sobrescrever, e mantenha aprovações granulares. Único Maestro consolida decisões humanas; workers enviam ao Maestro. Certas CLIs/sistema ainda exibem prompts de permissão obrigatórios.

@@ -15,3 +15,6 @@ Como o proprietário já confirmou os comandos `claude`, `agy`, `agent`, `codex1
 7. Atualize registro de readiness **local** (não publicar). Use o roteador e factoryctl. Smoke de comunicação + piloto site + revisão cruzada. Para OT exija IDE/licença, isolamento, cópia offline, tags fictícias e simulador. Não declare apto a operação física.
 
 O README e este arquivo são o contrato de setup, não uma instalação silenciosa. Logins e aprovações do proprietário não podem ser simulados ou respondidos pelo Maestro.
+
+## Prioridade V6
+Crie primeiro Claude Maestro, Claude Sonnet programador e Claude Haiku operador; depois Cursor econômico/padrão e Antigravity. Teste comunicação e quotas. Codex1/2 são especialistas de reserva, não executores padrão. Cinco terminais no máximo com dois workers Claude (mesma conta, somente OK; WARN reduz para um) e revisão independente por Cursor/Antigravity quando autor Claude. Use --allow-reserve após motivo documentado e --active-profile para preset ocupado.

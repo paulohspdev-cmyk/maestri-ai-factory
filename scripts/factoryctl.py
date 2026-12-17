@@ -203,8 +203,10 @@ def run(args):
                 running=rows(conn,"SELECT * FROM wp WHERE state='RUNNING'")
                 if len(running)>=policy["maxConcurrentWorkPackages"]:
                     raise FactoryError("Limite de WPs concorrentes; preserve vaga para Maestro.")
-                if any(r["account"]==args.account for r in running):
-                    raise FactoryError("Conta já tem uma WP ativa.")
+                limit=policy.get("accountWorkerLimits",{}).get(args.account,policy.get("maxWorkerPerAccount",1))
+                if quota["state"]=="WARN": limit=1
+                if sum(r["account"]==args.account for r in running)>=limit:
+                    raise FactoryError("Conta atingiu limite de WPs ativas.")
                 if any(r["agent"].casefold()==args.agent.casefold() for r in running):
                     raise FactoryError("Agente já tem uma WP ativa.")
                 for r in running:

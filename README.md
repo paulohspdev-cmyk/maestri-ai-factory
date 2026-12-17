@@ -7,7 +7,7 @@ Fábrica de projetos originais orquestrada no Maestri: SaaS, aplicações Androi
 **[BOOTSTRAP.md](BOOTSTRAP.md)**: cole um único prompt no terminal Claude em Modo Maestro. [Plano de equipe/modelos](docs/PLANO-DE-EQUIPE.md), [autonomia e decisões](docs/AUTONOMIA-E-DECISOES.md), [automação Windows rápida](docs/AUTOMACAO-WINDOWS.md). Comandos informados: `claude`, `agy`, `agent`, `codex1`, `codex2`. Presets e integração precisam de smoke local.
 
 
-1. Faça login nas CLIs que você já utiliza e confirme os presets no Maestri (Claude Code, Codex e Antigravity, quando instalado e disponível).
+1. Faça login nas CLIs que você já utiliza e confirme os presets no Maestri (Claude Code, Cursor, Antigravity e Codex de reserva, quando instalados e disponíveis).
 2. Clone este repositório: `git clone https://github.com/paulohspdev-cmyk/maestri-ai-factory.git`.
 3. Leia [START-HERE.md](START-HERE.md) e [docs/CONFIGURACAO-MAESTRI.md](docs/CONFIGURACAO-MAESTRI.md).
 4. Crie um workspace apontando para o projeto real (repositório separado), com um terminal líder em Modo Maestro.
@@ -22,7 +22,7 @@ Nove modelos próprios em formato nativo v1, com papéis e canvas definidos: [ca
 ## Qualidade V4
 
 - [Auditoria e gate](docs/QUALIDADE-DE-CODIGO.md) com 6 perfis combináveis, ferramentas de lint, código morto, clones, tipos, testes, segurança e revisão lógica; auditor local sem dependências.
-- [Cursor/Grok CLI opcional](docs/CURSOR.md) por preset de terminal, habilitação após smoke e quota. Sem aumentar concorrência inicialmente.
+- [Cursor CLI — segundo programador e QA](docs/CURSOR.md) por preset de terminal, núcleo após smoke e quota; até cinco terminais incluindo líder.
 - Partitura [Auditoria de código](partituras/07-qualidade.maestripartitura), AuditorCodigo e TestEngineer.
 
 ## Operação V3
@@ -58,7 +58,7 @@ Dados reais, credenciais, arquivos de clientes e projetos industriais não entra
 
 ## Estado do kit
 
-Versão 5: nove partituras, 19 skills, 19 papéis, catálogo e roteamento por capacidade comprovada, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
+Versão 6: Claude-first, Cursor núcleo, Codex reserva, nove partituras, 19 skills, 19 papéis, catálogo e roteamento por capacidade comprovada, controle de WPs, memória local, rotinas e documentação operacional, papéis portáteis, templates, ferramentas de verificação local e fluxos especializados. Importação e operação devem ser validadas no Maestri/Windows do usuário. Não contém credenciais nem pressupõe cotas ilimitadas.
 
 
 Validação local completa: `python scripts/check_all.py`. Para comprovar que o Maestri está orquestrando terminais reais, siga [docs/TESTE-DE-ACEITACAO.md](docs/TESTE-DE-ACEITACAO.md).
