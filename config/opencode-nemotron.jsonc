@@ -1,0 +1,57 @@
+{
+  // Maestri AI Factory: OpenCode + Nemotron 3 Ultra SOMENTE em endpoints gratuitos.
+  // Credenciais por variavel de ambiente (NVIDIA_API_KEY / OPENROUTER_API_KEY); nunca coloque chaves aqui.
+  // Nao envie codigo confidencial, dados pessoais ou industriais: endpoints gratuitos/trial podem registrar prompts.
+  "$schema": "https://opencode.ai/config.json",
+  "model": "nvidia-build/nvidia/nemotron-3-ultra-550b-a55b",
+  "providers": {
+    "nvidia-build": {
+      "name": "NVIDIA Build (trial gratuito)",
+      "env": ["NVIDIA_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "https://integrate.api.nvidia.com/v1" },
+      "models": { "nvidia/nemotron-3-ultra-550b-a55b": { "name": "Nemotron 3 Ultra (NVIDIA Build)" } }
+    },
+    "openrouter-free": {
+      "name": "OpenRouter (somente :free)",
+      "env": ["OPENROUTER_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "https://openrouter.ai/api/v1" },
+      // O sufixo :free e obrigatorio: sem ele o OpenRouter cobra por token (US$0,30/1,20 por 1M).
+      "models": { "nvidia/nemotron-3-ultra-550b-a55b:free": { "name": "Nemotron 3 Ultra (OpenRouter free)" } }
+    }
+  },
+  // Regras ordenadas; vale a ultima que casar.
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "websearch", "resource": "*", "effect": "deny" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "dir *", "effect": "allow" },
+    { "action": "shell", "resource": "node *", "effect": "allow" },
+    { "action": "shell", "resource": "python -I *", "effect": "allow" },
+    { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard *", "effect": "deny" },
+    { "action": "shell", "resource": "git clean *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -fr *", "effect": "deny" },
+    { "action": "shell", "resource": "* | sh*", "effect": "deny" },
+    { "action": "shell", "resource": "* | bash*", "effect": "deny" },
+    { "action": "shell", "resource": "iwr * | iex*", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.pem", "effect": "deny" },
+    { "action": "read", "resource": "*.key", "effect": "deny" },
+    { "action": "read", "resource": "*/.ssh/*", "effect": "deny" },
+    { "action": "read", "resource": "*/.aws/*", "effect": "deny" }
+  ]
+}

@@ -178,6 +178,7 @@
     "AF Cursor": "agent --auto-review --trust --add-dir \"{DIR}\"",
     "AF Antigravity": "agy --model gemini-4-carbon-medium --mode auto --add-dir \"{DIR}\"",
     "AF Codex Sol": "codex --no-daemon --model gpt-6.2-sol -c model_reasoning_effort=medium --approve-for-me --add-dir \"{DIR}\"",
-    "AF Codex Terra": "codex --no-daemon --model gpt-6.1-terra -c model_reasoning_effort=low --approve-for-me --add-dir \"{DIR}\""
+    "AF Codex Terra": "codex --no-daemon --model gpt-6.1-terra -c model_reasoning_effort=low --approve-for-me --add-dir \"{DIR}\"",
+    "AF Nemotron": "opencode \"{DIR}\""
   }
 }
