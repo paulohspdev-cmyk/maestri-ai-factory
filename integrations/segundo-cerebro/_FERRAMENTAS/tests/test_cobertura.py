@@ -9,9 +9,9 @@ import common
 def reg(**kw):
     base = {'versao': 2, 'secoes_prompt': [{'id': 'P%02d' % i, 'titulo': 't', 'natureza': 'projeto'} for i in range(1, 34)],
             'areas': [{'id': 'P99', 'titulo': 'Sintetica', 'prioridade': 'alta', 'destino': []}],
-            'fabricantes': [{'nome': 'Acme Sintetico', 'aliases': ['Acme'], 'areas': ['P99'], 'familias': [{'nome': 'Linha Z'}],
+            'fabricantes': [{'id': 'FAB-00000001', 'nome': 'Acme Sintetico', 'aliases': ['Acme'], 'areas': ['P99'], 'familias': [{'nome': 'Linha Z'}],
                              'verificacao': {'status': 'confirmado_site'}}],
-            'tecnologias': [{'nome': 'Proto X', 'areas': ['P99'], 'verificacao': {'status': 'confirmado_site'}}],
+            'tecnologias': [{'id': 'TEC-00000001', 'nome': 'Proto X', 'areas': ['P99'], 'verificacao': {'status': 'confirmado_site'}}],
             'tipos': [], 'organizacoes': []}
     base.update(kw)
     return base
@@ -55,7 +55,7 @@ class TestCobertura(unittest.TestCase):
 
     def test_duplicidade_de_alias_e_area_inexistente(self):
         cob = reg()
-        cob['fabricantes'].append({'nome': 'Acme', 'areas': ['P98'], 'verificacao': {'status': 'confirmado_site'}})
+        cob['fabricantes'].append({'id': 'FAB-00000002', 'nome': 'Acme', 'areas': ['P98'], 'verificacao': {'status': 'confirmado_site'}})
         self.put(cob)
         c, d = sc(self.v, 'cobertura')
         regras = {a['regra'] for a in d['achados']}
@@ -101,7 +101,7 @@ class TestCobertura(unittest.TestCase):
         c, d = sc(self.v, 'cobertura')
         self.assertEqual(c, 1)
         cob = reg()
-        cob['fabricantes'].append({'nome': 'Outra', 'slug': 'acme-sintetico', 'areas': ['P99'], 'verificacao': {'status': 'confirmado_site'}})
+        cob['fabricantes'].append({'id': 'FAB-00000003', 'nome': 'Outra', 'slug': 'acme-sintetico', 'areas': ['P99'], 'verificacao': {'status': 'confirmado_site'}})
         self.put(cob)
         c, d = sc(self.v, 'cobertura')
         self.assertTrue(any(a['regra'] == 'COB05' for a in d['achados']))
@@ -176,6 +176,191 @@ class TestCobertura(unittest.TestCase):
         self.assertEqual(c, 1, d)
         self.assertTrue(any(a['regra'] == 'COB03' for a in d['achados']))
         self.assertFalse(os.path.exists(os.path.join(self.v, '_QUALIDADE', 'cobertura')))
+
+    def ferr(self, **kw):
+        f = {'id': 'FER-00000001', 'nome': 'Ferramenta Sintetica', 'areas': ['P99'], 'dominio': 'defesa', 'verificacao': {'status': 'confirmado_site'}}
+        f.update(kw)
+        return f
+
+    def test_ids_ausente_e_duplicado(self):
+        cob = reg()
+        del cob['fabricantes'][0]['id']
+        self.put(cob)
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 1)
+        self.assertTrue(any(a['regra'] == 'COB15' for a in d['achados']))
+        cob = reg(ferramentas=[self.ferr(id='FAB-00000001')])
+        self.put(cob)
+        c, d = sc(self.v, 'cobertura')
+        self.assertTrue(any(a['regra'] == 'COB15' for a in d['achados']))  # prefixo errado
+        cob = reg(ferramentas=[self.ferr(id='TEC-00000001')])
+        self.put(cob)
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 1)
+
+    def test_dominio_e_autorizacao(self):
+        for kw in ({'exige_autorizacao': True, 'dominio': 'defesa'},
+                   {'exige_autorizacao': True, 'dominio': 'operacao_industrial_real'},
+                   {'dominio': 'invalido'}, {'risco': 'extremo'}, {'revisao_prevista': '2027/01/01'}):
+            self.put(reg(ferramentas=[self.ferr(**kw)]))
+            c, d = sc(self.v, 'cobertura')
+            self.assertEqual(c, 1, kw)
+            self.assertTrue(any(a['regra'] == 'COB16' for a in d['achados']), kw)
+        self.put(reg(ferramentas=[self.ferr(exige_autorizacao=True, dominio='teste_autorizado')]))
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 0, d['achados'][:3])
+
+    def test_p17_exige_dominio(self):
+        f = self.ferr(areas=['P17.1'])
+        del f['dominio']
+        cob = reg(ferramentas=[f])
+        cob['areas'].append({'id': 'P17.1', 'titulo': 'Sub', 'prioridade': 'media', 'destino': []})
+        self.put(cob)
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 1)
+        self.assertTrue(any(a['regra'] == 'COB16' and 'dominio' in a['msg'] for a in d['achados']))
+
+    def test_substituida_e_solucao_e_catalogo(self):
+        cob = reg(ferramentas=[self.ferr(estado_manutencao='substituido')],
+                  solucoes=[{'id': 'SOL-00000001', 'nome': 'A para B', 'areas': ['P99'], 'componentes': ['Proto X', 'Inexistente'], 'verificacao': {'status': 'n/a_conceito'}}])
+        self.put(cob)
+        c, d = sc(self.v, 'cobertura', '--apply')
+        self.assertEqual(c, 0, d['achados'][:3])
+        regras = {a['regra'] for a in d['achados']}
+        self.assertIn('COB17', regras)
+        self.assertIn('COB18', regras)
+        cat = read(os.path.join(self.v, '_QUALIDADE', 'cobertura', 'Catalogo de Ferramentas e Solucoes.md'))
+        self.assertIn('FER-00000001', cat)
+        self.assertIn('A para B', cat)
+
+    def test_area_com_ponto_e_tag(self):
+        rm_tree(self.v)
+        self.v = make_vault(480)
+        cob = reg()
+        cob['areas'][0]['id'] = 'P99.1'
+        cob['fabricantes'][0]['areas'] = ['P99.1']
+        cob['tecnologias'][0]['areas'] = ['P99.1']
+        self.put(cob)
+        import re
+        eq = [p for p in notes_of(self.v, 'equipamento') if '_FONTES' not in p][0]
+        write(eq, re.sub(r'^tags: .*$', 'tags: [area/p99-1]', read(eq), flags=re.M))
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 0, d['achados'][:3])
+        self.assertFalse(any(a['regra'] == 'COB10' for a in d['achados']))
+
+    def test_autorizacao_booleano_estrito(self):
+        for v in ('false', 'true', 1, 0, []):
+            self.put(reg(ferramentas=[self.ferr(exige_autorizacao=v, dominio='operacao_industrial_real')]))
+            c, d = sc(self.v, 'cobertura')
+            self.assertEqual(c, 1, v)
+            self.assertTrue(any(a['regra'] == 'COB01' for a in d['achados']), v)
+        self.put(reg(ferramentas=[self.ferr(exige_autorizacao=None, dominio='operacao_industrial_real')]))
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 1)  # nulo nao e false: ambiguo -> reprovado
+        self.put(reg(ferramentas=[self.ferr(exige_autorizacao=False, dominio='conhecimento_geral')]))
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 0, d['achados'][:3])
+
+    def test_colisao_entre_tipos_de_entidade(self):
+        cob = reg(ferramentas=[self.ferr(nome='Proto X')])
+        self.put(cob)
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 1)
+        self.assertTrue(any(a['regra'] == 'COB19' for a in d['achados']))
+        cob['colisoes_permitidas'] = [{'nome': 'Proto X', 'tipos': ['tecnologias', 'ferramentas'], 'motivo': 'teste'}]
+        self.put(cob)
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 0, d['achados'][:3])
+
+    def test_campos_novos_invalidos(self):
+        for kw in ({'plataformas': 'linux'}, {'mantenedor': 5}, {'revisao_prevista': '2027-02-31'}, {'revisao_prevista': 20270101}):
+            self.put(reg(ferramentas=[self.ferr(**kw)]))
+            c, d = sc(self.v, 'cobertura')
+            self.assertEqual(c, 1, kw)
+        for comp in ([None], [{'a': 1}], 'texto'):
+            self.put(reg(solucoes=[{'id': 'SOL-00000001', 'nome': 'S', 'areas': ['P99'], 'componentes': comp, 'verificacao': {}}]))
+            c, d = sc(self.v, 'cobertura')
+            self.assertEqual(c, 1, comp)
+
+    def test_area_com_ferramenta_nao_e_vazia(self):
+        self.put(reg(fabricantes=[], tecnologias=[], ferramentas=[self.ferr()]))
+        c, d = sc(self.v, 'cobertura')
+        self.assertFalse(any(a['regra'] == 'COB13' for a in d['achados']))
+
+    def test_rollback_incompleto_e_reportado(self):
+        self.put(reg())
+        c, d = sc(self.v, 'cobertura', '--apply')
+        self.assertEqual(c, 0, d)
+        real = os.replace
+        import unittest.mock as m
+
+        def falha(a, b, *k):
+            if str(b).endswith('Lacunas e Prioridades.md'):
+                raise OSError('simulado')
+            return real(a, b, *k)
+        cob = reg()
+        cob['fabricantes'][0]['aliases'] = ['Acme', 'Acme Outro']
+        self.put(cob)
+        with m.patch('cmd_cobertura.os.replace', falha), m.patch('cmd_cobertura.write_atomic', side_effect=OSError('rollback falhou')):
+            c, d = sc(self.v, 'cobertura', '--apply')
+        self.assertEqual(c, 1)
+        msg = ' '.join(a['msg'] for a in d['achados'] if a['regra'] == 'COB14')
+        self.assertIn('rollback incompleto', msg)
+
+    def test_operacao_real_exige_lista_explicita(self):
+        # ferramenta comum com autorizacao falsa em operacao real: so com entrada explicita
+        f = self.ferr(exige_autorizacao=False, dominio='operacao_industrial_real', no_kali=False)
+        self.put(reg(ferramentas=[f]))
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 1)
+        self.put(reg(ferramentas=[f], ferramentas_permitidas_em_operacao_real=[{'id': 'FER-00000001', 'motivo': 'ferramenta de programacao de IHM'}]))
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 0, d['achados'][:3])
+        self.put(reg(ferramentas=[f], ferramentas_permitidas_em_operacao_real=[{'id': 'FER-00000001', 'motivo': '  '}]))
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 1)
+        self.put(reg(ferramentas=[f], ferramentas_permitidas_em_operacao_real=[{'id': 'FER-99999999', 'motivo': 'x'}]))
+        c, d = sc(self.v, 'cobertura')
+        self.assertEqual(c, 1)
+
+    def test_ofensiva_nunca_em_operacao_real_mesmo_na_lista(self):
+        for kw in ({'no_kali': True}, {'areas': ['P17.3']}):
+            f = self.ferr(exige_autorizacao=False, dominio='operacao_industrial_real', **kw)
+            cob = reg(ferramentas=[f], ferramentas_permitidas_em_operacao_real=[{'id': 'FER-00000001', 'motivo': 'tentativa'}])
+            cob['areas'].append({'id': 'P17.3', 'titulo': 'X', 'prioridade': 'media', 'destino': []})
+            self.put(cob)
+            c, d = sc(self.v, 'cobertura')
+            self.assertEqual(c, 1, kw)
+            self.assertTrue(any(a['regra'] == 'COB16' and 'ofensiva' in a['msg'] for a in d['achados']), kw)
+
+    def test_excecao_de_colisao_exige_motivo_e_forma(self):
+        for exc in ({'nome': 'Proto X', 'tipos': ['tecnologias', 'ferramentas'], 'motivo': ''}, {'nome': 'Proto X', 'tipos': ['tecnologias'], 'motivo': 'm'},
+                    {'nome': 'Proto X', 'tipos': ['tecnologias', 'inventada'], 'motivo': 'm'}, 'texto'):
+            cob = reg(ferramentas=[self.ferr(nome='Proto X')])
+            cob['colisoes_permitidas'] = [exc]
+            self.put(cob)
+            c, d = sc(self.v, 'cobertura')
+            self.assertEqual(c, 1, exc)
+
+    def test_origem_kali_por_varios_sinais_bloqueia_operacao_real(self):
+        base = dict(exige_autorizacao=False, dominio='operacao_industrial_real')
+        perm = [{'id': 'FER-00000001', 'motivo': 'tentativa de contorno'}]
+        casos = [dict(base),                                    # sem no_kali explicito: presumido Kali
+                 dict(base, no_kali=None),
+                 dict(base, no_kali=False, pacote_kali='nmap'),
+                 dict(base, no_kali=False, url_kali='https://x/'),
+                 dict(base, no_kali=False, metapacotes_kali=['kali-tools-web']),
+                 dict(base, no_kali=False, verificacao={'status': 'listado_catalogo_oficial_kali'}),
+                 dict(base, no_kali=False, verificacao={'status': 'confirmado_site', 'fonte_kali': {'status': 'listado_catalogo_oficial_kali'}})]
+        for kw in casos:
+            self.put(reg(ferramentas=[self.ferr(**kw)], ferramentas_permitidas_em_operacao_real=perm))
+            c, d = sc(self.v, 'cobertura')
+            self.assertEqual(c, 1, kw)
+        for kw in (dict(base, no_kali='false'), dict(base, no_kali=0)):
+            self.put(reg(ferramentas=[self.ferr(**kw)], ferramentas_permitidas_em_operacao_real=perm))
+            c, d = sc(self.v, 'cobertura')
+            self.assertEqual(c, 1, kw)
+            self.assertTrue(any(a['regra'] == 'COB01' for a in d['achados']), kw)
 
     def test_registro_ausente(self):
         c, d = sc(self.v, 'cobertura')

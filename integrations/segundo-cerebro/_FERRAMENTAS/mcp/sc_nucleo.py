@@ -38,7 +38,7 @@ RESERVADOS = {"con", "prn", "aux", "nul", "conin$", "conout$", "clock$"} | \
 TIPOS_PADRAO = ["equipamento", "fabricante", "software", "protocolo", "norma", "funcao_ansi",
                 "instrumento", "ferramenta", "erro", "procedimento", "codigo", "projeto",
                 "laboratorio", "vulnerabilidade", "manual", "experiencia_campo", "checklist",
-                "calculadora", "registrador_modbus", "fonte", "moc"]
+                "calculadora", "registrador_modbus", "fonte", "moc", "solucao"]
 TIPOS_PROPOSTA = ["corrigir", "adicionar", "nova_nota", "vincular", "revisar"]
 VISIVEIS = ("publico", "interno")
 MAX_REF = 260

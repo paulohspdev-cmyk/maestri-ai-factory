@@ -8,7 +8,8 @@
     "erro": "ERR", "procedimento": "PRC", "codigo": "COD", "projeto": "PRJ",
     "laboratorio": "LAB", "vulnerabilidade": "VUL", "manual": "MAN",
     "experiencia_campo": "EXP", "checklist": "CHK", "calculadora": "CAL",
-    "registrador_modbus": "MOD", "fonte": "FNT", "moc": "MOC"
+    "registrador_modbus": "MOD", "fonte": "FNT", "moc": "MOC",
+    "solucao": "SOL"
   },
   "validacao": ["rascunho", "a_validar", "documentado", "testado_laboratorio", "validado_campo"],
   "validacao_nota": "Estado de confianca do CONTEUDO da nota. Nunca descreve o equipamento.",

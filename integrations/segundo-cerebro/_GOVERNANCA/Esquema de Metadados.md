@@ -8,7 +8,7 @@ Fonte de verdade legível por máquina: `_GOVERNANCA/esquema.json` (versão 1). 
 | id | sim | `SC-AAA-XXXXXXXX` aleatório, permanente, nunca derivado do título, nunca reutilizado |
 | titulo | sim | igual ao nome do arquivo |
 | aliases | sim | lista (pode ser vazia) |
-| tipo | sim | um dos 21 tipos (ver prefixos em `_TEMPLATES`) |
+| tipo | sim | um dos 22 tipos (ver prefixos em `_TEMPLATES`) |
 | categoria / subcategoria | sim | códigos da taxonomia; a nota deve estar na pasta correspondente |
 | fabricante, familia, modelo, revisao_hardware, versao_firmware | não | quando aplicável; `fabricante` como `[[link]]` |
 | tags | sim | minúsculas, sem acento, `a-z0-9/_-` |

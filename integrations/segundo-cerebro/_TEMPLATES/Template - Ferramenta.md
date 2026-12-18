@@ -37,6 +37,12 @@ template_versao: 1
 ## Uso autorizado e limites
 %% Explicitar condições de autorização, impacto potencial em redes/ativos de operação e restrições de segurança. %%
 
+## Domínio de uso e autorização
+%% Classificar: conhecimento geral, defesa, teste autorizado, laboratório ou operação industrial real (nunca misturar). Registrar requisito de autorização por escrito e escopo permitido. %%
+
+## Riscos, prevenção, detecção e mitigação
+%% Riscos de uso; como prevenir o abuso; como detectar sua utilização; mitigação defensiva. Sem instruções operacionais ofensivas. %%
+
 ## Entradas e saídas
 %% Especificar formatos de entrada aceitos, parâmetros principais e estrutura dos relatórios ou arquivos gerados. %%
 

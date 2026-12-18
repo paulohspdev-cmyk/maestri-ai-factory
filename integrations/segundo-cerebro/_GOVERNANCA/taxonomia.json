@@ -74,7 +74,8 @@
         "07_Motores_e_Servomotores",
         "08_Motion_Control_e_Multieixos",
         "09_Robotica_CNC_e_Manufatura",
-        "10_Pneumatica_Hidraulica_e_Mecanica"
+        "10_Pneumatica_Hidraulica_e_Mecanica",
+        "11_Ecossistema_Kinco_e_Automacao_Asiatica"
       ]
     },
     {
@@ -135,7 +136,8 @@
         "02_Modulos_Celulares",
         "03_Conversores_e_Servidores_Seriais",
         "04_RTUs_e_Gateways",
-        "05_Arquiteturas_de_Telemetria"
+        "05_Arquiteturas_de_Telemetria",
+        "06_Biblioteca_de_Conexoes_e_Gateways"
       ]
     },
     {
@@ -207,7 +209,12 @@
         "02_Seguranca_OT_ICS",
         "03_Auditoria_Autorizada",
         "04_Vulnerabilidades_e_Avisos",
-        "05_Defesa_e_Monitoramento"
+        "05_Defesa_e_Monitoramento",
+        "06_Seguranca_de_Aplicacoes_Web_e_APIs",
+        "07_DevSecOps_e_Cadeia_de_Suprimentos",
+        "08_Forense_e_Engenharia_Reversa",
+        "09_Laboratorios_de_Seguranca",
+        "10_Catalogo_Kali_e_Ferramentas"
       ]
     },
     {
@@ -375,7 +382,8 @@
       "sub": [
         "01_Fabricantes",
         "02_Fornecedores_e_Distribuidores",
-        "03_Suporte_e_Documentacao_Publica"
+        "03_Suporte_e_Documentacao_Publica",
+        "04_Catalogo_de_Tecnologias_e_Ferramentas"
       ]
     },
     {

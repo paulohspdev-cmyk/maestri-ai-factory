@@ -50,10 +50,22 @@ Autorizadas pelo proprietário por serem relevantes ao Segundo Cérebro. Mesmo m
 
 Itens iniciais dessas áreas são **sementes do Maestro** (não vieram do prompt) e exigem validação na primeira pesquisa.
 
-## Seções P01–P23: o que está e o que falta
-- **P01–P16** são as seções de projeto do prompt original (missão, estrutura, templates, MCP, testes…). Entram na matriz como `projeto`, mapeadas ao artefato que as atende.
-- **P17–P23: o texto não está disponível nesta sessão.** Ficam `nao_disponivel` e **NÃO VERIFICADAS**; `sc cobertura` emite o aviso COB09 até que o texto seja colado e mapeado. Nada foi inventado para preenchê-las.
-- A base de cobertura continua sendo as 33 categorias do mapa original (seção 2 da matriz): as 102 subcategorias sem área de seção estão cobertas apenas por esse mapa.
+## Seções P01–P23
+- **P01–P16**: requisitos do projeto (missão, estrutura, templates, MCP, testes…), mapeados ao artefato que os atende.
+- **P17–P23** (recebidas em 2026-12-18) estão mapeadas e o aviso COB09 foi eliminado:
+
+| Seção | Assunto | Destino físico | Prioridade |
+|---|---|---|---|
+| P17 (+P17.1–P17.10) | Cibersegurança e ecossistema Kali (reconhecimento, web/API, avaliação controlada, autenticação e wireless, SO e privilégios, análise de vulnerabilidades, DevSecOps, defesa e resposta, forense e engenharia reversa, laboratórios) | 16.01–16.05 existentes + **16.06 Segurança de Aplicações Web e APIs**, **16.07 DevSecOps e Cadeia de Suprimentos**, **16.08 Forense e Engenharia Reversa**, **16.09 Laboratórios de Segurança**, **16.10 Catálogo Kali e Ferramentas**; 08.01, 08.05, 12.04, 14.x, 15.x, 21.03, 27.01 | alta (sub-áreas média/alta) |
+| P18 | Segurança industrial IT/OT | 16.02, 08.04, 05.04 | alta |
+| P19 | Fabricantes chineses de modems, roteadores, gateways | 10.01–10.04 | média |
+| P20 | Biblioteca de conexões e gateways | **10.06 Biblioteca de Conexões e Gateways**, 11.05, 07.04, 26.04 | média |
+| P21 | Catálogo extensível de tecnologias e ferramentas | **31.04 Catálogo de Tecnologias e Ferramentas** + registro (ids, campos) | processo |
+| P22 | Regras de consolidação | registro (domínio, autorização, catálogo vivo) | processo |
+| P23 (+P23.1–P23.3) | Ecossistema Kinco e outros fabricantes asiáticos | **05.11 Ecossistema Kinco e Automação Asiática**, 05.01, 05.03, 05.06–05.08, 25.01, 31.01 | alta |
+
+Em negrito: 8 subcategorias aditivas novas (total aditivo: 19 subpastas e MOCs). As 33 categorias não foram renumeradas.
+- As 85 subcategorias sem área de seção continuam cobertas apenas pelo mapa original das 33 categorias.
 
 ## Medição por família de produtos
 - Registro: `fabricantes[].familias[]` (sementes iniciais: SIPROTEC, Relion, FusionSolar, Tapo, VIGI).

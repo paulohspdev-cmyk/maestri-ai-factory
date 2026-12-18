@@ -8,7 +8,7 @@ Guia oficial dos modelos de notas da pasta `_TEMPLATES` do **Segundo Cérebro**,
 2. **Via Obsidian**: comando *Templates: inserir modelo* (pasta `_TEMPLATES`), seguido de criação da nota com `sc.py nova-nota <tipo> "Título" --cat NN --sub SS --apply` (gera o id; `sc.py newid <tipo>` só mostra prévia, a reserva exige `--apply`) e preenchimento de `categoria`/`subcategoria` coerentes com a pasta onde a nota está salva (**R07**).
 3. **Via MCP / Agentes**: `sc_localizar_template(tipo)` e envio exclusivo como proposta em `_REVISAO/` via `sc_propor_alteracao` (agentes nunca gravam direto nas categorias).
 
-## Mapa de tipos, prefixos e arquivos (21 tipos do esquema)
+## Mapa de tipos, prefixos e arquivos (22 tipos do esquema)
 
 | Tipo (`tipo`) | Prefixo de `id` | Arquivo em `_TEMPLATES` | `ciclo_vida` inicial | Quando usar |
 |---|---|---|---|---|
@@ -28,6 +28,7 @@ Guia oficial dos modelos de notas da pasta `_TEMPLATES` do **Segundo Cérebro**,
 | `vulnerabilidade` | `SC-VUL-*` | `[[Template - Vulnerabilidade\|Template - Vulnerabilidade.md]]` | `nao_aplicavel` | Registrar avisos de segurança, falhas catalogadas em produtos técnicos e respectivas medidas de mitigação defensiva. |
 | `manual` | `SC-MAN-*` | `[[Template - Manual\|Template - Manual.md]]` | `nao_aplicavel` | Catalogar manuais de usuário, folhas de dados, guias de instalação, notas de aplicação ou catálogos técnicos. |
 | `experiencia_campo` | `SC-EXP-*` | `[[Template - Experiência de Campo\|Template - Experiência de Campo.md]]` | `nao_aplicavel` | Registrar ocorrências reais saneadas e lições aprendidas em campo que comprovam validado_campo (R06). |
+| `solucao` | `SC-SOL-*` | `[[Template - Solução de Integração\|Template - Solução de Integração.md]]` | `desconhecido` | Solução reutilizável de integração/conexão (gateway, conversão de protocolo, telemetria): arquitetura, compatibilidade, segurança, testes e diagnóstico. |
 | `checklist` | `SC-CHK-*` | `[[Template - Checklist\|Template - Checklist.md]]` | `nao_aplicavel` | Estruturar listas de verificação para inspeção, pré-energização, aceite (FAT/SAT), cibersegurança ou manutenção. |
 | `calculadora` | `SC-CAL-*` | `[[Template - Calculadora\|Template - Calculadora.md]]` | `nao_aplicavel` | Documentar fórmulas de engenharia, dimensionamentos, conversões de grandezas e scripts/planilhas de cálculo. |
 | `registrador_modbus` | `SC-MOD-*` | `[[Template - Registrador Modbus\|Template - Registrador Modbus.md]]` | `desconhecido` | Mapear tabelas de pontos e registradores de um equipamento e versão de firmware específicos. |
