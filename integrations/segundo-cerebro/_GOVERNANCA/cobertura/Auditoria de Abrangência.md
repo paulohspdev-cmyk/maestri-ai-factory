@@ -11,7 +11,7 @@ Objetivo: não depender de lembrar cada fabricante ou tecnologia. A cobertura é
    - diretórios técnicos e avisos de ciclo de vida.
 2. **Registrar candidatos** em `cobertura.json` (área, fabricante, família, tipo, tecnologia, norma). Candidato novo entra como `candidatas` ou item de área com estado `nao_iniciado`. Registrar a fonte de descoberta como nota `fonte` quando for usada (a URL/versão/data vão na nota, não aqui).
 3. **Classificar**: destino físico (categoria.sub), prioridade, risco (OT, proteção, dados pessoais).
-4. **Medir**: `python -I _FERRAMENTAS/sc/sc.py cobertura --apply` gera `_QUALIDADE/cobertura/Matriz de Cobertura.md` e `Lacunas e Prioridades.md`.
+4. **Medir**: `python -I _FERRAMENTAS/sc/sc.py cobertura --apply` gera `_QUALIDADE/cobertura/Matriz Mestra de Cobertura.md` e `Lacunas e Prioridades.md`.
 5. **Priorizar** pesquisa futura (critérios abaixo) e propor lotes ≤ 20 fichas, conforme o Guia de Alimentação Futura.
 6. **Revisar**: curador propõe; auditor independente confere; proprietário aprova mudanças de prioridade e novas áreas. Agente nunca aprova a própria lista.
 

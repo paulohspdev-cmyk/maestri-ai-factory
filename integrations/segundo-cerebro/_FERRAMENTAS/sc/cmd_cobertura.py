@@ -27,6 +27,49 @@ def best(vals):
     return max(vals, key=lambda x: VAL.index(x) if x in VAL else 0) if vals else '-'
 
 
+def _strs(x):
+    return isinstance(x, list) and all(isinstance(i, str) for i in x)
+
+
+def tipos_ok(cob, r):
+    F = 'cobertura.json'
+    ok = isinstance(cob, dict)
+    if not ok:
+        r.erro('COB01', F, 'raiz deve ser objeto')
+        return False
+    def bad(msg):
+        nonlocal ok
+        ok = False
+        r.erro('COB01', F, 'tipo invalido: ' + msg)
+    for k in ('secoes_prompt', 'areas', 'fabricantes', 'tecnologias', 'tipos', 'organizacoes'):
+        if not isinstance(cob.get(k, []), list) or not all(isinstance(i, dict) for i in cob.get(k, [])):
+            bad('%s deve ser lista de objetos' % k)
+    if not ok:
+        return False
+    for s in cob.get('secoes_prompt', []):
+        if not all(isinstance(s.get(k), str) for k in ('id', 'titulo', 'natureza')):
+            bad('secao %r' % (s.get('id'),))
+    for a in cob.get('areas', []):
+        if not (isinstance(a.get('id'), str) and isinstance(a.get('titulo'), str) and isinstance(a.get('prioridade'), str) and _strs(a.get('destino', []))):
+            bad('area %r' % (a.get('id'),))
+    for k in ('fabricantes', 'tecnologias', 'tipos', 'organizacoes'):
+        for e in cob.get(k, []):
+            if not isinstance(e.get('nome'), str) or not e['nome'].strip():
+                bad('%s: nome deve ser texto nao vazio (%r)' % (k, e.get('nome')))
+                continue
+            if not _strs(e.get('aliases', [])) or not _strs(e.get('areas', [])):
+                bad('%s "%s": aliases/areas devem ser listas de texto' % (k, e['nome']))
+            if 'slug' in e and not isinstance(e['slug'], str):
+                bad('%s "%s": slug deve ser texto' % (k, e['nome']))
+            vf = e.get('verificacao', {})
+            if not isinstance(vf, dict) or not isinstance(vf.get('status', ''), str):
+                bad('%s "%s": verificacao deve ser objeto com status em texto' % (k, e['nome']))
+            fams = e.get('familias', [])
+            if not isinstance(fams, list) or not all(isinstance(f, dict) and isinstance(f.get('nome'), str) and f['nome'].strip() for f in fams):
+                bad('%s "%s": familias invalidas' % (k, e['nome']))
+    return ok
+
+
 def audit(v, cob, r):
     """Estrutura, duplicidades e inconsistencias do registro. Devolve (areas_by_id, entidades)."""
     F = 'cobertura.json'
@@ -64,8 +107,10 @@ def audit(v, cob, r):
         ent[key] = lst
         for e in lst:
             s = e.get('slug') or slug(e['nome'])
+            if s != slug(s) or not s:
+                r.erro('COB05', F, '%s "%s": slug "%s" invalido (use minusculas, a-z0-9 e hifen)' % (rot, e['nome'], s))
             e['_slug'] = s
-            for nm in [e['nome']] + e.get('aliases', []):
+            for nm in [e['nome'], s] + e.get('aliases', []):
                 k = slug(nm)
                 if k in seen and seen[k] is not e:
                     r.erro('COB05', F, '%s duplicado/ambiguo: "%s" colide com "%s"' % (rot, nm, seen[k]['nome']))
@@ -82,8 +127,12 @@ def audit(v, cob, r):
             elif vs in PENDENTES:
                 r.aviso('COB07', F, '%s "%s": verificacao pendente (%s)' % (rot, e['nome'], vs))
         for e in lst:
+            fs = set()
             for fam in e.get('familias', []):
-                fam['_slug'] = fam.get('slug') or slug(fam['nome'])
+                fam['_slug'] = slug(fam.get('slug') or fam['nome'])
+                if fam['_slug'] in fs:
+                    r.erro('COB05', F, 'familia duplicada em "%s": %s' % (e['nome'], fam['nome']))
+                fs.add(fam['_slug'])
     return areas, ent
 
 
@@ -97,10 +146,14 @@ def run(v, args):
         r.erro('COB01', '_GOVERNANCA/cobertura/cobertura.json', 'ilegivel: %s' % e)
         return r
     v.index()
+    if not tipos_ok(cob, r):
+        return r
     try:
         areas, ent = audit(v, cob, r)
     except (KeyError, TypeError, AttributeError) as e:
         r.erro('COB01', 'cobertura.json', 'estrutura invalida: %r' % (e,))
+        return r
+    if r.n_erros:  # registro inconsistente: nao gerar matriz sobre dados invalidos
         return r
     # ---- fichas
     tagv = defaultdict(list)      # tag -> validacoes
@@ -120,11 +173,11 @@ def run(v, args):
         val = d.get('validacao', 'rascunho')
         tg = [str(t) for t in (d.get('tags') or [])] if isinstance(d.get('tags'), list) else []
         for t in tg:
-            tagv[t].append(val)
+            tagv[t].append((n.rel, val))
         subn['%s.%s' % (d.get('categoria', ''), d.get('subcategoria', ''))].append(val)
         if n.tipo == 'equipamento':
             n_eqp += 1
-            fabs = [t[4:] for t in tg if t.startswith('fab/')]
+            fabs = list(dict.fromkeys((reg_fab[t[4:]]['_slug'] if t[4:] in reg_fab else t[4:]) for t in tg if t.startswith('fab/')))
             fam = slug(d.get('familia', '')) if d.get('familia') else ''
             if fabs and not fam:
                 n_eqp_sem_fam += 1
@@ -142,9 +195,17 @@ def run(v, args):
         if t.startswith('area/') and t[5:].upper() not in areas:
             r.aviso('COB10', '', 'tag %s fora do registro (deriva de cobertura)' % t)
 
+    alias_of = {}  # tag -> tags equivalentes (slug canonico + aliases)
+    for key, pref, _ in KINDS[:3]:
+        for e in ent[key]:
+            alias_of[pref + '/' + e['_slug']] = [pref + '/' + e['_slug']] + [pref + '/' + slug(a) for a in e.get('aliases', [])]
+
     def cel(tag):
-        l = tagv.get(tag, [])
-        return len(l), best(l)
+        d = {}  # uma ficha conta uma vez, mesmo com tag canonica e alias
+        for t in alias_of.get(tag, [tag]):
+            for rel, val in tagv.get(t, []):
+                d[rel] = val
+        return len(d), best(list(d.values()))
 
     # ---- matriz mestra
     L = ['# Matriz Mestra de Cobertura', '',
@@ -235,9 +296,37 @@ def run(v, args):
     if getattr(args, 'apply', False) and not r.n_erros:
         dd = os.path.join(v.root, '_QUALIDADE', 'cobertura')
         os.makedirs(dd, exist_ok=True)
-        write_atomic(os.path.join(dd, 'Matriz Mestra de Cobertura.md'), ('\n'.join(L) + '\n').encode('utf-8'))
-        write_atomic(os.path.join(dd, 'Lacunas e Prioridades.md'), ('\n'.join(lac_t) + '\n').encode('utf-8'))
-        r.info('COB00', '_QUALIDADE/cobertura', 'matriz mestra e lacunas gravadas')
+        pares = [(os.path.join(dd, 'Matriz Mestra de Cobertura.md'), ('\n'.join(L) + '\n').encode('utf-8')),
+                 (os.path.join(dd, 'Lacunas e Prioridades.md'), ('\n'.join(lac_t) + '\n').encode('utf-8'))]
+        tmps = []
+        orig = {}
+        try:  # prepara os dois temporarios antes de publicar qualquer um
+            for dst, data in pares:
+                if os.path.exists(dst):
+                    with open(dst, 'rb') as f:
+                        orig[dst] = f.read()
+                tp = dst + '.novo'
+                with open(tp, 'wb') as f:
+                    f.write(data)
+                tmps.append((tp, dst))
+            feitos = []
+            try:
+                for tp, dst in tmps:
+                    os.replace(tp, dst)
+                    feitos.append(dst)
+            except OSError as e:  # reverte o que ja foi publicado: o par fica sempre da mesma execucao
+                for dst in feitos:
+                    if dst in orig:
+                        write_atomic(dst, orig[dst])
+                    else:
+                        os.remove(dst)
+                r.erro('COB14', '_QUALIDADE/cobertura', 'falha ao publicar o par de relatorios; revertido (%s)' % e)
+        finally:
+            for tp, _ in tmps:
+                if os.path.exists(tp):
+                    os.remove(tp)
+        if not r.n_erros:
+            r.info('COB00', '_QUALIDADE/cobertura', 'matriz mestra e lacunas gravadas')
     elif not getattr(args, 'apply', False):
         r.info('COB00', '', 'dry-run: nada gravado (use --apply)')
     return r
