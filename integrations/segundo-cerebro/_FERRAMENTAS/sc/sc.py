@@ -48,6 +48,8 @@ def build_parser():
     s.add_argument('--max-entradas', type=int, default=None)
     s.add_argument('--max-bytes', type=int, default=None, help='limite do total descomprimido')
     s.add_argument('--max-razao', type=float, default=None, help='razao maxima descomprimido/comprimido')
+    s = add('cobertura', 'valida o registro de cobertura e gera matriz/lacunas (dry-run por padrao)')
+    s.add_argument('--apply', action='store_true')
     add('verificar-instalacao', 'Obsidian, git, gitleaks, semgrep, MCP')
     s = add('reparar', 'propoe/aplica correcoes (dry-run por padrao)')
     s.add_argument('--apply', action='store_true')
@@ -70,7 +72,7 @@ def dispatch(name):
     table = {'estrutura': 'cmd_estrutura', 'metadados': 'cmd_metadados', 'ids': 'cmd_ids', 'duplicados': 'cmd_duplicados',
              'links': 'cmd_links', 'anexos': 'cmd_anexos', 'segredos': 'cmd_segredos', 'saude': 'cmd_saude',
              'consistencia': 'cmd_consistencia', 'verificar-instalacao': 'cmd_instalacao', 'reparar': 'cmd_reparar',
-             'newid': 'newid', 'nova-nota': 'cmd_novanota'}
+             'newid': 'newid', 'nova-nota': 'cmd_novanota', 'cobertura': 'cmd_cobertura'}
     if name in table:
         return importlib.import_module(table[name]).run
     import cmd_backup

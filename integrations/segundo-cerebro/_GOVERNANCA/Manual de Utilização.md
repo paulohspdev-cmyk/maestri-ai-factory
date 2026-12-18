@@ -20,5 +20,8 @@ Obsidian → *Abrir cofre* → `<VAULT>` (nome exibido: Segundo Cérebro). Comec
 - Mensal: `sc.py restaurar-teste`, `sc.py segredos --ferramentas`, revisar `_REVISAO`, `Pendentes de Validação.base`.
 - Nunca guarde senhas/tokens/dados de clientes; use placeholders.
 
+## Cobertura e lacunas
+`python -I _FERRAMENTAS\sc\sc.py cobertura` valida o registro `_GOVERNANCA/cobertura/cobertura.json`; com `--apply` grava a matriz e as lacunas em `_QUALIDADE/cobertura/`. Processo e mapa das seções P24–P33: pasta `_GOVERNANCA/cobertura`.
+
 ## Recuperação
 Arquivo apagado: lixeira local do Obsidian (`.trash`) → File Recovery → backup versionado (`<BACKUPS>`) → histórico Git (estrutura/notas). Ver [[Plano de Backup e Restauração]].

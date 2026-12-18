@@ -1,5 +1,6 @@
 """estrutura, metadados (R01-R08), ids, duplicados, links, anexos, consistencia - todos em sandbox sintetico."""
 import os
+import re
 import shutil
 import unittest
 
@@ -225,7 +226,8 @@ class TestLinks(Base):
         # caminho qualificado desfaz a ambiguidade
         edit(p, '[[%s]]\n' % nome, '[[_INDICES/%s]]\n' % nome)
         c, d = sc(self.v, 'links')
-        self.assertFalse(any('ambiguo' in a['msg'] and nome in a['msg'] for a in msgs(d, 'R08')))
+        rel_p = os.path.relpath(p, self.v).replace('\\', '/')
+        self.assertFalse(any('ambiguo' in a['msg'] and nome in a['msg'] and a['arquivo'] == rel_p for a in msgs(d, 'R08')))
 
     def test_links_em_codigo_e_comentario_ignorados(self):
         p = self.one('equipamento')
@@ -237,9 +239,12 @@ class TestLinks(Base):
     def test_orfa_e_relacoes_invalidas(self):
         p = self.one('equipamento')
         t = read(p)
-        import re
         t = re.sub(r'relacionados: \[.*\]', 'relacionados: []', t)
         write(p, t)
+        alvo = os.path.basename(p)[:-3]
+        for q in notes_of(self.v):  # remove links de entrada gerados aleatoriamente
+            if q != p and '[[%s' % alvo in read(q):
+                write(q, re.sub(r'\[\[%s(\|[^\]]*)?\]\]' % re.escape(alvo), 'x', read(q)))
         c, d = sc(self.v, 'links')
         self.assertTrue(any(a['arquivo'] == os.path.relpath(p, self.v).replace('\\', '/') for a in msgs(d, 'R09')))
         edit(p, 'relacionados: []', 'relacionados: ["[[Fantasma]]", "texto solto"]\nfabricante: "[[Fab Inexistente]]"' if False else 'relacionados: ["[[Fantasma]]"]')

@@ -31,6 +31,9 @@ Use `sc_propor_alteracao(alvo, "atualizacao", conteudo, justificativa)`: grava s
 
 ## Papéis
 - **AF-CuradorConhecimento**: triagem de propostas, promove com `sc.py nova-nota`, mantém MOCs, preserva padrão de metadados, resolve duplicatas.
-- **AF-AuditorConhecimento**: independente do curador; roda `sc.py saude`, confere fontes, estados de validação, segredos e links; não edita conteúdo.
+- **AF-AuditorConhecimento**: independente do curador; roda `sc.py saude` e `sc.py cobertura` (matriz mestra, famílias, deriva de tags), confere fontes, estados de validação, segredos e links; não edita conteúdo.
 
 Regras comuns: AGENTS.md prevalece; não invente execução nem resultados. Falha de MCP/CLI = BLOCKED com a mensagem real.
+
+## Cobertura
+`sc.py cobertura [--apply]` audita `_GOVERNANCA/cobertura/cobertura.json` (v2) e gera a Matriz Mestra e as lacunas em `_QUALIDADE/cobertura/`. Ficha nova de equipamento deve levar tags `area/pNN`, `fab/<slug>`, `tec/<slug>` e o campo `familia`; nomes fora do registro geram aviso (COB10/COB12). Nunca promover nome de fabricante com verificação pendente sem conferir a fonte oficial.
